@@ -436,16 +436,18 @@ def evaluar_afpm_lizio(L, cif_landmark):
     if caso[evaluable].sum() == 0 or control[evaluable].sum() == 0:
         return "No evaluable: el subconjunto con FVC no contiene casos y controles suficientes."
     auc = roc_auc_score(caso[evaluable], p[evaluable])
+    # La AUC/Brier requieren estado binario conocido a 6 meses. El promedio de riesgo
+    # y la incidencia AJ usan todos los landmarks con covariables, incluidos censurados.
     brier = float(np.mean((p[evaluable] - caso[evaluable].astype(float)) ** 2))
-    obs = mens.aj_cif((x.loc[evaluable, "s_evento"]).to_numpy(),
-                      x.loc[evaluable, "cod"].to_numpy(), cods, 6)
-    pred = float(p[evaluable].mean())
-    # Mismas filas para comparar el baseline fijo con el super-landmark OOF.
+    obs = mens.aj_cif(x.s_evento.to_numpy(), x.cod.to_numpy(), cods, 6)
+    pred = float(p.mean())
+    # Mismas filas completas para comparar el baseline fijo con el super-landmark OOF.
     ix = np.flatnonzero(m.to_numpy())[evaluable]
     risk_lm = cif_landmark[ix, 5][:, cods].sum(axis=1)
     auc_lm = roc_auc_score(caso[evaluable], risk_lm)
     brier_lm = float(np.mean((risk_lm - caso[evaluable].astype(float)) ** 2))
-    return (f"| Lizio AF-PM | {int(evaluable.sum()):,} | {int(caso[evaluable].sum()):,} | "
+    return (f"| Lizio AF-PM | {len(x):,} (AUC/Brier {int(evaluable.sum()):,}) | "
+            f"{int(caso[evaluable].sum()):,} | "
             f"{auc:.3f} | {brier:.3f} | {100*pred:.1f} % / {100*obs:.1f} % | "
             f"{auc_lm:.3f} | {brier_lm:.3f} |")
 
@@ -539,7 +541,7 @@ El desenlace comparable es la primera gastrostomía o empate con VNI; VNI/muerte
 cuentan como eventos competidores, el seguimiento censurado antes de 6 meses se excluye. Es una
 comparación exploratoria entre cohortes y etiquetas distintas, no una validación clínica.
 
-| Modelo | N evaluable | Casos | AUC | Brier | Riesgo medio predicho / incidencia AJ | AUC super-landmark OOF | Brier super-landmark OOF |
+| Modelo | N con predictores (AUC/Brier evaluable) | Casos | AUC | Brier | Riesgo medio predicho / incidencia AJ | AUC super-landmark OOF | Brier super-landmark OOF |
 |---|---:|---:|---:|---:|---:|---:|---:|
 {afpm}
 

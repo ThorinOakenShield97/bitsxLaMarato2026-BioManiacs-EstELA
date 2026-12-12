@@ -167,6 +167,13 @@ values = {
     "pend_bulbar": pend_bulbar, "pend_vc": pend_vc, "edad": age,
     "meses_desde_inicio": onset_months, "sexo": sex, "vc_tipo": vc_type, "inicio": onset,
 }
+if dfs is None:
+    st.warning(
+        "Falta el ΔFS (tasa de progresión funcional). En la validación disponible, la "
+        "discriminación de VNI fue menor en este subgrupo (AUC ≈ 0,56 a 12 meses frente a "
+        "≈ 0,70 en el conjunto). Interpreta con especial cautela los riesgos de VNI, ambos "
+        "y respiración antes o a la vez."
+    )
 pred = predict_cif(model, values)
 
 st.subheader("Riesgo acumulado estimado")

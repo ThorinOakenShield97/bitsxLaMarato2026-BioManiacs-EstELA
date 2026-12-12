@@ -69,9 +69,9 @@ cuentan como eventos competidores, el seguimiento censurado antes de 6 meses se 
 comparación exploratoria entre cohortes y etiquetas distintas, no una validación clínica.
 Fuente: Lizio et al., *BMJ Neurology Open* (2026), Tabla 3, DOI [10.1136/bmjno-2025-001336](https://doi.org/10.1136/bmjno-2025-001336).
 
-| Modelo | N evaluable | Casos | AUC | Brier | Riesgo medio predicho / incidencia AJ | AUC super-landmark OOF | Brier super-landmark OOF |
+| Modelo | N con predictores (AUC/Brier evaluable) | Casos | AUC | Brier | Riesgo medio predicho / incidencia AJ | AUC super-landmark OOF | Brier super-landmark OOF |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lizio AF-PM | 989 | 74 | 0.799 | 0.081 | 15.5 % / 6.4 % | 0.801 | 0.057 |
+| Lizio AF-PM | 1.183 (AUC/Brier 989) | 74 | 0.799 | 0.081 | 15.2 % / 5.9 % | 0.801 | 0.057 |
 
 ## Odds ratios del modelo final (estimaciones puntuales; inferencia no disponible con L2)
 Tabla completa en `results/odds_ratios.csv`; gráfico en `results/odds_ratios.png`. Los OR son
