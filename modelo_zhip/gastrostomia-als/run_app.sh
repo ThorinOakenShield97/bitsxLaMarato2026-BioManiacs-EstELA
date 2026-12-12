@@ -2,4 +2,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONPATH=src
-streamlit run app.py
+streamlit run app.py --server.headless true
