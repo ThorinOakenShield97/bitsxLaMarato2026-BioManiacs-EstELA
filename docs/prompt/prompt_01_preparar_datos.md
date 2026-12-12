@@ -1,10 +1,15 @@
 Lee AGENT_CONTEXT.md entero. Mira también PROACT/z_build_dataset_and_train.py por si hay algo
 reutilizable, pero las decisiones de AGENT_CONTEXT.md mandan.
- 
+
+Los datos están en:
+/home/david-lazaro-alfranca/Desktop/hackathones/hackathon_bitsxlamarato_2026/Datasets/2026_07_28_PROACT_ALL_FORMS/
+En el código usa la ruta relativa ../Datasets/2026_07_28_PROACT_ALL_FORMS/ (definida en una
+constante al principio del script) para que funcione en los ordenadores del equipo.
+
 Tarea: crea src/01_preparar_datos.py que construya las tablas de visitas y eventos de PRO-ACT.
 Para orientarte, lee solo cabeceras y muestras pequeñas de los CSV; no cargues tablas enteras
 en la conversación. Antes de programar, dime en 5-10 líneas qué vas a hacer y espera mi OK.
- 
+
 Pasos:
 1. Visitas ALSFRS: una fila por paciente y ALSFRS_Delta (agrega duplicados del mismo día).
    Convierte todo a numérico. Subescalas bulbar (Q1+Q2+Q3) y respiratoria (R1+R2+R3).
@@ -28,9 +33,14 @@ Pasos:
    docs/validacion_etiqueta_gastrostomia.md: nº de pacientes, % detectados por la regla,
    mediana y rango del desfase en días, y cuántos se detectan antes y después.
 8. Guarda data/processed/visitas.parquet y data/processed/eventos.parquet.
- 
+
+Entorno: comprueba que pandas, numpy y pyarrow están instalados. Si falta alguno, dime el
+comando para instalarlo en un entorno virtual .venv en la raíz del repo y espera a que lo
+ejecute. Después ejecuta el script y enséñame la salida.
+
 Al final imprime: pacientes, visitas, nº de primeros eventos por categoría (solo gastrostomía,
 solo VNI, ambos, muerte, censurados), % de visitas sin capacidad vital reciente y sin peso
 reciente, y el resumen de la validación de la etiqueta.
-No escribas nada fuera de data/processed/ y docs/. No modifiques AGENT_CONTEXT.md.
- 
+
+No escribas nada fuera de src/, data/processed/ y docs/. No modifiques AGENT_CONTEXT.md.
+No leas ni toques Marenostrum_password.
