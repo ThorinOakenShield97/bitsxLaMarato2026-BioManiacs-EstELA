@@ -12,6 +12,7 @@ Salidas:
 Ejecutar desde cualquier sitio:  .venv/bin/python src/01_preparar_datos.py
 """
 from pathlib import Path
+import os
 
 import numpy as np
 import pandas as pd
@@ -20,7 +21,10 @@ import pandas as pd
 # Constantes
 # --------------------------------------------------------------------------- #
 RAIZ = Path(__file__).resolve().parent.parent           # raíz del repo
-DATOS = RAIZ / "../Datasets/2026_07_28_PROACT_ALL_FORMS/"  # fuera del repo
+DATOS = Path(os.environ.get(
+    "PROACT_DATA_DIR",
+    str(RAIZ / "../Datasets/2026_07_28_PROACT_ALL_FORMS/"),
+)).expanduser()  # fuera del repo; override para esta instalación
 SALIDA = RAIZ / "data/processed"
 DOCS = RAIZ / "docs"
 
