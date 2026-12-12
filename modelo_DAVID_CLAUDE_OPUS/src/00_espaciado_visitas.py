@@ -1,7 +1,11 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 
-RUTA = "/home/david-lazaro-alfranca/Desktop/hackathones/hackathon_bitsxlamarato_2026/Datasets/2026_07_28_PROACT_ALL_FORMS/"
+# Datos en ../Datasets respecto a la raíz del repo (este archivo: <repo>/modelo_DAVID_CLAUDE_OPUS/src/)
+REPO = Path(__file__).resolve().parent.parent.parent
+RUTA = str(REPO / "../Datasets/2026_07_28_PROACT_ALL_FORMS") + "/"
 
 def espaciado(archivo, col_delta, nombre):
     df = pd.read_csv(RUTA + archivo, usecols=["subject_id", col_delta], low_memory=False)

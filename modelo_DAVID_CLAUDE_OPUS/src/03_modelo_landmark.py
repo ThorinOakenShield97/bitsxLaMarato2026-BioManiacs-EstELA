@@ -35,7 +35,7 @@ import pandas as pd
 import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score
 
-RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parent.parent   # carpeta modelo_DAVID_CLAUDE_OPUS/
 PROC = RAIZ / "data/processed"
 RES = RAIZ / "results"
 DIAS_MES = 30.44

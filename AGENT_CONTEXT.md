@@ -118,6 +118,21 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
 - data/processed/: intermedios (no se sube). results/: figuras y tablas agregadas.
 - app/: aplicación. docs/: documentación y bibliografía resumida.
  
+## Estructura del repo
+- Cada modelo vive en su propia carpeta en la raíz, con su src/, data/processed/ (ignorado por
+  git: el patrón data/ del .gitignore cubre cualquier carpeta data/), results/, docs/ y README.md:
+  - modelo_DAVID_CLAUDE_OPUS/: modelo de David (Claude Code). Modelo landmark (principal) +
+    modelo mensual de comparación; orden de ejecución y resultados en su README.md.
+  - La carpeta del compañero (Codex), con el mismo esquema (modelo_<NOMBRE>_<AGENTE>/).
+- Ningún agente modifica la carpeta de otro modelo. Lo común (este archivo, docs/ con la
+  bibliografía y las presentaciones, app/, PROACT/) solo se cambia de forma acordada.
+- Este documento sigue mandando para los dos modelos: las decisiones comunes y la sección de
+  preparación de datos sirven a ambos. Las rutas que aparecen en la sección Modelo y en las
+  decisiones 8–14 (src/0X_*.py, results/..., docs/comprobaciones_etiquetas.md) se refieren a
+  modelo_DAVID_CLAUDE_OPUS/.
+- Los scripts calculan sus rutas desde su propia ubicación (Path(__file__)); los datos siguen en
+  ../Datasets respecto a la raíz del repo (o en PROACT_DATA_DIR).
+ 
 ## Decisiones tomadas en la preparación de datos
 (src/01_preparar_datos.py; detalle en docs/flujo_pacientes.md y docs/validacion_etiqueta_gastrostomia.md)
 1. Pendientes de bulbar y de capacidad vital: regresión lineal (puntos/mes) con las medidas de

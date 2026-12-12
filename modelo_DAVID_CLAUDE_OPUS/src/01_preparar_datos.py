@@ -9,7 +9,8 @@ Salidas:
   docs/flujo_pacientes.md          -> diagrama de flujo TRIPOD
   docs/validacion_etiqueta_gastrostomia.md
 
-Ejecutar desde cualquier sitio:  .venv/bin/python src/01_preparar_datos.py
+Ejecutar desde cualquier sitio (rutas relativas a este archivo):
+  .venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/01_preparar_datos.py
 """
 from pathlib import Path
 import os
@@ -20,10 +21,11 @@ import pandas as pd
 # --------------------------------------------------------------------------- #
 # Constantes
 # --------------------------------------------------------------------------- #
-RAIZ = Path(__file__).resolve().parent.parent           # raíz del repo
+RAIZ = Path(__file__).resolve().parent.parent           # carpeta modelo_DAVID_CLAUDE_OPUS/
+REPO = RAIZ.parent                                      # raíz del repo
 DATOS = Path(os.environ.get(
     "PROACT_DATA_DIR",
-    str(RAIZ / "../Datasets/2026_07_28_PROACT_ALL_FORMS/"),
+    str(REPO / "../Datasets/2026_07_28_PROACT_ALL_FORMS/"),
 )).expanduser()  # fuera del repo; override para esta instalación
 SALIDA = RAIZ / "data/processed"
 DOCS = RAIZ / "docs"
