@@ -19,6 +19,7 @@ export function Shell({ s }: { s: Session }) {
   const main = useRef<HTMLElement>(null)
   const title = text.pages[page]
   const isHelp = page === 'ayuda'
+  const isDemo = page === 'demo'
   const language = i18n.language.startsWith('ca') ? 'ca' : 'es'
   const resultsAvailable = Boolean(s.current?.aplica)
   const activeStep = page === 'familia' ? 1 : page === 'formulario' ? 0 : 2
@@ -75,7 +76,7 @@ export function Shell({ s }: { s: Session }) {
           </aside>
         </section>}
 
-        {!isHelp && <nav className="step-nav" aria-label={text.general.stepsLabel}>
+        {!isHelp && !isDemo && <nav className="step-nav" aria-label={text.general.stepsLabel}>
           {corePages.map((key, index) => {
             const disabled = index > 0 && !resultsAvailable
             return <a key={key} className={`step${activeStep === index ? ' active' : ''}`}
@@ -90,7 +91,7 @@ export function Shell({ s }: { s: Session }) {
 
         <section className="portal-page" aria-labelledby="page-title">
           <div className="section-heading">
-            <div><p className="eyebrow">{isHelp ? text.general.helpEyebrow : text.general.stepLabels[activeStep]}</p>
+            <div><p className="eyebrow">{isHelp ? text.general.helpEyebrow : isDemo ? text.general.demoEyebrow : text.general.stepLabels[activeStep]}</p>
               {isHelp
                 ? <h1 id="page-title" className="help-page-title">{title}</h1>
                 : <h2 id="page-title">{page === 'formulario' ? text.general.visitDataTitle : title}</h2>}
@@ -109,7 +110,7 @@ export function Shell({ s }: { s: Session }) {
               <summary>{text.general.moreTools}</summary>
               <CenterPicker s={s}/>
               <nav aria-label={text.nav} className="portal-tools-links">
-                {(Object.keys(pages) as Page[]).filter(key => !corePages.includes(key) && key !== 'ayuda').map(key => {
+                {(Object.keys(pages) as Page[]).filter(key => !corePages.includes(key) && key !== 'ayuda' && key !== 'demo').map(key => {
                   if (key === 'decision' && !s.research) return null
                   const Icon = pages[key]
                   return <a key={key} href={`#${key}`} aria-current={page === key ? 'page' : undefined}>

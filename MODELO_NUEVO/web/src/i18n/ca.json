@@ -20,7 +20,7 @@
     "cientifico": "Panell científic",
     "decision": "Corbes de decisió",
     "informe": "Informe imprimible",
-    "demo": "Mode de demostració"
+    "demo": "Prova amb casos ficticis"
   },
   "change": {
     "need": "Calen dues visites aplicables.",
@@ -295,6 +295,9 @@
       "El portal revisa les dades i estima la probabilitat de diferents primers esdeveniments durant els pròxims mesos, fins a un màxim de 12 mesos.",
       "La persona, la família i l’equip poden revisar plegats les xifres i els dubtes. L’estimació acompanya la conversa; no decideix ni recomana tractaments."
     ],
+    "helpDemoTitle": "Prova amb casos ficticis",
+    "helpDemoIntro": "Explora historials inventats d’una, dues o tres visites i recorre les mateixes vistes de pacient/família i professional.",
+    "helpDemoAction": "Veure casos ficticis",
     "faqTitle": "Preguntes freqüents",
     "faqs": [
       { "q": "Què estima exactament el model?", "a": "Estima quin primer esdeveniment es podria registrar després d’una visita sense gastrostomia ni VNI: gastrostomia, VNI, tots dos a la mateixa visita o mort abans d’aquests tractaments. També estima la possibilitat de continuar sense aquests esdeveniments durant l’horitzó." },
@@ -342,7 +345,13 @@
     "notApplicable": "El model no és aplicable",
     "range": "Interval de referència",
     "unavailable": "No hi ha visites aplicables per mostrar prediccions.",
-    "demoIntro": "Selecciona un perfil per seguir el guió. Pots canviar de visita a les vistes de resultats.",
+    "demoIntro": "Tria un cas inventat i recorre el mateix flux de resultats que faries servir en una visita.",
+    "demoEyebrow": "Recorregut interactiu amb dades inventades",
+    "demoSyntheticNote": "Tots els perfils són ficticis. El portal els calcula com una demostració i no representen persones reals.",
+    "demoOneVisit": "{{count}} visita a l’historial",
+    "demoVisits": "{{count}} visites a l’historial",
+    "demoSelectedOne": "Aquest historial fictici conté {{count}} visita. A les vistes de resultats la podràs revisar.",
+    "demoSelected": "Aquest historial fictici conté {{count}} visites. A les vistes de resultats podràs triar quina vols revisar.",
     "demoNext": "Pacient següent",
     "demoStart": "Mostra els resultats",
     "note": "La gastrostomia i la VNI fan referència a tractaments rebuts, no a la necessitat clínica.",

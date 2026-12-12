@@ -20,7 +20,7 @@
     "cientifico": "Panel científico",
     "decision": "Curvas de decisión",
     "informe": "Informe imprimible",
-    "demo": "Modo demostración"
+    "demo": "Probar con casos ficticios"
   },
   "errors": {
     "required": "Completa este campo.",
@@ -169,6 +169,9 @@
       "El portal revisa los datos y estima la probabilidad de distintos primeros eventos durante los próximos meses, hasta un máximo de 12 meses.",
       "Paciente, familia y equipo pueden revisar juntos las cifras y las dudas. La estimación acompaña la conversación; no decide ni recomienda tratamientos."
     ],
+    "helpDemoTitle": "Probar con casos ficticios",
+    "helpDemoIntro": "Explora historiales inventados de una, dos o tres visitas y recorre las mismas vistas de paciente/familia y profesional.",
+    "helpDemoAction": "Ver casos ficticios",
     "faqTitle": "Preguntas frecuentes",
     "faqs": [
       { "q": "¿Qué estima exactamente el modelo?", "a": "Estima qué primer evento podría registrarse tras una visita sin gastrostomía ni VNI: gastrostomía, VNI, ambos en la misma visita o muerte antes de esos tratamientos. También estima la posibilidad de seguir sin esos eventos durante el horizonte." },
@@ -216,7 +219,13 @@
     "notApplicable": "El modelo no aplica",
     "range": "Rango de referencia",
     "unavailable": "No hay visitas aplicables para mostrar predicciones.",
-    "demoIntro": "Selecciona un perfil para seguir el guion. Puedes cambiar de visita en las vistas de resultados.",
+    "demoIntro": "Elige un caso inventado y recorre el mismo flujo de resultados que usarías en una visita.",
+    "demoEyebrow": "Recorrido interactivo con datos inventados",
+    "demoSyntheticNote": "Todos los perfiles son ficticios. El portal los calcula como una demostración y no representan a personas reales.",
+    "demoOneVisit": "{{count}} visita en el historial",
+    "demoVisits": "{{count}} visitas en el historial",
+    "demoSelectedOne": "Este historial ficticio contiene {{count}} visita. En las vistas de resultados podrás revisarla.",
+    "demoSelected": "Este historial ficticio contiene {{count}} visitas. En las vistas de resultados podrás elegir cuál revisar.",
     "demoNext": "Siguiente paciente",
     "demoStart": "Ver resultados",
     "note": "Gastrostomía y VNI se refieren a tratamientos recibidos, no a la necesidad clínica.",

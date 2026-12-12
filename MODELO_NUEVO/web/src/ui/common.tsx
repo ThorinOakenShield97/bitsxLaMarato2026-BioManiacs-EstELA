@@ -6,8 +6,8 @@ import type { Warning, Prediction } from '@/engine'
 
 import { number } from '@/domain/display'
 
-export function Link({ page }: { page: Page }) {
-  return <Button asChild><a href={'#' + page}>{text.pages[page]}</a></Button>
+export function Link({ page, label: title }: { page: Page; label?: string }) {
+  return <Button asChild><a href={'#' + page}>{title ?? text.pages[page]}</a></Button>
 }
 export function VisitPicker({ s }: { s: Session }) {
   return <label className="field">{text.general.visit}
