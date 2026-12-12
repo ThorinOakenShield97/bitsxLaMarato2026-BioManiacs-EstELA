@@ -110,6 +110,10 @@ Ruta propuesta para Codex:
 ## Fase 3: evaluación conjunta y entregables
 
 - Congelar baseline, folds, definiciones, variables y métricas antes del análisis.
+- La evaluación interna ya incluye AUC/Brier IPCW a 6/12 meses para el landmark basal, con curva de
+  censura aprendida dentro de cada train-fold. Antes de decidir modelos con ella, añadir IC por
+  bootstrap paciente, sensibilidad a la truncación de pesos y calibración IPCW; no mezclar con las
+  métricas AJ/complete-case en una única cifra.
 - Comparar baseline Codex, baseline + medida vocal y (solo como sensibilidad) sustitución de
   bulbar por predicción vocal, en las mismas personas/landmarks.
 - Mantener una partición externa intocable; cualquier selección de características, hiperparámetros

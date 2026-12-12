@@ -3,6 +3,7 @@
 - Modelo principal de esta carpeta: super-landmarking en tiempo discreto. Cada visita previa al evento es un landmark; al llegar a una visita nueva se actualiza la predicción usando esa información y se vuelve a iniciar el horizonte s = 1..12. Dentro de cada pronóstico las covariables quedan fijas en t0. Reloj de enfermedad: meses desde el inicio de síntomas.
 - El modelo mensual previo se mantiene como comparador; sus predicciones a 6–12 meses congelan covariables, y por ello infraestiman el deterioro futuro.
 - Horizonte elegido por validación cruzada agrupada por paciente: lineal + cuadrático, menor error de calibración que tramos 1–2/3–6/7–12.
+- Sensibilidad IPCW (inspirada en el análisis de Zhip): AUC y Brier ponderados a 6/12 meses para primera visita; la curva de censura se aprende dentro del train de cada fold, y los pesos se limitan a 20. Es complemento puntual, no sustituye AUC/IC y calibración AJ; se informa solo en baseline para evitar pseudorreplicación de landmarks repetidos. Ver `results/metricas.md`.
 - Fuga: las visitas landmark cumplen Q3 > 1 o ausente, Q5b ausente y R3 > 3 o ausente. La primera visita con criterio es evento absorbente; los rebotes posteriores se ignoran.
 - Faltantes: imputación con mediana aprendida en train e indicadores de ausencia según la frecuencia. Las variables de evento Q3, Q5b y R3 no entran directamente como predictores.
 - Muerte: 30 días como ventana principal; se evalúan también 60 y 90 días. Cambian mucho las muertes atribuidas, pero poco las predicciones de gastro/VNI; ver resultados de sensibilidad.

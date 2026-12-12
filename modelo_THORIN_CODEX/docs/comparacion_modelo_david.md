@@ -71,9 +71,11 @@ responden preguntas adicionales, no cubiertas por el endpoint de primer evento C
   entre otras), dando más capacidad predictiva potencial a costa de mayor dependencia de
   disponibilidad, transportabilidad y explicabilidad.
 - **Censura y métricas:** Codex/David reportan AUC de casos/controles evaluables e incidencia AJ.
-  Zhip añade IPCW y calibración cruzada; estas métricas deben armonizarse antes de ponerlas en una
-  clasificación única. El Brier bruto de sus JSON no debe compararse directamente con el Brier
-  calibrado ni con métricas de otro denominador.
+  Zhip añade IPCW y calibración cruzada. Codex ya incorpora AUC/Brier IPCW para el landmark basal,
+  con G(t) aprendido dentro del train de cada fold y pesos limitados a 20; todavía es un análisis
+  puntual sin IC y no se extiende a landmarks repetidos. Estas métricas deben armonizarse antes de
+  ponerlas en una clasificación única. El Brier bruto de los JSON de Zhip no debe compararse
+  directamente con el Brier calibrado ni con métricas de otro denominador.
 - **Calibración:** Codex/David muestran buena calibración global OOF a 6/12 meses, pero en
   subgrupos hay desviaciones (David: ninguna supera 5 pp en la revisión reportada). Zhip añade una
   calibración isotónica; debe conservarse solo si se confirma mejora en OOF externo/interno sin
@@ -91,8 +93,10 @@ responden preguntas adicionales, no cubiertas por el endpoint de primer evento C
 2. Preservar el modelo parsimonioso como referencia y comparar nuevas variables (voz, NfL u otras)
    en ablaciones por paciente y con folds fijos. Aceptar una ampliación solo si no empeora los
    desenlaces y horizontes prespecificados, calibración y subgrupos; reportar IC de diferencias.
-3. Adoptar la evaluación IPCW de Zhip como análisis paralelo a casos completos/Aalen–Johansen,
-   validando antes los supuestos de censura y evitando mezclar sus estimandos.
+3. La primera versión de AUC/Brier IPCW ya está implementada como sensibilidad. Próximo paso:
+   añadir IC por bootstrap de paciente y una evaluación de calibración IPCW, además de revisar el
+   supuesto de censura independiente y la estabilidad de los pesos antes de usarla como métrica
+   principal.
 4. Importar de los otros proyectos la auditoría de subgrupos y utilidad clínica a los mismos folds,
    sin convertir curvas de decisión retrospectivas en recomendaciones automáticas.
 5. Prioridad de mayor valor: validación externa estricta en ASSESS ALL ALS y prueba de transporte

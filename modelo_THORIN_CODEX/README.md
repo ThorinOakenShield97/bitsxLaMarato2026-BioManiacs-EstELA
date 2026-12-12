@@ -7,7 +7,7 @@ Modelo PRO-ACT para estimar la secuencia temporal de gastrostomía, VNI y muerte
 - **Principal: super-landmarking.** Cada visita sin evento previo inicia un horizonte de hasta 12 meses. En una consulta nueva se actualiza la predicción con las covariables de esa visita; para cada pronóstico, esas covariables quedan congeladas durante su horizonte. La evaluación desde la primera visita se acompaña de otra usando todas las visitas.
 - **Comparación:** modelo persona-mes con covariables actualizadas al entrenar, congeladas al predecir desde una visita.
 - **Estimación:** se intenta `MNLogit`; ante matriz singular se usa regresión multinomial L2 (`alpha=0.1`, equivalente a `C=10`) con escalado aprendido dentro de train.
-- **Evaluación:** 5 folds por paciente, predicciones fuera de fold, calibración/AUC a 6 y 12 meses, IC AUC por bootstrap de paciente. Se compara también el AF-PM publicado para gastrostomía a 6 meses.
+- **Evaluación:** 5 folds por paciente, predicciones fuera de fold, calibración/AUC a 6 y 12 meses, IC AUC por bootstrap de paciente y métricas IPCW como sensibilidad a censura en el landmark basal. Se compara también el AF-PM publicado para gastrostomía a 6 meses.
 
 ## Ejecución
 

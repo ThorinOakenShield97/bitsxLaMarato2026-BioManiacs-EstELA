@@ -35,6 +35,7 @@ import pandas as pd
 import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score
 from sklearn.linear_model import LogisticRegression
+from lifelines import KaplanMeierFitter
 
 RAIZ = Path(__file__).resolve().parent.parent   # carpeta modelo_THORIN_CODEX/
 PROC = RAIZ / "data/processed"
@@ -178,7 +179,32 @@ def casos_controles(L, H, cods):
     return caso.to_numpy(), control.to_numpy()
 
 
-def evaluar(L, cif):
+def ipcw_por_causa(L, pred, H, cods, km_por_fold):
+    """AUC y Brier IPCW para el primer landmark; G se estima fuera del fold evaluado.
+
+    Los eventos competidores son controles observados. Las censuras antes de H no reciben
+    peso; el peso de una observación conocida es 1/G(min(T,H)-), truncado a 20.
+    """
+    caso, control = casos_controles(L, H, cods)
+    conocido = caso | control
+    tiempo = np.minimum(L.s_evento.to_numpy(float), H)
+    peso = np.zeros(len(L), dtype=float)
+    for fold, idx in L.groupby("fold").indices.items():
+        km = km_por_fold.get(int(fold))
+        if km is None:
+            continue
+        t_menos = np.maximum(0.0, np.nextafter(tiempo[idx], -np.inf))
+        g = np.asarray(km.predict(t_menos), dtype=float)
+        peso[idx] = np.where(conocido[idx], 1.0 / np.maximum(g, 0.05), 0.0)
+    ok = conocido & (peso > 0)
+    if ok.sum() == 0 or len(np.unique(caso[ok])) < 2:
+        return np.nan, np.nan
+    auc = roc_auc_score(caso[ok], pred[ok], sample_weight=peso[ok])
+    brier = np.average((pred[ok] - caso[ok].astype(float)) ** 2, weights=peso[ok])
+    return float(auc), float(brier)
+
+
+def evaluar(L, cif, km_por_fold=None):
     filas, calib = [], {}
     T, E = L.s_evento.to_numpy(), L.cod.to_numpy()
     for H in HORIZONTES_EVAL:
@@ -187,11 +213,17 @@ def evaluar(L, cif):
             caso, ctrl = casos_controles(L, H, cods)
             m = caso | ctrl
             auc = roc_auc_score(caso[m], pred[m])
+            auc_ipcw, brier_ipcw = (np.nan, np.nan)
+            # El estimador IPCW se reporta para el landmark basal, donde cada persona
+            # aporta una sola fila. Para landmarks repetidos se mantiene AJ/CC.
+            if km_por_fold is not None and L.primera_visita.eq(1).all():
+                auc_ipcw, brier_ipcw = ipcw_por_causa(L, pred, H, cods, km_por_fold)
             dec = pd.qcut(pd.Series(pred).rank(method="first"), 10, labels=False).to_numpy()
             pts = np.array([(pred[dec == d].mean(), mens.aj_cif(T[dec == d], E[dec == d], cods, H),
                              (dec == d).sum()) for d in range(10)])
             calib[(H, causa)] = pts
-            filas.append({"H": H, "causa": causa, "AUC": auc, "casos": int(caso.sum()),
+            filas.append({"H": H, "causa": causa, "AUC": auc, "AUC_IPCW": auc_ipcw,
+                          "Brier_IPCW": brier_ipcw, "casos": int(caso.sum()),
                           "controles": int(ctrl.sum()), "pred": pred.mean(),
                           "obs": mens.aj_cif(T, E, cods, H),
                           "ici": np.average(np.abs(pts[:, 0] - pts[:, 1]), weights=pts[:, 2])})
@@ -266,11 +298,21 @@ def main():
     # ---------------- 2. Evaluación y elección del horizonte ----------------
     t = time.time()
     conjuntos = {"primera": (L.primera_visita == 1).to_numpy(), "todas": np.ones(len(L), bool)}
+    # Estimación de G(t), distribución de censura, solo en train de cada fold y
+    # usando un landmark basal por paciente. Los eventos clínicos se censuran al
+    # estimar G; los pesos se aplican después a las predicciones OOF de test.
+    km_por_fold = {}
+    for f in range(N_FOLDS):
+        train_censura = L[(L.fold != f) & (L.primera_visita == 1)]
+        km = KaplanMeierFitter()
+        km.fit(train_censura.s_evento.astype(float), event_observed=train_censura.cod.eq(0))
+        km_por_fold[f] = km
     metricas, calibs = {}, {}
     for mod in oof:
         for cj, m in conjuntos.items():
             Ls = L[m].reset_index(drop=True)
-            metricas[(mod, cj)], calibs[(mod, cj)] = evaluar(Ls, oof[mod][m])
+            metricas[(mod, cj)], calibs[(mod, cj)] = evaluar(
+                Ls, oof[mod][m], km_por_fold=km_por_fold)
     eleccion = pd.DataFrame({
         forma: {"error de calibración medio (pp), primera visita":
                 100 * metricas[(forma, "primera")].ici.mean(),
@@ -401,8 +443,9 @@ def tabla_comparativa(metricas, ic, forma, cj, md=True):
     if md:
         lin += ["| Horizonte | Causa | Casos / controles | AUC landmark [IC 95 %] | "
                 "AUC mensual [IC 95 %] | Predicho / observado landmark | "
-                "Predicho / observado mensual | Error calibración landmark / mensual |",
-                "|---|---|---|---|---|---|---|---|"]
+                "Predicho / observado mensual | Error calibración landmark / mensual | "
+                "AUC IPCW landmark / mensual | Brier IPCW landmark / mensual |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
     for ra, rb in zip(a.itertuples(), b.itertuples()):
         ia, ib = ic[cj][("landmark", ra.H, ra.causa)], ic[cj][("mensual", ra.H, ra.causa)]
         celdas = [f"{ra.H} m", ra.causa.replace("_", " "), f"{ra.casos} / {ra.controles}",
@@ -411,6 +454,11 @@ def tabla_comparativa(metricas, ic, forma, cj, md=True):
                   f"{100 * ra.pred:.1f} % / {100 * ra.obs:.1f} %",
                   f"{100 * rb.pred:.1f} % / {100 * rb.obs:.1f} %",
                   f"{100 * ra.ici:.1f} / {100 * rb.ici:.1f} pp"]
+        if cj == "primera":
+            celdas += [f"{ra.AUC_IPCW:.3f} / {rb.AUC_IPCW:.3f}",
+                       f"{ra.Brier_IPCW:.3f} / {rb.Brier_IPCW:.3f}"]
+        else:
+            celdas += ["—", "—"]
         lin.append("| " + " | ".join(celdas) + " |" if md else "  " + " | ".join(celdas))
     return "\n".join(lin)
 
@@ -513,7 +561,11 @@ Generado por `src/03_modelo_landmark.py`.
   cada train. AUC: casos = primer evento de esa causa en (t0, t0 + H]; controles = otro evento
   antes de H o seguimiento hasta H; censurados antes de H excluidos. IC 95 % por bootstrap de
   pacientes ({n_boot} réplicas). Calibración: deciles de riesgo frente a Aalen-Johansen;
-  "error de calibración" = media ponderada de |predicho − observado| entre deciles.
+  "error de calibración" = media ponderada de |predicho − observado| entre deciles. Para la
+  primera visita se añaden AUC y Brier IPCW como análisis complementario: la curva de censura
+  Kaplan–Meier se aprende en pacientes de train de cada fold, y los pesos 1/G(t) se truncaron a 20.
+  Estos estimadores son puntuales y deben leerse junto con las métricas principales y la
+  incidencia de Aalen–Johansen.
 
 ## Forma del horizonte (elegida por calibración en CV): **{forma}**
 | Métrica | Tramos (1-2, 3-6, 7-12) | Lineal + cuadrático |
