@@ -1,5 +1,5 @@
 import type { Model, Continuous } from './model'
-import type { Curves, DerivedFeatures, Patient, Visit } from './types'
+import type { Curves, Offsets, DerivedFeatures, Patient, Visit } from './types'
 import { aggregate, capacitySeries, latest, slope, weightSeries, type Aggregate } from './series'
 import { calculateCurves } from './calculation'
 
@@ -106,19 +106,19 @@ export function deriveFeatures(model: Model, patient: Patient, records: readonly
   return atVisit(model, patient, records, index).variables_derivadas
 }
 
-function score(model: Model, visit: Assessment): Prediction {
+function score(model: Model, visit: Assessment, offsets?: Offsets): Prediction {
   if (!visit.aplica) return { ...visit, aplica: false }
-  return { ...visit, aplica: true, ...calculateCurves(model, visit.variables_derivadas) }
+  return { ...visit, aplica: true, ...calculateCurves(model, visit.variables_derivadas, offsets) }
 }
 
 /** Una visita no aplicable conserva sus avisos y carece de campos predictivos. */
-export function predict(model: Model, patient: Patient, records: readonly Visit[], index: number): Prediction {
-  return score(model, atVisit(model, patient, records, index))
+export function predict(model: Model, patient: Patient, records: readonly Visit[], index: number, offsets?: Offsets): Prediction {
+  return score(model, atVisit(model, patient, records, index), offsets)
 }
 
 /** Todas las visitas en orden cronológico, incluidas las no aplicables. */
-export function predictAllVisits(model: Model, patient: Patient, records: readonly Visit[] = patient.registros) {
-  return assess(model, patient, records).map(v => score(model, v))
+export function predictAllVisits(model: Model, patient: Patient, records: readonly Visit[] = patient.registros, offsets?: Offsets) {
+  return assess(model, patient, records).map(v => score(model, v, offsets))
 }
 
 /** Calidad de las entradas antes de calcular probabilidades. */

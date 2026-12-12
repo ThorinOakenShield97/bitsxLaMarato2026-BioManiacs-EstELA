@@ -1,3 +1,4 @@
+import { CenterComparison } from './center'
 import { useId, useState } from 'react'
 import { contributions, type Cause } from '@/engine'
 import { benefit, months, familyMonths, finalMonth } from '@/content/portal'
@@ -16,7 +17,7 @@ function Indicator({ s, v }: { s: Session; v: Valid }) {
   const p = v.p_respiracion_antes_o_a_la_vez[finalMonth - 1]
   const level = p >= high / 100 ? 2 : p >= low / 100 ? 1 : 0
   return <section className="card">
-    <div className="indicator" data-level={level}>
+    <div className="indicator" aria-live="polite" data-level={level}>
       <h2>{text.pro.risk} · {finalMonth} {text.general.months}</h2>
       <p className="metric">{percent(p)}</p><p>{text.pro.levels[level]} · {low} % / {high} %</p>
     </div>
@@ -51,7 +52,7 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
     <Indicator s={s} v={v}/>
     <section className="card">
       <h2>{text.pro.table}</h2>
-      <div className="scroll"><table>
+      <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
         <thead><tr><th>{text.pro.cause}</th>{months.map(m => <th key={m}>{m} {text.general.months}</th>)}</tr></thead>
         <tbody>{s.model.categorias.map((key,i) => <tr key={key}><th>{text.events[key]}</th>
           {months.map(m => <td key={m}>{percent(probabilities(v, m)[i])}</td>)}</tr>)}
@@ -81,8 +82,10 @@ function phrase(p: number) {
 
 function Pictogram({ values }: { values: number[] }) {
   const id = useId()
-  const icons = allocate(values).flatMap((count,i) => Array<number>(count).fill(i))
-  return <svg viewBox="0 0 200 240" className="pictogram" role="img" aria-label={text.family.chart}>
+  const counts = allocate(values)
+  const icons = counts.flatMap((count,i) => Array<number>(count).fill(i))
+  return <svg viewBox="0 0 200 240" className="pictogram" role="img" aria-label={text.family.chart} aria-describedby={id+'-summary'}>
+    <desc id={id+'-summary'}>{text.access.icons} · {counts.map((n,i) => text.family.events[i] + ' ' + n).join('. ')}</desc>
     <defs><g id={id}><circle cx="10" cy="4" r="3.1"/>
       <path d="M7 8h6q4 0 4 4v5h-3v-5h-1v11h-2.6v-6h-.8v6H7V12H6v5H3v-5q0-4 4-4Z"/></g></defs>
     {icons.map((c,i) => <use href={'#' + id} key={i} x={i%10*20} y={Math.floor(i/10)*24} fill={color(c)}/>)}
@@ -117,6 +120,7 @@ export function Results({ s, personal }: { s: Session; personal: boolean }) {
   const v = s.current
   return <>
     <VisitPicker s={s}/>
+    {!personal && s.research && <CenterComparison s={s}/>}
     {!v.aplica ? <section className="card"><h2>{text.general.notApplicable}</h2>
       {personal ? <p>{avisos.no_aplica}</p> : <Warnings list={v.avisos}/>}</section>
       : personal ? <Family v={v}/> : <Professional v={v} s={s}/>}

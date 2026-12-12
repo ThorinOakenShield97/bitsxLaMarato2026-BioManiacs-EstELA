@@ -311,5 +311,29 @@
     "fixed": "Aquests llindars només canvien l’indicador professional.",
     "sparse": "Les mesures absents es mostren com a buits."
   },
-  "review": "Text clínic pendent de revisió"
+  "review": "Text clínic pendent de revisió",
+  "center": {
+    "original": "Model original",
+    "active": "Recalibrat per a:",
+    "title": "Perfil de centre",
+    "load": "Carrega un perfil local (JSON)",
+    "example": "Aplica l’exemple sintètic",
+    "synthetic": "Exemple sintètic, no és un centre real",
+    "restore": "Torna al model original",
+    "compare": "Comparació amb el model original",
+    "local": "El fitxer es verifica en aquest dispositiu i només es fa servir durant la sessió.",
+    "impact": "Canvi de calibratge després de l’ajust per centre",
+    "scope": "L’ajust modifica el nivell global. Pot persistir un error entre grups de risc. Resultats de validació creuada.",
+    "after": "Després",
+    "error": "JSON no vàlid",
+    "profile": "Recalibrat"
+  },
+  "access": {
+    "data": "Taula de dades",
+    "chart": "Resum del gràfic",
+    "start": "Inici",
+    "end": "Final",
+    "icons": "Icones per categoria",
+    "model": "Canvia el perfil de centre"
+  }
 }

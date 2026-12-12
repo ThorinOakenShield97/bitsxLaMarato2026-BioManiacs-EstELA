@@ -8,7 +8,7 @@ export function Grid({ headers, rows, filter = false }: { headers: string[]; row
   const visible = filter ? localized.filter(r => r.join(' ').toLowerCase().includes(query.toLowerCase())) : localized
   return <>
     {filter && <label className="field">{text.science.filter}<input type="search" value={query} onChange={e => set(e.target.value)}/></label>}
-    <div className="scroll"><table>
+    <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
       <thead><tr>{headers.map((h,i) => <th scope="col" key={i}>{h}</th>)}</tr></thead>
       <tbody>{visible.map((row,i) => <tr key={i}>{row.map((cell,j) =>
         <td key={j}>{typeof cell === 'number' ? number(cell) : cell ?? '—'}</td>)}</tr>)}</tbody>

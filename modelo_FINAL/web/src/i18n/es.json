@@ -311,5 +311,29 @@
     "no": "No",
     "review": "Comprueba la visita seleccionada antes de imprimir. El archivo puede contener información clínica."
   },
-  "review": "Texto clínico pendiente de revisión"
+  "review": "Texto clínico pendiente de revisión",
+  "center": {
+    "original": "Modelo original",
+    "active": "Recalibrado para:",
+    "title": "Perfil de centro",
+    "load": "Cargar perfil local (JSON)",
+    "example": "Aplicar ejemplo sintético",
+    "synthetic": "Ejemplo sintético, no es un centro real",
+    "restore": "Volver al modelo original",
+    "compare": "Comparación con el modelo original",
+    "local": "El archivo se verifica en este dispositivo y solo se usa durante la sesión.",
+    "impact": "Cambio de calibración tras el ajuste por centro",
+    "scope": "El ajuste modifica el nivel global. Puede persistir un error entre grupos de riesgo. Resultados de validación cruzada.",
+    "after": "Después",
+    "error": "JSON no válido",
+    "profile": "Recalibrado"
+  },
+  "access": {
+    "data": "Tabla de datos",
+    "chart": "Resumen del gráfico",
+    "start": "Inicio",
+    "end": "Final",
+    "icons": "Iconos por categoría",
+    "model": "Cambiar perfil de centro"
+  }
 }

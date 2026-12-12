@@ -1,3 +1,4 @@
+import { centerLabel } from './center'
 import i18n from '@/i18n'
 import type { Session } from '@/state/session'
 import { months } from '@/content/portal'
@@ -33,7 +34,7 @@ export function Report({ s }: { s: Session }) {
     <article className="stack report">
       {i18n.language === "ca" && <p className="hidden print:block">{text.review}</p>}
       <h2>{t.title} · {s.names[s.index]} {s.demo && ' · ' + g.synthetic}</h2>
-      <p>{text.footer}</p>
+      <p>{text.footer}</p><p>{centerLabel(s)}</p>
       <section className="card">
         <dl className="fields">{values.map(([k,x]) => <div key={k}><dt className="muted">{k}</dt><dd>{x ?? g.noValue}</dd></div>)}</dl>
         {raw.items && <><p>{scale.items.map(item => item.titulo + ' · ' + (Reflect.get(visit.items,item.codigo) ?? g.noValue)).join(' / ')}</p>

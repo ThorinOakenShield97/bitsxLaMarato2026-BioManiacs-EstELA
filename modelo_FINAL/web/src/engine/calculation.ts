@@ -1,5 +1,5 @@
 import type { Cause, Model, Variable } from './model'
-import type { ChangeExplanation, Contribution, Curves, DerivedFeatures, DesignVector, Horizon } from './types'
+import type { ChangeExplanation, Offsets, Contribution, Curves, DerivedFeatures, DesignVector, Horizon } from './types'
 
 function valueOf(model: Model, v: Variable, s: number, d?: DerivedFeatures): number {
   const ref = model.referencia_contribuciones
@@ -36,11 +36,13 @@ function softmax(eta: number[]) {
 }
 
 /** Cálculo interno para una visita cuya aplicabilidad se ha verificado. */
-export function calculateCurves(model: Model, derived: DerivedFeatures): Curves {
+export function calculateCurves(model: Model, derived: DerivedFeatures, offsets?: Offsets): Curves {
   const design = buildDesign(model, derived)
   const causes = model.categorias.slice(1) as Cause[]
-  const eta_por_mes = design.diseno_por_mes.map(row => causes.map(cause =>
-    row.reduce((sum, x, j) => sum + x * model.coeficientes[cause][design.nombres_diseno[j]], 0)))
+  const eta_por_mes = design.diseno_por_mes.map(row => causes.map(cause => {
+    const eta = row.reduce((sum, x, j) => sum + x * model.coeficientes[cause][design.nombres_diseno[j]], 0)
+    return offsets && offsets[cause] !== 0 ? eta + offsets[cause] : eta
+  }))
   const p_por_mes = eta_por_mes.map(softmax)
   let survival = 1
   let cumulative = causes.map(() => 0)

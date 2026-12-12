@@ -1,3 +1,4 @@
+import { CenterPicker } from './center'
 import i18n from '@/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { Activity, Menu } from 'lucide-react'
@@ -10,6 +11,7 @@ import { currentPage, pages, type Page } from '@/features/pages'
 export function Shell({ s }: { s: Session }) {
   const [page, setPage] = useState(currentPage)
   const [open, setOpen] = useState(false)
+  const menu = useRef<HTMLButtonElement>(null)
   const main = useRef<HTMLElement>(null)
   const title = text.pages[page]
   const language = i18n.language
@@ -24,11 +26,15 @@ export function Shell({ s }: { s: Session }) {
     function navigate() {
       setPage(currentPage())
       setOpen(false)
-      main.current?.focus()
+      requestAnimationFrame(() => main.current?.focus())
     }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
+
+  useEffect(() => {
+    if (open) document.querySelector<HTMLElement>('#sections a[aria-current]')?.focus()
+  }, [open])
 
   return (
     <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto]">
@@ -43,19 +49,21 @@ export function Shell({ s }: { s: Session }) {
           <Activity aria-hidden /> ELA
           <span className="hidden text-sm font-medium text-slate-600 sm:inline">bitsxLaMarató</span>
         </div>
-        <Button variant="ghost" className="md:hidden" aria-expanded={open} aria-controls="sections"
+        <Button variant="ghost" ref={menu} className="md:hidden" aria-expanded={open} aria-controls="sections"
           onClick={() => setOpen(!open)}>
           <Menu size={18} aria-hidden />{text.nav}
         </Button>
-        <span className="badge hidden sm:inline">{s.demo ? text.general.synthetic : text.general.model + ' ' + s.model.version}</span>
+        <CenterPicker s={s}/>
         <div className="flex" role="group" aria-label={text.language}>
-          {(["es","ca"] as const).map(lang => <Button key={lang} lang={lang} aria-label={text.languages[lang]}
+          {(["es","ca"] as const).map(lang => <Button key={lang} lang={lang} aria-label={lang.toUpperCase() + ' · ' + text.languages[lang]}
             aria-pressed={i18n.language === lang} variant={i18n.language === lang ? "default" : "ghost"}
             onClick={() => void i18n.changeLanguage(lang)}>{lang.toUpperCase()}</Button>)}
         </div>
       </header>
       <div className="grid min-h-0 md:grid-cols-[17rem_minmax(0,1fr)]">
-        <nav id="sections" aria-label={text.nav}
+        <nav onKeyDown={e => {
+          if (open && e.key === 'Escape') { setOpen(false); menu.current?.focus() }
+        }} id="sections"  aria-label={text.nav}
           className={`${open ? 'block' : 'hidden'} overflow-y-auto border-r border-border bg-white p-4 md:block`}>
           {(Object.keys(pages) as Page[]).map(key => {
             if (key === 'decision' && !s.research) return null
@@ -64,7 +72,10 @@ export function Shell({ s }: { s: Session }) {
               <Button key={key} asChild variant={page === key ? 'default' : 'ghost'}
                 className="mb-1 flex justify-start">
                 <a href={`#${key}`} aria-current={page === key ? 'page' : undefined}
-                  onClick={() => setOpen(false)}>
+                  onClick={() => {
+                    setOpen(false)
+                    if (page === key) requestAnimationFrame(() => main.current?.focus())
+                  }}>
                   <Icon aria-hidden size={19} />{text.pages[key]}
                 </a>
               </Button>

@@ -1,4 +1,4 @@
-import type { Continuous } from './model'
+import type { Cause, Continuous } from './model'
 
 import type { Item } from './parameters'
 export type { Item } from './parameters'
@@ -49,3 +49,6 @@ export interface Curves extends DesignVector {
 export type Horizon = number
 export interface Contribution { variable: string; valor: number }
 export interface ChangeExplanation { total: number; por_variable: Record<string, number> }
+
+/** Ajuste del intercepto por causa, constante para todos los meses. */
+export type Offsets = Readonly<Record<Cause, number>>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { flow, perf, external, ablation, groups, lizio, death, voice, next } from '@/content/science'
-import { familyMonths } from '@/content/portal'
+import { familyMonths, finalMonth } from '@/content/portal'
 import { number, percent } from '@/domain/display'
 import { Grid } from './grid'
 import { Plot } from './charts'
@@ -63,6 +63,13 @@ function External() {
   const meta = Object.entries(data.metaanalisis)
   return <>
     <p className="notice">{text.science.recal}</p><p>{text.science.scope}</p>
+    <h3>{text.center.impact} · {month(finalMonth)}</h3>
+    <p>{text.center.scope}</p>
+    <Grid headers={[text.pro.cause,...[text.science.avg,text.science.meanGroup].flatMap(k =>
+      [k + ' · ' + text.science.before,k + ' · ' + text.center.after])]}
+      rows={data.recalibracion_resumen.filter(x => x.H === finalMonth).map(x => [outcome(x.causa),
+        x.media_abs_pred_menos_obs_pp_antes,x.media_abs_pred_menos_obs_pp_validacion_cruzada,
+        x.media_error_grupos_pp_antes,x.media_error_grupos_pp_validacion_cruzada])}/>
     <label className="field">{text.science.analysis}<select value={key} onChange={e => set(e.target.value === 'secundario')}>
       <option value="principal">{text.science.principal}</option><option value="secundario">{text.science.secondary}</option>
     </select></label>

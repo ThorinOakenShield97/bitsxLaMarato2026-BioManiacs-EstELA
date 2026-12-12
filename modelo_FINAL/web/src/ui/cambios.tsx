@@ -31,7 +31,7 @@ export function Changes({ s }: { s: Session }) {
           {months.map(m => <option key={m}>{m}</option>)}
         </select></label>
       </div>
-      <div className="scroll"><table><thead><tr><th>{text.pro.cause}</th><th>{s.names[a.indice_visita]}</th>
+      <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table><thead><tr><th>{text.pro.cause}</th><th>{s.names[a.indice_visita]}</th>
         <th>{s.names[b.indice_visita]}</th><th>{t.delta}</th></tr></thead>
         <tbody>{[...causes, 'resp' as const].map((c,i) => {
           const [x,y] = [a,b].map(v => c === 'resp' ? v.p_respiracion_antes_o_a_la_vez[month-1] : v.cif[month-1][i])

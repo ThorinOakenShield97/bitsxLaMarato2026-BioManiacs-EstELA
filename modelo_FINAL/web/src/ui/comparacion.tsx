@@ -13,7 +13,7 @@ function Scenario({ s, patient, v }: { s: Session; patient: Patient; v: Valid })
   const base = patient.registros.find(r => r.dia === v.dia)!
   const draft = { ...base, ...changes }
   const records = patient.registros.map(r => r === base ? draft : r)
-  const other = predict(s.model, patient, records, s.index)
+  const other = predict(s.model, patient, records, s.index, s.center?.delta)
   const p = s.model.parametros
   const a = p.alsfrs
   const vc = p.capacidad_vital
@@ -44,7 +44,7 @@ function Scenario({ s, patient, v }: { s: Session; patient: Patient; v: Valid })
       <label className="field">{t.result}<select value={month} onChange={e => setMonth(+e.target.value)}>
         {months.map(m => <option key={m} value={m}>{m} {text.general.months}</option>)}
       </select></label>
-      {other.aplica ? <div className="scroll"><table>
+      {other.aplica ? <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
         <thead><tr><th>{text.pro.cause}</th><th>{t.base}</th><th>{t.other}</th></tr></thead>
         <tbody>{[...s.model.categorias,'resp' as const].map((c,i) => <tr key={c}><th>{text.events[c]}</th>
           {[v,other].map((r,j) => <td key={j}>{percent(c === 'resp' ? r.p_respiracion_antes_o_a_la_vez[month-1] : probabilities(r,month)[i])}</td>)}
