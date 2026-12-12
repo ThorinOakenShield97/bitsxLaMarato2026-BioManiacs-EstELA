@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import type { ReactNode } from 'react'
 import { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 import type { Session } from '@/state/session'
 import { finalMonth } from '@/content/portal'
@@ -9,13 +10,18 @@ type Series = { name: string; color: number }
 type Point = { x: string; values: (number | null)[] }
 export const color = (i: number) => 'var(--series-' + i + ')'
 
-export function Plot({ title, series, points, probability = false, axis }: {
+export function Plot({ title, series, points, probability = false, axis, probabilityDomain, scaleControls, scaleNote,
+  card = true, showTitle = true }: {
   title: string; series: Series[]; points: Point[]; probability?: boolean; axis?: string
+  probabilityDomain?: [number, number]; scaleControls?: ReactNode; scaleNote?: string
+  card?: boolean; showTitle?: boolean
 }) {
   const description = useId()
   const format = probability ? percent : number
-  return <section className="card">
-    <h2>{title}</h2>
+  const content = <>
+    {(showTitle || scaleControls) && <div className="between plot-heading">
+      {showTitle && <h2>{title}</h2>}{scaleControls}
+    </div>}
     <div className="row">{series.map(line => <span className="legend" key={line.name}>
       <span className="swatch" style={{ background: color(line.color) }}/>{line.name}
     </span>)}</div>
@@ -33,26 +39,29 @@ export function Plot({ title, series, points, probability = false, axis }: {
         <LineChart accessibilityLayer={false} data={points} margin={{ left: 0, right: 16, bottom: 4, top: 8 }}>
           <CartesianGrid stroke="var(--color-slate-200)" vertical={false}/>
           <XAxis dataKey="x" tick={{fill:"#334155"}} fontSize={12} minTickGap={12}/>
-          <YAxis width={55} tick={{fill:"#334155"}} fontSize={12} tickFormatter={format} domain={probability ? [0,1] : ['auto','auto']}/>
+          <YAxis width={55} tick={{fill:"#334155"}} fontSize={12} tickFormatter={format}
+            domain={probability ? probabilityDomain ?? [0,1] : ['auto','auto']}/>
           <Tooltip formatter={v => format(Number(v))}/>
           {series.map((line,i) => <Line key={line.name} dataKey={'values[' + i + ']'} name={line.name}
             isAnimationActive={false} stroke={color(line.color)} strokeWidth={2.5} dot={{ r: 3 }}/>)}
         </LineChart>
       </ResponsiveContainer>
     </div>
+    {scaleNote && <p className="muted chart-scale-note">{scaleNote}</p>}
     <details><summary>{text.general.chartData}</summary><div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
       <thead><tr><th>{axis ?? (title === text.pro.curves ? text.general.month : text.general.visit)}</th>{series.map(l => <th key={l.name}>{l.name}</th>)}</tr></thead>
       <tbody>{points.map(p => <tr key={p.x}><th>{p.x}</th>{p.values.map((v,i) =>
         <td key={i}>{v == null ? text.general.noValue : format(v)}</td>)}</tr>)}</tbody>
     </table></div></details>
-  </section>
+  </>
+  return card ? <section className="card">{content}</section> : <div className="plot-content">{content}</div>
 }
 
 function eventSeries(s: Session) {
   return s.model.categorias.map((key,i) => ({ name: text.events[key], color: i }))
 }
-export function Curves({ s, v }: { s: Session; v: Valid }) {
-  return <Plot title={text.pro.curves} series={eventSeries(s)} probability
+export function Curves({ s, v, plain = false }: { s: Session; v: Valid; plain?: boolean }) {
+  return <Plot title={text.pro.curves} series={eventSeries(s)} probability card={!plain} showTitle={!plain}
     points={s.model.horizonte.valores_s.map((month,i) => ({ x: String(month), values: [v.S[i], ...v.cif[i]] }))}/>
 }
 

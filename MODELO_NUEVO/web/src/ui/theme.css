@@ -83,6 +83,19 @@
   .choice[aria-pressed=true] { @apply border-primary bg-accent text-primary; }
   .chart { @apply h-72 min-w-0; }
 }
+.plot-heading { align-items: flex-start; }
+.plot-heading h2 { margin: 0; }
+.chart-scale-control { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid var(--portal-line); border-radius: 10px; background: #f7f9fa; }
+.chart-scale-control button { min-height: 44px; padding: 7px 10px; border: 0; border-radius: 7px; background: transparent; color: #536a75; font-size: .76rem; font-weight: 650; cursor: pointer; }
+.chart-scale-control button[aria-pressed="true"] { background: var(--portal-ink); color: white; }
+.chart-scale-note { margin: -5px 0 0; font-size: .78rem; }
+.professional-status h2 { margin: 0; color: var(--portal-ink); }
+.professional-status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.professional-status-grid p { margin: 0; padding: 11px 13px; border: 1px solid var(--portal-line); border-radius: 10px; background: #f7f9fa; color: #536a75; font-size: .84rem; line-height: 1.5; }
+.professional-status-grid strong { color: var(--portal-ink); }
+.professional-detail > summary { color: var(--portal-ink); }
+.professional-detail-content { display: grid; gap: 12px; padding-top: 12px; }
+.professional-detail-content > .plot-content { min-width: 0; }
 .section-tab { @apply cursor-pointer rounded-lg border border-border bg-white px-3 py-2 text-sm font-medium min-h-11; }
 .section-tab[aria-pressed=true] { @apply bg-primary text-white; }
 .scroll th { white-space: nowrap; }
@@ -228,6 +241,7 @@ body { background: var(--portal-wash); color: #233642; }
   .scope-note { max-width: 600px; }
   .help-steps { grid-template-columns: 1fr; }
   .help-demo-card { align-items: flex-start; flex-direction: column; }
+  .professional-status-grid { grid-template-columns: 1fr; }
   .family-summary-grid { grid-template-columns: 1fr; gap: 12px; }
   .family-summary-grid .pictogram { max-width: 260px; }
   .portal-page .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }

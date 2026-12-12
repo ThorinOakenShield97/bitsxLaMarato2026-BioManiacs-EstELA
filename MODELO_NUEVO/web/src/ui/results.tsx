@@ -53,28 +53,36 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
     row.causa === 'respiracion_antes_o_a_la_vez' && [6, 12].includes(row.H))
   return <>
     <Indicator s={s} v={v}/>
-    <section className="card">
-      <h2>{text.pro.table}</h2>
-      <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
-        <thead><tr><th>{text.pro.cause}</th>{months.map(m => <th key={m}>{m} {text.general.months}</th>)}</tr></thead>
-        <tbody>{s.model.categorias.map((key,i) => <tr key={key}><th>{text.events[key]}</th>
-          {months.map(m => <td key={m}>{percent(probabilities(v, m)[i])}</td>)}</tr>)}
-          <tr><th>{text.events.resp}</th>{months.map(m => <td key={m}>{percent(v.p_respiracion_antes_o_a_la_vez[m - 1])}</td>)}</tr>
-        </tbody>
-      </table></div>
-      <p className="muted">{text.general.note}</p>
-      <Warnings list={v.avisos}/>
-    </section>
-    <Curves s={s} v={v}/>
-    <section className="card">
-      <h2>{text.pro.contrib}</h2><p className="muted">{text.pro.why}</p>
-      <label className="field">{text.pro.cause}<select value={cause} onChange={e => setCause(e.target.value as Cause)}>
-        {causes.map(c => <option key={c} value={c}>{text.events[c]}</option>)}
-      </select></label>
-      <table><thead><tr><th>{text.pro.variable}</th><th>{text.pro.value}</th></tr></thead>
-        <tbody>{parts.map(c => <tr key={c.variable}><td>{label(c.variable)}</td><td>{number(c.valor)}</td></tr>)}</tbody>
-      </table>
-    </section>
+    <DataStatus s={s} v={v}/>
+    <details className="card professional-detail">
+      <summary>{text.pro.table}</summary>
+      <div className="professional-detail-content">
+        <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
+          <thead><tr><th>{text.pro.cause}</th>{months.map(m => <th key={m}>{m} {text.general.months}</th>)}</tr></thead>
+          <tbody>{s.model.categorias.map((key,i) => <tr key={key}><th>{text.events[key]}</th>
+            {months.map(m => <td key={m}>{percent(probabilities(v, m)[i])}</td>)}</tr>)}
+            <tr><th>{text.events.resp}</th>{months.map(m => <td key={m}>{percent(v.p_respiracion_antes_o_a_la_vez[m - 1])}</td>)}</tr>
+          </tbody>
+        </table></div>
+        <p className="muted">{text.general.note}</p>
+      </div>
+    </details>
+    <details className="card professional-detail">
+      <summary>{text.pro.curves}</summary>
+      <div className="professional-detail-content"><Curves s={s} v={v} plain/></div>
+    </details>
+    <details className="card professional-detail">
+      <summary>{text.pro.contrib}</summary>
+      <div className="stack professional-detail-content">
+        <p className="muted">{text.pro.why}</p>
+        <label className="field">{text.pro.cause}<select value={cause} onChange={e => setCause(e.target.value as Cause)}>
+          {causes.map(c => <option key={c} value={c}>{text.events[c]}</option>)}
+        </select></label>
+        <table><thead><tr><th>{text.pro.variable}</th><th>{text.pro.value}</th></tr></thead>
+          <tbody>{parts.map(c => <tr key={c.variable}><td>{label(c.variable)}</td><td>{number(c.valor)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </details>
     <details className="card">
       <summary>{text.pro.modelInfoTitle}</summary>
       <div className="stack">
@@ -100,6 +108,18 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
   </>
 }
 
+function DataStatus({ s, v }: { s: Session; v: Valid }) {
+  const quality = s.quality[s.index]
+  return <section className="card professional-status">
+    <h2>{text.general.dataStatus}</h2>
+    <div className="professional-status-grid">
+      <p><strong>{text.general.missing}:</strong> {quality?.ausentes.map(label).join(', ') || text.general.none}</p>
+      <p><strong>{text.general.imputed}:</strong> {quality?.imputadas.map(label).join(', ') || text.general.none}</p>
+    </div>
+    {v.avisos.length ? <Warnings list={v.avisos}/> : <p className="muted">{text.general.noWarnings}</p>}
+  </section>
+}
+
 function phrase(p: number) {
   const n = frequency(p)
   return n === 0 ? text.family.rare : n === 1 ? text.family.one : i18n.t('family.frequency', { n })
@@ -122,9 +142,16 @@ export function Family({ s, v }: { s: Session; v: Valid }) {
   const nutritionIndex = causes.indexOf('solo_gastrostomia')
   const timeline = months.filter(m => s.model.horizonte.valores_s.includes(m))
   const [horizon, setHorizon] = useState(months[Math.min(1, months.length - 1)] ?? finalMonth)
+  const [fullTimelineScale, setFullTimelineScale] = useState(false)
   const values = probabilities(v, horizon)
   const respiration = v.p_respiracion_antes_o_a_la_vez[horizon - 1]
   const nutrition = v.cif[horizon - 1][nutritionIndex]
+  const timelinePoints = timeline.map(m => ({
+    x: String(m),
+    values: [v.p_respiracion_antes_o_a_la_vez[m - 1], v.cif[m - 1][nutritionIndex]],
+  }))
+  const timelineMax = Math.max(0, ...timelinePoints.flatMap(point => point.values))
+  const focusedTimelineMax = Math.min(1, Math.max(0.05, Math.ceil(timelineMax * 20) / 20))
   return <div className="family stack">
     <p>{text.family.intro}</p><p>{text.family.explain}</p>
     <details className="card">
@@ -164,10 +191,18 @@ export function Family({ s, v }: { s: Session; v: Valid }) {
     <Plot title={text.family.timelineTitle}
       series={[{ name: text.family.timelineResp, color: 2 }, { name: text.family.timelineNutrition, color: 1 }]}
       probability axis={text.general.month}
-      points={timeline.map(m => ({
-        x: String(m),
-        values: [v.p_respiracion_antes_o_a_la_vez[m - 1], v.cif[m - 1][nutritionIndex]],
-      }))}/>
+      probabilityDomain={fullTimelineScale ? [0, 1] : [0, focusedTimelineMax]}
+      scaleControls={<div className="chart-scale-control" role="group" aria-label={text.family.scaleLabel}>
+        <button type="button" aria-pressed={!fullTimelineScale} onClick={() => setFullTimelineScale(false)}>
+          {text.family.scaleFocused.replace('{{max}}', percent(focusedTimelineMax))}
+        </button>
+        <button type="button" aria-pressed={fullTimelineScale} onClick={() => setFullTimelineScale(true)}>
+          {text.family.scaleFull}
+        </button>
+      </div>}
+      scaleNote={fullTimelineScale ? text.family.scaleNoteFull : text.family.scaleNoteFocused
+        .replace('{{max}}', percent(focusedTimelineMax))}
+      points={timelinePoints}/>
     <p className="muted">{text.family.timelineNote}</p>
     <section className="card family-conversation">
       <h2>{text.family.conversationTitle}</h2>

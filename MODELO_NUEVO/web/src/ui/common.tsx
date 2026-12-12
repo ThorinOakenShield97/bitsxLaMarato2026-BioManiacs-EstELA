@@ -12,7 +12,13 @@ export function Link({ page, label: title }: { page: Page; label?: string }) {
 export function VisitPicker({ s }: { s: Session }) {
   return <label className="field">{text.general.visit}
     <select value={s.index} onChange={e => s.select(+e.target.value)}>
-      {s.names.map((name,i) => <option key={i} value={i}>{name}</option>)}
+      {s.names.map((name,i) => {
+        const label = s.demo
+          ? text.general.visitDay.replace('{{visit}}', String(i + 1))
+            .replace('{{day}}', number(s.predictions[i].dia))
+          : text.general.visitDate.replace('{{visit}}', String(i + 1)).replace('{{date}}', name)
+        return <option key={i} value={i}>{label}</option>
+      })}
     </select>
   </label>
 }
