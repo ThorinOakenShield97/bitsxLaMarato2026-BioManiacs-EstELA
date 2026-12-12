@@ -227,4 +227,30 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
   mostrar un aviso de que la predicción respiratoria (solo VNI, ambos, respiración antes o a la
   vez) es menos fiable (AUC de VNI a 12 meses 0,56 en ese subgrupo frente a ~0,70). El aviso está
   en modelo_DAVID_CLAUDE_OPUS/results/modelo_coeficientes.json, campo "avisos" (id "sin_dfs").
+19. Voz (modelo_DAVID_CLAUDE_OPUS/src/07-09; results/voz.md). VOC-ALS en
+    ../Datasets/07Dic2026_Synapse_VOC-ALS_bitsxLaMarató2026/ (o VOC_ALS_DIR). CONDICIONES DE USO:
+    solo investigación no comercial; prohibido redistribuir audios, metadatos por participante o
+    copias procesadas; citar Dubbioso et al., Scientific Data 2024;11:800. Por eso las
+    características y los residuos por persona y modelo_voz.json van SOLO a data/processed/ (fuera de
+    git); en results/ solo agregados. El modelo de voz NO se publica en la app hasta confirmar la
+    licencia con IDIBELL.
+    - Características Praat (75-500 Hz) idénticas a las de VOC-ALS (Spearman >= 0,987). Velocidad
+      de sílabas por tramos sonoros (estable; los picos de intensidad dependían de los parámetros);
+      ~2,5 sílabas/s, sin validar con anotaciones.
+    - Ridge voz → bulbar (102 pacientes con ELA, CV 5x10): MAE 1,71 (media de train 1,88),
+      Spearman 0,30; bulbar <= 6: sensibilidad 0/9 (IC 0-30 %). El modelo apenas ha visto el rango
+      en el que se decide la gastrostomía.
+    - Degradación (landmark, mismos folds, 20 repeticiones; residuos por tramo de bulbar real 12 /
+      9-11 / <= 8 como principal): AUC de solo gastrostomía a 12 meses de 0,824 a 0,673 (con todos
+      los residuos juntos, 0,763); "respiración antes o a la vez" casi no cambia (0,712 → 0,697).
+      La voz no sustituye al ALSFRS-R bulbar; como mucho, señal entre visitas (no demostrado).
+20. Voz con habla conectada (monólogo, lectura, días de la semana): solo hay características
+    precalculadas en el Excel de VOC-ALS (sin audio), completas en los 102 pacientes con ELA.
+    08 compara tres ridge definidos de antemano (imputación, escalado y alfa dentro de cada fold;
+    CV 5x10): (a) vocal /a/ + /pa-ta-ka/ (9 variables), (b) habla conectada (16), (c) todo junto
+    (18). Mejor = menor MAE (fijado de antemano): (c), MAE 1,68 vs 1,71 (a) y 1,74 (b), Spearman
+    0,39 vs 0,30 y 0,37; sensibilidad para bulbar <= 6 = 0/9 en los tres. Degradación por tramo
+    con (c): AUC de solo gastrostomía a 12 meses 0,682 (vs 0,674 con a y 0,824 real). El habla
+    conectada apenas ayuda; el límite está en los pocos pacientes con bulbar <= 6.
+    modelo_voz.json (data/processed/, no publicar) usa ahora el conjunto (c).
 

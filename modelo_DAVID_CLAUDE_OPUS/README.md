@@ -35,7 +35,13 @@ Desde la raíz del repo:
 .venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/04_sensibilidad_ventana_muerte.py # ~25 s
 .venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/05_robustez.py                    # ~40 s
 .venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/06_utilidad_clinica.py            # ~3 s
+.venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/07_voz_features.py               # ~30 s (VOC-ALS)
+.venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/08_voz_modelo.py                 # ~15 s
+.venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/09_voz_degradacion.py            # ~45 s
 ```
+07-09 necesitan VOC-ALS en `../Datasets/07Dic2026_Synapse_VOC-ALS_bitsxLaMarató2026/` (o
+`VOC_ALS_DIR`), parselmouth y openpyxl. **Condiciones de VOC-ALS:** uso no comercial, sin
+redistribuir datos ni copias procesadas; citar Dubbioso et al., *Scientific Data* 2024;11:800.
 03_modelo_landmark necesita las dos tablas de 02, porque reajusta el modelo mensual en cada fold
 para compararlo (importa el código de 03_modelo_multinomial). 04 necesita
 `results/modelo_coeficientes.json`, que genera 03_modelo_landmark, para saber la forma del
@@ -55,6 +61,9 @@ exploratorio: imprime cada cuánto hay visitas en cada tabla.
 | `04_sensibilidad_ventana_muerte.py` | `results/sensibilidad_ventana_muerte.md` (también se incluye en `results/metricas.md`) |
 | `05_robustez.py` | `results/robustez.md` (A: sensibilidad solo gastrostomía con todos los pacientes; B: comparación con Lizio 2026 AF-PM; C: subgrupos; conclusión en lenguaje sencillo), `results/odds_ratios_sensibilidad.csv`, `results/robustez_{or_sensibilidad,lizio_calibracion,subgrupos}.png` |
 | `06_utilidad_clinica.py` | `results/utilidad.md` (curvas de decisión con beneficio neto por Aalen-Johansen, tablas "por cada 100 pacientes", conclusión y aviso de la app), `results/utilidad_curva_decision.png` |
+| `07_voz_features.py` | `data/processed/voz_features.parquet` (por persona, fuera de git), `results/voz_concordancia.csv` (agregado) |
+| `08_voz_modelo.py` | `data/processed/voz_residuos_cv.parquet` y `data/processed/modelo_voz.json` (fuera de git; **no publicar** hasta confirmar licencia), `results/voz_metricas_modelo.json`, `results/voz_real_vs_predicho.png` |
+| `09_voz_degradacion.py` | `results/voz.md` (resultados de 07-09, conclusión, limitaciones y cita), `results/voz_degradacion.png` |
 
 `docs/prompt/` guarda las instrucciones con las que se generó el código.
 
