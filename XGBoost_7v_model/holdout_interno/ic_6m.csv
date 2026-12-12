@@ -1,0 +1,15 @@
+metrica,valor,inf,sup,analisis
+brier,0.3059779,0.2817582,0.3292606,primera
+auc_macro,0.7667357,0.7329093,0.8002317,primera
+auc_sin_evento,0.7659089,0.7356160,0.7936582,primera
+auc_gastrostomia,0.8237804,0.7757694,0.8695149,primera
+auc_ventilacion,0.7519610,0.7131707,0.7859750,primera
+auc_ambas,0.7295102,0.6241686,0.8271738,primera
+auc_muerte,0.7625179,0.6637123,0.8634839,primera
+brier,0.3479568,0.3272066,0.3689952,dinamica
+auc_macro,0.8016985,0.7833331,0.8201872,dinamica
+auc_sin_evento,0.8070965,0.7891713,0.8245646,dinamica
+auc_gastrostomia,0.8550758,0.8298369,0.8781708,dinamica
+auc_ventilacion,0.7515076,0.7244565,0.7767826,dinamica
+auc_ambas,0.7729709,0.7129239,0.8282347,dinamica
+auc_muerte,0.8218416,0.7715154,0.8691600,dinamica
