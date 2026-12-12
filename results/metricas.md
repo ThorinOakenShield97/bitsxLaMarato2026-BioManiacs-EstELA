@@ -111,3 +111,43 @@ por mes de horizonte (odds de cada evento frente a seguir sin evento ese mes).
   con 60 o 90 días habría más muertes (ver docs/comprobaciones_etiquetas.md).
 - Gastrostomía y VNI son tratamientos recibidos, no necesidad clínica.
 - Validación solo interna (PRO-ACT); falta la externa en ASSESS ALL ALS.
+
+<!-- sensibilidad ventana muerte: generado por src/04_sensibilidad_ventana_muerte.py -->
+## Sensibilidad: ventana de la muerte tras la última visita (decisión 7)
+Mismo modelo landmark, misma CV (5 folds por paciente, semilla 42), landmark = primera visita. Cada celda: AUC · predicho / observado (Aalen-Johansen). Ventanas de 1, 2 y 3 meses (30,44 · m días).
+
+| Horizonte | Causa | 30 días (145 muertes) | 60 días (230 muertes) | 90 días (276 muertes) |
+|---|---|---|---|---|
+| 6 m | solo gastrostomia | 0.843 · 5.8 / 5.2 % | 0.843 · 5.8 / 5.1 % | 0.843 · 5.7 / 5.2 % |
+| 6 m | solo vni | 0.712 · 12.0 / 10.5 % | 0.710 · 11.9 / 10.4 % | 0.709 · 11.8 / 10.5 % |
+| 6 m | muerte | 0.789 · 1.2 / 1.1 % | 0.780 · 1.9 / 1.5 % | 0.771 · 2.3 / 1.7 % |
+| 6 m | respiracion antes o a la vez | 0.721 · 13.6 / 11.7 % | 0.719 · 13.5 / 11.6 % | 0.718 · 13.4 / 11.7 % |
+| 12 m | solo gastrostomia | 0.824 · 12.6 / 12.4 % | 0.825 · 12.4 / 12.3 % | 0.824 · 12.3 / 12.2 % |
+| 12 m | solo vni | 0.705 · 24.7 / 24.1 % | 0.696 · 24.3 / 23.8 % | 0.692 · 24.1 / 23.7 % |
+| 12 m | muerte | 0.742 · 3.1 / 2.8 % | 0.736 · 4.7 / 4.7 % | 0.723 · 5.6 / 5.6 % |
+| 12 m | respiracion antes o a la vez | 0.712 · 28.0 / 27.4 % | 0.702 · 27.6 / 27.1 % | 0.698 · 27.3 / 27.0 % |
+
+**Conclusión:** en gastrostomía y VNI el cambio máximo entre 30 y 60/90 días es de 1.3 puntos (AUC × 100, riesgo predicho u observado), por debajo de 2 puntos: **se mantiene la ventana de 30 días como principal**. Lo que sí cambia es la muerte como primer evento: a 12 meses pasa de 2.8 % a 5.6 % observada con 90 días, así que la probabilidad de muerte sin evento previo del modelo principal es una estimación baja.
+<!-- fin sensibilidad -->
+
+## Interpretación clínica
+
+**1. Cuando la función bulbar está conservada, lo primero suele ser la ventilación.** Cada punto
+más en la subescala bulbar (habla, salivación, deglución; 0-12) reduce las odds de necesitar la
+gastrostomía sin VNI ese mes (OR 0,68; IC 95 % 0,65–0,71) y, en cambio, las aumenta
+ligeramente para la VNI sin gastrostomía (OR 1,09; IC 95 % 1,04–1,14). Es decir, a igualdad del
+resto de factores, quien todavía traga y habla bien tiene más probabilidad de que su primer
+tratamiento sea respiratorio que nutricional. Esto concuerda con lo descrito con el estadiaje de
+King's: en la ELA de inicio espinal la afectación respiratoria (VNI) suele llegar antes que la
+nutricional (gastrostomía), y en la de inicio bulbar ocurre al revés. Para el paciente, un valor
+alto de "respiración antes o a la vez" es una señal para hablar pronto de la gastrostomía, antes de
+que la función respiratoria haga el procedimiento más arriesgado.
+
+**2. El inicio bulbar no "protege" de la muerte.** El OR del inicio bulbar para muerte es
+bajo (OR 0,36; IC 95 % 0,17–0,78), pero esa "muerte" significa *morir sin haber recibido antes
+gastrostomía ni VNI*. Los pacientes con inicio bulbar reciben antes la gastrostomía (OR
+1,32; IC 95 % 1,00–1,75 para gastrostomía primero), así que salen antes del grupo
+en riesgo por esa vía y les queda menos ocasión de morir "sin evento previo". Es un efecto de los
+riesgos competitivos: el modelo describe qué ocurre primero, no el riesgo total de morir, que en la
+ELA de inicio bulbar no es menor. Por eso los OR de una causa nunca deben leerse aislados: hay que
+mirar las incidencias acumuladas de todas las causas a la vez.

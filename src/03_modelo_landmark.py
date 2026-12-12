@@ -445,7 +445,39 @@ por mes de horizonte (odds de cada evento frente a seguir sin evento ese mes).
 - Gastrostomía y VNI son tratamientos recibidos, no necesidad clínica.
 - Validación solo interna (PRO-ACT); falta la externa en ASSESS ALL ALS.
 """
+    sens = RES / "sensibilidad_ventana_muerte.md"   # lo genera src/04_sensibilidad_ventana_muerte.py
+    if sens.exists():
+        txt += "\n" + sens.read_text(encoding="utf-8")
+    txt += "\n" + interpretacion_clinica(tor)
     (RES / "metricas.md").write_text(txt, encoding="utf-8")
+
+
+def interpretacion_clinica(tor):
+    def o(cat, var):
+        r = tor[(tor.desenlace_vs_sin_evento == cat) & (tor.variable == var)].iloc[0]
+        return (f"{r.OR:.2f}; IC 95 % {r.IC95_inf:.2f}–{r.IC95_sup:.2f}").replace(".", ",")
+    return f"""## Interpretación clínica
+
+**1. Cuando la función bulbar está conservada, lo primero suele ser la ventilación.** Cada punto
+más en la subescala bulbar (habla, salivación, deglución; 0-12) reduce las odds de necesitar la
+gastrostomía sin VNI ese mes (OR {o('solo_gastrostomia', 'bulbar')}) y, en cambio, las aumenta
+ligeramente para la VNI sin gastrostomía (OR {o('solo_vni', 'bulbar')}). Es decir, a igualdad del
+resto de factores, quien todavía traga y habla bien tiene más probabilidad de que su primer
+tratamiento sea respiratorio que nutricional. Esto concuerda con lo descrito con el estadiaje de
+King's: en la ELA de inicio espinal la afectación respiratoria (VNI) suele llegar antes que la
+nutricional (gastrostomía), y en la de inicio bulbar ocurre al revés. Para el paciente, un valor
+alto de "respiración antes o a la vez" es una señal para hablar pronto de la gastrostomía, antes de
+que la función respiratoria haga el procedimiento más arriesgado.
+
+**2. El inicio bulbar no "protege" de la muerte.** El OR del inicio bulbar para muerte es
+bajo (OR {o('muerte', 'inicio_bulbar')}), pero esa "muerte" significa *morir sin haber recibido antes
+gastrostomía ni VNI*. Los pacientes con inicio bulbar reciben antes la gastrostomía (OR
+{o('solo_gastrostomia', 'inicio_bulbar')} para gastrostomía primero), así que salen antes del grupo
+en riesgo por esa vía y les queda menos ocasión de morir "sin evento previo". Es un efecto de los
+riesgos competitivos: el modelo describe qué ocurre primero, no el riesgo total de morir, que en la
+ELA de inicio bulbar no es menor. Por eso los OR de una causa nunca deben leerse aislados: hay que
+mirar las incidencias acumuladas de todas las causas a la vez.
+"""
 
 
 if __name__ == "__main__":

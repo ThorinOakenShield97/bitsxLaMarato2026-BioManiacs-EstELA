@@ -169,3 +169,9 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
 - Resultado (CV, landmark = primera visita, 12 meses): predicho/observado solo VNI 24,7/24,1 %
   (mensual congelado 16,4 %), solo gastrostomía 12,6/12,4 % (mensual 5,7 %); AUC 0,82 gastrostomía,
   0,71 VNI, 0,71 respiración antes o a la vez.
+14. Ventana de muerte (decisión 7): se mantiene 30 días como principal. Sensibilidad con 60 y 90
+    días (src/04_sensibilidad_ventana_muerte.py, misma CV y folds): gastrostomía y VNI cambian
+    <= 1,3 puntos (AUC × 100 y riesgo predicho/observado); solo cambia la muerte como primer evento
+    (12 meses: 2,8 % observada con 30 días → 5,6 % con 90), que en el modelo principal es una
+    estimación baja. Interpretación: el OR < 1 del inicio bulbar para muerte es efecto de riesgos
+    competitivos (gastrostomía antes), no protección.
