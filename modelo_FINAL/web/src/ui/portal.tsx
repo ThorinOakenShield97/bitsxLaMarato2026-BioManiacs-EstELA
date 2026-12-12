@@ -1,3 +1,4 @@
+import { Changes } from './cambios'
 import { ChevronRight, RotateCcw } from 'lucide-react'
 import type { Session } from '@/state/session'
 import type { Page } from '@/features/pages'
@@ -44,6 +45,7 @@ export function Screen({ page, s }: { page: Page; s: Session }) {
   if (page === 'demo') return <Demonstration s={s}/>
   if (page === 'formulario') return <Clinical s={s}/>
   if (!s.current) return <div className="card"><p>{g.empty}</p><Actions/></div>
+  if (page === 'cambios') return <Changes s={s}/>
   if (page === 'calidad') return <Quality s={s}/>
   if (page === 'evolucion') return <Evolution s={s}/>
   return <Results personal={page === 'familia'} s={s}/>

@@ -1,6 +1,6 @@
 import {
   House, ClipboardList, ListChecks, ChartSpline, Users, History,
-  Presentation,
+  ArrowRightLeft, Presentation,
   type LucideIcon,
 } from 'lucide-react'
 import type es from '@/i18n/es.json'
@@ -12,6 +12,7 @@ export const pages = {
   prediccion: ChartSpline,
   familia: Users,
   evolucion: History,
+  cambios: ArrowRightLeft,
   demo: Presentation,
 } satisfies Partial<Record<keyof typeof es.pages, LucideIcon>>
 

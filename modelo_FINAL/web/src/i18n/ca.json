@@ -1,5 +1,8 @@
 {
-  "languages": { "es": "Español", "ca": "Català" },
+  "languages": {
+    "es": "Español",
+    "ca": "Català"
+  },
   "nav": "Seccions",
   "language": "Idioma",
   "skip": "Salta al contingut",
@@ -17,5 +20,14 @@
     "decision": "Corbes de decisió",
     "informe": "Informe imprimible",
     "demo": "Mode de demostració"
+  },
+  "change": {
+    "need": "Calen dues visites aplicables.",
+    "from": "Visita inicial",
+    "to": "Visita posterior",
+    "delta": "Canvi en punts percentuals",
+    "top": "La contribució més gran al canvi de η correspon a",
+    "same": "Sense canvis en el predictor lineal.",
+    "note": "Les contribucions expliquen el canvi del predictor lineal en log-odds. No se sumen com a probabilitats ni indiquen causalitat."
   }
 }

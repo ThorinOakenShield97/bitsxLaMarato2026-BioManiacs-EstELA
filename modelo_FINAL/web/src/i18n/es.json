@@ -184,5 +184,14 @@
     "noPred": "Sin predicción",
     "fixed": "Estos umbrales solo cambian el indicador profesional.",
     "sparse": "Las mediciones ausentes se muestran como huecos."
+  },
+  "change": {
+    "need": "Se necesitan dos visitas aplicables.",
+    "from": "Visita inicial",
+    "to": "Visita posterior",
+    "delta": "Cambio en puntos porcentuales",
+    "top": "La mayor contribución al cambio de η corresponde a",
+    "same": "Sin cambios en el predictor lineal.",
+    "note": "Las contribuciones explican el cambio del predictor lineal en log-odds. No se suman como probabilidades ni indican causalidad."
   }
 }
