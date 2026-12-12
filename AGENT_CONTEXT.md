@@ -55,16 +55,24 @@ la métrica. No se copia el modelo de Lizio 2026; solo se usa como referencia.
 - Son tratamientos recibidos, no necesidad clínica: decirlo explícitamente.
  
 ## Modelo
-- Riesgos competitivos en tiempo discreto: regresión logística multinomial sobre datos persona-mes.
+- PRINCIPAL: super-landmarking en tiempo discreto con riesgos competitivos (src/02_tabla_landmarks.py,
+  src/03_modelo_landmark.py). Cada visita sin evento previo es un landmark t0; filas s = 1..12 meses,
+  intervalo (t0 + 30.44·(s-1), t0 + 30.44·s], hasta el primer evento o la censura; covariables
+  congeladas en t0 (pendientes hasta t0). Regresión logística multinomial (MNLogit) con errores
+  estándar agrupados por subject_id.
 - Salida por intervalo de 1 mes: 0 sin evento, 1 solo gastrostomía, 2 solo VNI,
   3 ambos en el mismo intervalo, 4 muerte.
-- Cada intervalo usa solo la última información disponible al inicio del intervalo.
 - Salidas por paciente y visita: incidencia acumulada a 3, 6 y 12 meses de cada evento;
   P(respiración antes o a la vez que nutrición) = P(solo VNI) + P(ambos);
   P(nutrición primero) = P(solo gastrostomía).
 - Predictores (pocos e interpretables): subescala bulbar (Q1+Q2+Q3), subescala respiratoria
-  (R1+R2+R3), capacidad vital %, % cambio de peso, ΔFS, pendientes previas de bulbar y capacidad
-  vital, edad, sexo, inicio bulbar, mes desde la entrada.
+  (R1+R2+R3), capacidad vital % (+ vc_tipo), % cambio de peso, ΔFS, pendientes previas de bulbar y
+  capacidad vital, edad, sexo, inicio bulbar (bulbar / no_bulbar / desconocido), meses desde el
+  inicio de síntomas, y horizonte s (lineal + cuadrático). NO se usa el mes desde la entrada al
+  ensayo (referencia arbitraria de PRO-ACT que no existe en consulta ni en ASSESS ALL ALS).
+- COMPARACIÓN (no para predecir): modelo mensual persona-mes con covariables actualizadas
+  (src/02_tabla_persona_mes.py, src/03_modelo_multinomial.py); con covariables congeladas
+  infraestima el riesgo a 6-12 meses (results/calibracion_modelo_mensual.png).
 - Extra opcional: segundo modelo para el evento siguiente (gastrostomía → VNI, VNI → gastrostomía).
  
 ## Decisiones (no cambiar sin preguntar al equipo)
@@ -145,3 +153,19 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
   (p. ej. solo VNI a 12 meses: 15 % predicho frente a 25 % observado); (b) el mes de la censura
   se observa solo en parte y entra con y = 0; (c) el evento se fecha en la visita en que se
   detecta (retraso mediano ~20 días según la validación de la etiqueta).
+10. Modelo principal = landmark (ver sección Modelo); el mensual queda solo como comparación.
+    Evaluación con validación cruzada de 5 folds agrupada por subject_id (semilla 42, mismos folds
+    para los dos modelos), AUC con IC 95 % por bootstrap de pacientes (500 réplicas) y calibración
+    frente a Aalen-Johansen. Landmark principal = primera visita; todas las visitas como complemento.
+11. Forma del horizonte s: lineal + cuadrático (elegida por calibración en CV frente a tramos
+    1-2/3-6/7-12: error medio 1,37 vs 1,48 pp en primera visita; AUC iguales).
+12. Indicadores de ausente solo si hay >= 1 % de ausentes en train (con menos, separación perfecta
+    y MNLogit no converge: solo imputación con la mediana). Indicadores casi idénticos (> 99,5 %
+    de coincidencia) se fusionan: meses_desde_inicio_ausente ≈ dfs_ausente (se usa dfs_ausente).
+13. Comprobaciones de etiquetas (docs/comprobaciones_etiquetas.md): R_3 = 4 en todos los
+    landmarks (ninguno sin ítems respiratorios); estado absorbente (rebotes tras el evento en
+    ~14-15 % de los pacientes, se ignoran); la ventana de muerte cambia mucho el nº de muertes
+    (30 días: 145; 60: 230; 90: 276): pendiente decidir un análisis de sensibilidad.
+- Resultado (CV, landmark = primera visita, 12 meses): predicho/observado solo VNI 24,7/24,1 %
+  (mensual congelado 16,4 %), solo gastrostomía 12,6/12,4 % (mensual 5,7 %); AUC 0,82 gastrostomía,
+  0,71 VNI, 0,71 respiración antes o a la vez.

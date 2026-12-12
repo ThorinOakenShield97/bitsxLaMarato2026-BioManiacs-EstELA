@@ -1,0 +1,89 @@
+desenlace_vs_sin_evento,variable,unidad,OR,IC95_inf,IC95_sup,p,coef,ee
+solo_gastrostomia,bulbar,por 1 punto más (0-12),0.6675,0.6372,0.6993,3.348e-65,-0.4042,0.0237
+solo_gastrostomia,respiratoria,por 1 punto más (0-12),0.9724,0.9035,1.047,0.4557,-0.02797,0.0375
+solo_gastrostomia,vc_ausente,vc ausente (imputado con la mediana),1.326,0.9086,1.934,0.1436,0.2818,0.1927
+solo_gastrostomia,vc,por 10 % más del previsto,0.9607,0.9035,1.022,0.2012,-0.004007,0.003135
+solo_gastrostomia,peso_pct_cambio_ausente,peso_pct_cambio ausente (imputado con la mediana),0.8727,0.6667,1.142,0.3219,-0.1361,0.1374
+solo_gastrostomia,peso_pct_cambio,por 5 % de pérdida de peso,1.356,1.243,1.479,7.586e-12,-0.06088,0.008893
+solo_gastrostomia,dfs_ausente,dfs ausente (imputado con la mediana),1.348,0.8787,2.069,0.1713,0.2988,0.2184
+solo_gastrostomia,dfs,"por 0,5 puntos/mes más",1.289,1.167,1.425,6.379e-07,0.5082,0.1021
+solo_gastrostomia,pend_bulbar_ausente,pend_bulbar ausente (imputado con la mediana),1.062,0.6516,1.729,0.8105,0.05971,0.249
+solo_gastrostomia,pend_bulbar,por 1 punto/mes más,0.7947,0.6236,1.013,0.06322,-0.2298,0.1237
+solo_gastrostomia,pend_vc_ausente,pend_vc ausente (imputado con la mediana),0.6535,0.4482,0.9527,0.02699,-0.4254,0.1924
+solo_gastrostomia,pend_vc,por 1 %/mes más,0.9815,0.9533,1.011,0.2096,-0.01868,0.01489
+solo_gastrostomia,edad_ausente,edad ausente (imputado con la mediana),0.848,0.6366,1.13,0.2596,-0.1649,0.1463
+solo_gastrostomia,edad,por 10 años más,1.117,1.008,1.237,0.03439,0.01103,0.005216
+solo_gastrostomia,sexo_mujer,mujer vs hombre,1.097,0.9039,1.332,0.3479,0.09286,0.09892
+solo_gastrostomia,vc_SVC,capacidad vital medida con SVC vs FVC,0.766,0.5767,1.017,0.06563,-0.2666,0.1448
+solo_gastrostomia,inicio_bulbar,inicio bulbar vs no bulbar,1.279,0.994,1.645,0.05572,0.2459,0.1285
+solo_gastrostomia,inicio_desconocido,inicio desconocido vs no bulbar,0.7561,0.4896,1.168,0.2075,-0.2795,0.2218
+solo_gastrostomia,mes_3_5,meses 3-5 desde la entrada vs 0-2,1.13,0.754,1.693,0.5541,0.1221,0.2064
+solo_gastrostomia,mes_6_8,meses 6-8 desde la entrada vs 0-2,1.164,0.7607,1.782,0.4836,0.1521,0.2172
+solo_gastrostomia,mes_9_11,meses 9-11 desde la entrada vs 0-2,1.208,0.7674,1.901,0.4146,0.1888,0.2314
+solo_gastrostomia,mes_12_mas,meses 12-+ desde la entrada vs 0-2,1.413,0.8703,2.293,0.1621,0.3454,0.2471
+solo_vni,bulbar,por 1 punto más (0-12),1.098,1.053,1.145,1.136e-05,0.09348,0.0213
+solo_vni,respiratoria,por 1 punto más (0-12),0.6251,0.597,0.6546,9.368e-89,-0.4698,0.02352
+solo_vni,vc_ausente,vc ausente (imputado con la mediana),1.067,0.7964,1.43,0.6633,0.06501,0.1493
+solo_vni,vc,por 10 % más del previsto,0.768,0.7339,0.8036,4.198e-30,-0.0264,0.002316
+solo_vni,peso_pct_cambio_ausente,peso_pct_cambio ausente (imputado con la mediana),1.017,0.8549,1.209,0.8505,0.01669,0.08852
+solo_vni,peso_pct_cambio,por 5 % de pérdida de peso,1.076,0.9972,1.16,0.05905,-0.01456,0.007712
+solo_vni,dfs_ausente,dfs ausente (imputado con la mediana),1.147,0.785,1.675,0.4789,0.1369,0.1933
+solo_vni,dfs,"por 0,5 puntos/mes más",1.197,1.108,1.292,5.086e-06,0.3589,0.07868
+solo_vni,pend_bulbar_ausente,pend_bulbar ausente (imputado con la mediana),0.8286,0.5825,1.179,0.2956,-0.188,0.1798
+solo_vni,pend_bulbar,por 1 punto/mes más,0.7663,0.6174,0.9512,0.01577,-0.2662,0.1103
+solo_vni,pend_vc_ausente,pend_vc ausente (imputado con la mediana),1.094,0.8172,1.464,0.5468,0.08962,0.1487
+solo_vni,pend_vc,por 1 %/mes más,0.9586,0.9403,0.9772,1.574e-05,-0.04232,0.009801
+solo_vni,edad_ausente,edad ausente (imputado con la mediana),1.244,1.017,1.523,0.0341,0.2186,0.1032
+solo_vni,edad,por 10 años más,1.164,1.085,1.25,2.628e-05,0.0152,0.003617
+solo_vni,sexo_mujer,mujer vs hombre,0.8604,0.7427,0.9968,0.04528,-0.1503,0.07509
+solo_vni,vc_SVC,capacidad vital medida con SVC vs FVC,1.079,0.8845,1.317,0.4522,0.07635,0.1016
+solo_vni,inicio_bulbar,inicio bulbar vs no bulbar,1.114,0.875,1.418,0.3811,0.1079,0.1232
+solo_vni,inicio_desconocido,inicio desconocido vs no bulbar,1.056,0.79,1.412,0.7129,0.0545,0.1481
+solo_vni,mes_3_5,meses 3-5 desde la entrada vs 0-2,1.59,1.187,2.131,0.001897,0.4638,0.1493
+solo_vni,mes_6_8,meses 6-8 desde la entrada vs 0-2,1.432,1.043,1.966,0.02627,0.3591,0.1616
+solo_vni,mes_9_11,meses 9-11 desde la entrada vs 0-2,1.799,1.295,2.5,0.0004666,0.5874,0.1679
+solo_vni,mes_12_mas,meses 12-+ desde la entrada vs 0-2,1.659,1.167,2.358,0.004769,0.5063,0.1794
+ambos,bulbar,por 1 punto más (0-12),0.8247,0.7565,0.8991,1.224e-05,-0.1927,0.04406
+ambos,respiratoria,por 1 punto más (0-12),0.8117,0.7212,0.9137,0.0005481,-0.2086,0.06035
+ambos,vc_ausente,vc ausente (imputado con la mediana),1.751,0.7911,3.874,0.167,0.56,0.4053
+ambos,vc,por 10 % más del previsto,0.7702,0.6847,0.8665,1.391e-05,-0.0261,0.006007
+ambos,peso_pct_cambio_ausente,peso_pct_cambio ausente (imputado con la mediana),1.241,0.7721,1.995,0.3722,0.2161,0.2422
+ambos,peso_pct_cambio,por 5 % de pérdida de peso,1.388,1.181,1.631,6.73e-05,-0.06559,0.01646
+ambos,dfs_ausente,dfs ausente (imputado con la mediana),1.449,0.6834,3.072,0.3335,0.3708,0.3834
+ambos,dfs,"por 0,5 puntos/mes más",1.422,1.202,1.684,4.187e-05,0.7048,0.172
+ambos,pend_bulbar_ausente,pend_bulbar ausente (imputado con la mediana),2.96,0.9452,9.268,0.06243,1.085,0.5824
+ambos,pend_bulbar,por 1 punto/mes más,0.7945,0.4815,1.311,0.3682,-0.23,0.2556
+ambos,pend_vc_ausente,pend_vc ausente (imputado con la mediana),1.228,0.5434,2.777,0.6211,0.2057,0.4161
+ambos,pend_vc,por 1 %/mes más,0.9304,0.8931,0.9693,0.0005574,-0.07212,0.02089
+ambos,edad_ausente,edad ausente (imputado con la mediana),0.9365,0.5334,1.644,0.8192,-0.06563,0.2871
+ambos,edad,por 10 años más,1.433,1.186,1.732,0.0001954,0.03601,0.009666
+ambos,sexo_mujer,mujer vs hombre,0.7628,0.5246,1.109,0.1563,-0.2707,0.191
+ambos,vc_SVC,capacidad vital medida con SVC vs FVC,1.052,0.5958,1.856,0.862,0.05039,0.2899
+ambos,inicio_bulbar,inicio bulbar vs no bulbar,1.132,0.6894,1.859,0.6239,0.1241,0.2531
+ambos,inicio_desconocido,inicio desconocido vs no bulbar,1.436,0.7061,2.919,0.318,0.3616,0.362
+ambos,mes_3_5,meses 3-5 desde la entrada vs 0-2,8.207,2.791,24.13,0.0001307,2.105,0.5503
+ambos,mes_6_8,meses 6-8 desde la entrada vs 0-2,8.783,2.82,27.35,0.0001775,2.173,0.5796
+ambos,mes_9_11,meses 9-11 desde la entrada vs 0-2,4.833,1.423,16.41,0.01155,1.575,0.6238
+ambos,mes_12_mas,meses 12-+ desde la entrada vs 0-2,9.595,2.851,32.3,0.0002605,2.261,0.6192
+muerte,bulbar,por 1 punto más (0-12),0.9437,0.8559,1.04,0.2444,-0.05797,0.04979
+muerte,respiratoria,por 1 punto más (0-12),0.7505,0.6694,0.8414,8.641e-07,-0.287,0.05833
+muerte,vc_ausente,vc ausente (imputado con la mediana),8.429,3.321,21.39,7.26e-06,2.132,0.4752
+muerte,vc,por 10 % más del previsto,0.6217,0.5406,0.715,2.688e-11,-0.04753,0.007134
+muerte,peso_pct_cambio_ausente,peso_pct_cambio ausente (imputado con la mediana),1.962,1.21,3.181,0.006266,0.674,0.2466
+muerte,peso_pct_cambio,por 5 % de pérdida de peso,1.692,1.432,1.998,6.028e-10,-0.1052,0.01699
+muerte,dfs_ausente,dfs ausente (imputado con la mediana),0.6465,0.2224,1.88,0.4231,-0.4362,0.5445
+muerte,dfs,"por 0,5 puntos/mes más",1.695,1.452,1.979,2.215e-11,1.056,0.1578
+muerte,pend_bulbar_ausente,pend_bulbar ausente (imputado con la mediana),1.134,0.3466,3.709,0.8354,0.1256,0.6046
+muerte,pend_bulbar,por 1 punto/mes más,0.6112,0.3608,1.035,0.06715,-0.4923,0.2689
+muerte,pend_vc_ausente,pend_vc ausente (imputado con la mediana),0.6393,0.2666,1.533,0.3161,-0.4474,0.4463
+muerte,pend_vc,por 1 %/mes más,0.9932,0.9379,1.052,0.8158,-0.006814,0.02925
+muerte,edad_ausente,edad ausente (imputado con la mediana),0.7808,0.4077,1.495,0.4553,-0.2475,0.3315
+muerte,edad,por 10 años más,1.866,1.533,2.27,4.89e-10,0.06236,0.01002
+muerte,sexo_mujer,mujer vs hombre,0.5213,0.3412,0.7965,0.002598,-0.6515,0.2163
+muerte,vc_SVC,capacidad vital medida con SVC vs FVC,1.392,0.7229,2.68,0.3225,0.3307,0.3343
+muerte,inicio_bulbar,inicio bulbar vs no bulbar,0.3526,0.1688,0.7366,0.005548,-1.043,0.3759
+muerte,inicio_desconocido,inicio desconocido vs no bulbar,1.054,0.4451,2.494,0.9052,0.05234,0.4396
+muerte,mes_3_5,meses 3-5 desde la entrada vs 0-2,1.805,0.6724,4.847,0.2411,0.5907,0.5039
+muerte,mes_6_8,meses 6-8 desde la entrada vs 0-2,1.907,0.6882,5.283,0.2145,0.6454,0.5199
+muerte,mes_9_11,meses 9-11 desde la entrada vs 0-2,1.434,0.4852,4.238,0.5144,0.3605,0.5529
+muerte,mes_12_mas,meses 12-+ desde la entrada vs 0-2,2.71,0.9061,8.107,0.07448,0.9971,0.559

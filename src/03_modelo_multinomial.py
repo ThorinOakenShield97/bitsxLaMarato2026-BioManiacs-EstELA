@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-03_modelo_multinomial.py
+03_modelo_multinomial.py  (MODELO DE COMPARACIÓN: el principal es 03_modelo_landmark.py)
 Riesgos competitivos en tiempo discreto: regresión logística multinomial sobre persona-mes.
 Salida mensual: 0 sin evento, 1 solo gastrostomía, 2 solo VNI, 3 ambos, 4 muerte.
 
@@ -10,8 +10,8 @@ Salida mensual: 0 sin evento, 1 solo gastrostomía, 2 solo VNI, 3 ambos, 4 muert
 - Evaluación en test a 6 y 12 meses: AUC por causa y calibración por deciles (Aalen-Johansen).
 
 Entrada: data/processed/persona_mes.parquet, visitas.parquet, eventos.parquet
-Salida:  results/odds_ratios.csv, results/metricas.md, results/modelo_coeficientes.json,
-         results/calibracion_*.png, results/odds_ratios.png,
+Salida:  results/odds_ratios_modelo_mensual.csv, results/metricas_modelo_mensual.md, results/modelo_coeficientes_mensual.json,
+         results/calibracion_*.png, results/odds_ratios_modelo_mensual.png,
          data/processed/predicciones_test.parquet (intermedio, no se sube)
 """
 import json
@@ -306,8 +306,8 @@ def main():
     res, medias, metodo, columnas = ajustar(tr, par)
 
     tor = tabla_or(res, columnas)
-    tor.to_csv(RES / "odds_ratios.csv", index=False, float_format="%.4g")
-    grafico_or(tor, RES / "odds_ratios.png")
+    tor.to_csv(RES / "odds_ratios_modelo_mensual.csv", index=False, float_format="%.4g")
+    grafico_or(tor, RES / "odds_ratios_modelo_mensual.png")
 
     # Predicción dinámica y evaluación en test
     L = landmarks(pm, vis, ev, test_ids)
@@ -318,7 +318,7 @@ def main():
         resultados[nombre] = met
         grafico_calibracion(calib, f"Calibración en test · landmark = {nombre} visita"
                             f"{'' if nombre == 'primera' else 's (varias filas por paciente)'}",
-                            RES / f"calibracion_landmark_{nombre}.png")
+                            RES / f"calibracion_modelo_mensual_test_{nombre}.png")
         p = Ln[["subject_id", "dia", "k0"]].copy()
         p["landmark"] = nombre
         for h in HORIZONTES_CIF:
@@ -360,12 +360,12 @@ def main():
                          "sexo_mujer": "1 mujer, 0 hombre"},
         "prediccion": "CIF_j(h) = sum_{s<h} S(s-1)·p_j(s); S(s) = prod p_0; covariables "
                       "congeladas en la visita y mes desde la entrada avanzando",
-    }, open(RES / "modelo_coeficientes.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    }, open(RES / "modelo_coeficientes_mensual.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 
     escribir_metricas(resultados, tor, metodo, tr, test_ids, pm)
-    print(f"\nGuardado en {RES}: odds_ratios.csv, odds_ratios.png, metricas.md, "
-          f"modelo_coeficientes.json, calibracion_landmark_primera.png, "
-          f"calibracion_landmark_todas.png")
+    print(f"\nGuardado en {RES}: odds_ratios_modelo_mensual.csv, odds_ratios_modelo_mensual.png, metricas_modelo_mensual.md, "
+          f"modelo_coeficientes_mensual.json, calibracion_modelo_mensual_test_primera.png, "
+          f"calibracion_modelo_mensual_test_todas.png")
 
 
 def escribir_metricas(resultados, tor, metodo, tr, test_ids, pm):
@@ -386,7 +386,7 @@ def escribir_metricas(resultados, tor, metodo, tr, test_ids, pm):
 Generado por `src/03_modelo_multinomial.py`.
 
 - Modelo: {metodo}. Riesgos competitivos en tiempo discreto (persona-mes), categoría de
-  referencia = sin evento. Odds ratios en `results/odds_ratios.csv` y `results/odds_ratios.png`.
+  referencia = sin evento. Odds ratios en `results/odds_ratios_modelo_mensual.csv` y `results/odds_ratios_modelo_mensual.png`.
 - Partición por paciente 80/20 (semilla {SEMILLA}): train {tr.subject_id.nunique():,} pacientes
   ({len(tr):,} filas); test {len(test_ids):,} pacientes ({len(pm) - len(tr):,} filas).
 - Predicción: covariables de la visita (landmark) congeladas; se encadenan las probabilidades
@@ -401,7 +401,7 @@ Generado por `src/03_modelo_multinomial.py`.
 ## Resultado principal: landmark = primera visita
 {tabla(resultados['primera'])}
 
-Gráfico: `results/calibracion_landmark_primera.png`
+Gráfico: `results/calibracion_modelo_mensual_test_primera.png`
 
 ## Complemento: landmark = todas las visitas (varias filas por paciente)
 Cada paciente aporta una fila por visita anterior a su primer evento, así que las filas no son
@@ -409,7 +409,7 @@ independientes: los AUC y la calibración son descriptivos (sin intervalos de co
 
 {tabla(resultados['todas'])}
 
-Gráfico: `results/calibracion_landmark_todas.png`
+Gráfico: `results/calibracion_modelo_mensual_test_todas.png`
 
 ## Asociaciones con p < 0,05 (OR por unidad clínica)
 | Desenlace vs sin evento | Variable | Unidad | OR (IC 95 %) |
@@ -424,7 +424,7 @@ Gráfico: `results/calibracion_landmark_todas.png`
   registro de "Gastrostomy tube insertion" (docs/validacion_etiqueta_gastrostomia.md).
 - Gastrostomía y VNI son tratamientos recibidos, no necesidad clínica.
 """
-    (RES / "metricas.md").write_text(txt, encoding="utf-8")
+    (RES / "metricas_modelo_mensual.md").write_text(txt, encoding="utf-8")
 
 
 if __name__ == "__main__":
