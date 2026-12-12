@@ -40,3 +40,9 @@ Detalles y límites en `results/metricas.md`, `results/sensibilidad_ventana_muer
 ## Límites
 
 Las etiquetas de PRO-ACT son tratamientos recibidos, no necesidad clínica. El AF-PM externo se evalúa con una etiqueta PRO-ACT de primer evento y solo en registros con FVC (no SVC), por lo que la comparación no equivale a una validación de su desenlace original. No se simula aún la degradación por error de voz: el workbook VOC-ALS no contiene una predicción validada de subescala bulbar ni una correspondencia legible de encabezados que permita estimar ese error sin desarrollar y validar antes un modelo de voz independiente.
+
+## Demo por paciente
+
+La app de Streamlit está en `app/streamlit_app.py`. Instala sus dependencias con `pip install -r modelo_THORIN_CODEX/app/requirements.txt` y ejecútala desde la raíz con `streamlit run modelo_THORIN_CODEX/app/streamlit_app.py`. Comprueba que la persona aún no ha alcanzado los criterios de evento y muestra las incidencias acumuladas a 3, 6 y 12 meses sin guardar las entradas.
+
+La comparación de métricas con el modelo de David está en `docs/comparacion_modelo_david.md`.
