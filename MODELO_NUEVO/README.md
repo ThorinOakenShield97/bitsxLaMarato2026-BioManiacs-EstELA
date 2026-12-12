@@ -20,6 +20,8 @@ como controles para cada causa.
 
 El benchmark binario inspirado en Lizio se ejecuta con el mismo split mediante
 `src/14_benchmark_peg_binario.py`; su informe agregado es `results/benchmark_lizio_afpm.md`.
+La compatibilidad entre PRO-ACT y VOC-ALS y la ruta para su uso están descritas en
+[`docs/compatibilidad_proact_vocals.md`](docs/compatibilidad_proact_vocals.md).
 
 Para regenerar la preparación y el análisis (ajusta `PROACT_DATA_DIR` a la ubicación local de los
 CSV):
