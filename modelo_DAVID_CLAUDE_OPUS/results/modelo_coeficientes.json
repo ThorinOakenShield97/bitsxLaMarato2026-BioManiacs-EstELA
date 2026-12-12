@@ -168,5 +168,18 @@
     "peso_pct_cambio": "% de cambio respecto a la primera medida (negativo = pérdida)",
     "meses_desde_inicio": "(t0 - Onset_Delta) / 30.44"
   },
-  "prediccion": "Para s = 1..12: p(s) = softmax(X(t0, s)·beta); CIF_j(h) = sum_{s<=h} S(s-1)·p_j(s), S(s) = prod_{u<=s} p_0(u). P(respiración antes o a la vez) = CIF_solo_vni + CIF_ambos."
+  "prediccion": "Para s = 1..12: p(s) = softmax(X(t0, s)·beta); CIF_j(h) = sum_{s<=h} S(s-1)·p_j(s), S(s) = prod_{u<=s} p_0(u). P(respiración antes o a la vez) = CIF_solo_vni + CIF_ambos.",
+  "avisos": [
+    {
+      "id": "sin_dfs",
+      "condicion": "dfs ausente (normalmente porque falta la fecha de inicio de síntomas, meses_desde_inicio ausente)",
+      "afecta_a": [
+        "solo_vni",
+        "ambos",
+        "respiracion_antes_o_a_la_vez"
+      ],
+      "mensaje": "Falta la fecha de inicio de los síntomas (no se puede calcular el ΔFS): la predicción respiratoria es menos fiable (AUC 0,56 en este grupo, frente a ~0,70 en el resto). Conviene registrar la fecha de inicio.",
+      "fuente": "results/robustez.md, sección C (subgrupo ΔFS ausente, 12 meses)"
+    }
+  ]
 }

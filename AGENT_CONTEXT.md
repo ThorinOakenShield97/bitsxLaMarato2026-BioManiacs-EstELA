@@ -214,4 +214,17 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
 17. Subgrupos (12 meses, primera visita; inicio, terciles de ΔFS, sexo, edad, vc_tipo): ningún
     subgrupo con |predicho − observado| > 5 puntos. Mayor desviación: ΔFS lento, VNI
     sobreestimada ~4 puntos. AUC de VNI baja (0,56) cuando falta el ΔFS (falta la fecha de inicio).
+18. Utilidad clínica (modelo_DAVID_CLAUDE_OPUS/src/06_utilidad_clinica.py; results/utilidad.md):
+    curvas de decisión con beneficio neto calculado con la incidencia observada de Aalen-Johansen
+    en cada grupo (censura y riesgos competitivos), landmark = primera visita, predicciones fuera
+    de fold. "Mejor" = supera a la mejor alternativa (todos, ninguno, regla) en >= 0,005 de
+    beneficio neto y con >= 20 eventos en el grupo. Plantear la gastrostomía según P(respiración
+    antes o a la vez): útil entre el 12 % y el 50 % a 12 meses y entre el 7 % y el 28 % a 6 meses;
+    la regla simple (bulbar <= 6 o capacidad vital < 50 %) apenas aporta porque selecciona a
+    pacientes con nutrición primero. A 6 meses P(solo VNI + ambos) = P(respiración antes o a la
+    vez): la curva de "derivar a valoración respiratoria" es la misma.
+- REQUISITO DE LA APP: si falta el ΔFS (normalmente por falta de fecha de inicio de síntomas),
+  mostrar un aviso de que la predicción respiratoria (solo VNI, ambos, respiración antes o a la
+  vez) es menos fiable (AUC de VNI a 12 meses 0,56 en ese subgrupo frente a ~0,70). El aviso está
+  en modelo_DAVID_CLAUDE_OPUS/results/modelo_coeficientes.json, campo "avisos" (id "sin_dfs").
 
