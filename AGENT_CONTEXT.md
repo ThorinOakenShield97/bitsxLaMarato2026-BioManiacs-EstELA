@@ -253,4 +253,12 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
     con (c): AUC de solo gastrostomía a 12 meses 0,682 (vs 0,674 con a y 0,824 real). El habla
     conectada apenas ayuda; el límite está en los pocos pacientes con bulbar <= 6.
     modelo_voz.json (data/processed/, no publicar) usa ahora el conjunto (c).
+21. App (modelo_DAVID_CLAUDE_OPUS/app/): solo lee results/modelo_coeficientes.json y resultados
+    agregados; nunca data/processed/. 03 guarda en el JSON "rangos_entrenamiento" (percentiles 1 y
+    99 de cada variable continua en los landmarks) para avisar de valores fuera de rango. El motor
+    (app/motor.py) reproduce 03 con diferencia < 1e-9 (tests/test_app.py). La entrada
+    conversacional (autoinformada) muestra el aviso de que puede diferir del ALSFRS-R del equipo
+    clínico. El mensaje de "hablar pronto de la gastrostomía" se basa en P(respiración antes o a la
+    vez) = solo VNI + ambos, con umbrales ajustables (20 % y 30 % por defecto). Sin voz, chat ni
+    almacenamiento.
 

@@ -301,7 +301,7 @@ def main():
         pred[f"p_respiracion_antes_o_a_la_vez_{h}m"] = oof[forma][:, h - 1, [2, 3]].sum(axis=1)
     pred.to_parquet(PROC / "predicciones_cv.parquet", index=False)
 
-    guardar_json(res, par, columnas, forma)
+    guardar_json(res, par, columnas, forma, L)
     escribir_metricas(metricas, ic, eleccion, forma, n_boot, tor, L, filas)
     tiempos["gráficos, métricas y JSON"] = time.time() - t
 
@@ -360,7 +360,7 @@ def tabla_comparativa(metricas, ic, forma, cj, md=True):
     return "\n".join(lin)
 
 
-def guardar_json(res, par, columnas, forma):
+def guardar_json(res, par, columnas, forma, L):
     coef = {CATEGORIAS[j + 1]: {v: float(res.params.iloc[i, j]) for i, v in enumerate(columnas)}
             for j in range(res.params.shape[1])}
     json.dump({
@@ -385,6 +385,10 @@ def guardar_json(res, par, columnas, forma):
         "prediccion": "Para s = 1..12: p(s) = softmax(X(t0, s)·beta); "
                       "CIF_j(h) = sum_{s<=h} S(s-1)·p_j(s), S(s) = prod_{u<=s} p_0(u). "
                       "P(respiración antes o a la vez) = CIF_solo_vni + CIF_ambos.",
+        # Percentiles 1 y 99 de cada variable continua en los landmarks de entrenamiento
+        # (agregados): la app avisa si un paciente nuevo queda fuera de este rango.
+        "rangos_entrenamiento": {c: {"p1": float(L[c].quantile(0.01)),
+                                     "p99": float(L[c].quantile(0.99))} for c in CONTINUAS},
         # Avisos que la app debe mostrar (requisito; ver AGENT_CONTEXT.md y results/robustez.md)
         "avisos": [
             {"id": "sin_dfs",
