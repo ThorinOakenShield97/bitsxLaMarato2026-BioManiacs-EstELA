@@ -113,6 +113,7 @@ test('una sola visita permite calcular y ver el paso 2', async ({ page }) => {
   await visit.getByRole('spinbutton', { name: es.form.total, exact: true }).fill('40')
   await visit.getByRole('spinbutton', { name: es.form.bulbar, exact: true }).fill('11')
   await visit.getByRole('spinbutton', { name: es.form.respiratoria, exact: true }).fill('12')
+  await visit.locator('details.optional-measures summary').click()
   await visit.getByRole('spinbutton', { name: es.form.vc }).fill('80')
   await visit.getByLabel(es.form.type).selectOption('FVC')
   await visit.getByRole('spinbutton', { name: es.form.weight, exact: true }).fill('75')

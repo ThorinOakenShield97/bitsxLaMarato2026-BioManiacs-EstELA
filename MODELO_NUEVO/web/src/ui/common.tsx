@@ -6,13 +6,19 @@ import type { Warning, Prediction } from '@/engine'
 
 import { number } from '@/domain/display'
 
-export function Link({ page }: { page: Page }) {
-  return <Button asChild><a href={'#' + page}>{text.pages[page]}</a></Button>
+export function Link({ page, label: title }: { page: Page; label?: string }) {
+  return <Button asChild><a href={'#' + page}>{title ?? text.pages[page]}</a></Button>
 }
 export function VisitPicker({ s }: { s: Session }) {
   return <label className="field">{text.general.visit}
     <select value={s.index} onChange={e => s.select(+e.target.value)}>
-      {s.names.map((name,i) => <option key={i} value={i}>{name}</option>)}
+      {s.names.map((name,i) => {
+        const label = s.demo
+          ? text.general.visitDay.replace('{{visit}}', String(i + 1))
+            .replace('{{day}}', number(s.predictions[i].dia))
+          : text.general.visitDate.replace('{{visit}}', String(i + 1)).replace('{{date}}', name)
+        return <option key={i} value={i}>{label}</option>
+      })}
     </select>
   </label>
 }

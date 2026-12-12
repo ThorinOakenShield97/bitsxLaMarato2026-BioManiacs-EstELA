@@ -18,18 +18,32 @@ function Actions() {
   return <div className="row"><Link page="formulario"/><Link page="demo"/><Link page="cientifico"/></div>
 }
 
+function demoVisitCount(count: number) {
+  const template = count === 1 ? text.general.demoOneVisit : text.general.demoVisits
+  return template.replace('{{count}}', String(count))
+}
+
 function Demonstration({ s }: { s: Session }) {
   return <>
-    <p>{text.general.demoIntro}</p>
-    <section className="card">
+    <p className="demo-intro">{text.general.demoIntro}</p>
+    <p className="notice demo-synthetic-note">{text.general.demoSyntheticNote}</p>
+    <section className="card demo-cases">
       {demos.map((d,i) => <button key={d.id} type="button" className="choice"
         aria-pressed={s.demo === d} onClick={() => s.choose(d)}>
-        <span>{i + 1}. {exported(d.descripcion)}</span><ChevronRight aria-hidden/>
+        <span className="demo-case-copy"><strong>{i + 1}. {exported(d.descripcion)}</strong>
+          <small>{demoVisitCount(d.registros.length)}</small></span>
+        <ChevronRight aria-hidden/>
       </button>)}
     </section>
     {s.demo && <section className="card" aria-live="polite">
-      <h2>{text.general.guide}</h2><p>{exported(s.demo.guion)}</p>
-      <div className="row"><Link page="prediccion"/><Link page="familia"/><Link page="evolucion"/><Link page="calidad"/></div>
+      <h2>{text.general.guide}</h2>
+      <p className="demo-history">{(s.demo.registros.length === 1 ? text.general.demoSelectedOne : text.general.demoSelected)
+        .replace('{{count}}', String(s.demo.registros.length))}</p>
+      <p>{exported(s.demo.guion)}</p>
+      <div className="row">
+        <Link page="familia" label={text.general.steps[1]}/>
+        <Link page="prediccion" label={text.general.steps[2]}/>
+      </div>
       <Button variant="ghost" onClick={() => s.choose(demos[(demos.indexOf(s.demo!) + 1) % demos.length])}>{text.general.demoNext}</Button>
     </section>}
   </>
@@ -45,6 +59,10 @@ function Help() {
           <span aria-hidden="true">{index + 1}</span><p>{step}</p>
         </li>)}
       </ol>
+    </section>
+    <section className="card help-demo-card">
+      <div><h2>{text.general.helpDemoTitle}</h2><p>{text.general.helpDemoIntro}</p></div>
+      <Button asChild><a href="#demo">{text.general.helpDemoAction}<ChevronRight size={17} aria-hidden="true"/></a></Button>
     </section>
     <section className="card faq-card" aria-labelledby="faq-title">
       <h2 id="faq-title">{text.general.faqTitle}</h2>
