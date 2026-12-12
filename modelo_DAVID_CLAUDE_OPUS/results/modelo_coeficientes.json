@@ -169,6 +169,44 @@
     "meses_desde_inicio": "(t0 - Onset_Delta) / 30.44"
   },
   "prediccion": "Para s = 1..12: p(s) = softmax(X(t0, s)·beta); CIF_j(h) = sum_{s<=h} S(s-1)·p_j(s), S(s) = prod_{u<=s} p_0(u). P(respiración antes o a la vez) = CIF_solo_vni + CIF_ambos.",
+  "rangos_entrenamiento": {
+    "bulbar": {
+      "p1": 3.0,
+      "p99": 12.0
+    },
+    "respiratoria": {
+      "p1": 7.0,
+      "p99": 12.0
+    },
+    "vc": {
+      "p1": 27.0,
+      "p99": 129.0
+    },
+    "peso_pct_cambio": {
+      "p1": -14.793388429752074,
+      "p99": 9.916153181687337
+    },
+    "dfs": {
+      "p1": 0.07037662657357593,
+      "p99": 2.0890964571236195
+    },
+    "pend_bulbar": {
+      "p1": -1.2875083592389085,
+      "p99": 0.8010526315789473
+    },
+    "pend_vc": {
+      "p1": -15.120795756914394,
+      "p99": 8.277178082191783
+    },
+    "edad": {
+      "p1": 28.0,
+      "p99": 78.0
+    },
+    "meses_desde_inicio": {
+      "p1": 6.307818659658344,
+      "p99": 61.038107752956634
+    }
+  },
   "avisos": [
     {
       "id": "sin_dfs",

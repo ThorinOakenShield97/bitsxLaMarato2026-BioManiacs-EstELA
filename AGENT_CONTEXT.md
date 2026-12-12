@@ -253,4 +253,25 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
     con (c): AUC de solo gastrostomía a 12 meses 0,682 (vs 0,674 con a y 0,824 real). El habla
     conectada apenas ayuda; el límite está en los pocos pacientes con bulbar <= 6.
     modelo_voz.json (data/processed/, no publicar) usa ahora el conjunto (c).
+21. App (modelo_DAVID_CLAUDE_OPUS/app/): solo lee results/modelo_coeficientes.json y resultados
+    agregados; nunca data/processed/. 03 guarda en el JSON "rangos_entrenamiento" (percentiles 1 y
+    99 de cada variable continua en los landmarks) para avisar de valores fuera de rango. El motor
+    (app/motor.py) reproduce 03 con diferencia < 1e-9 (tests/test_app.py). La entrada
+    conversacional (autoinformada) muestra el aviso de que puede diferir del ALSFRS-R del equipo
+    clínico. El mensaje de "hablar pronto de la gastrostomía" se basa en P(respiración antes o a la
+    vez) = solo VNI + ambos, con umbrales ajustables (20 % y 30 % por defecto). Sin voz, chat ni
+    almacenamiento.
+
+## Referencias
+- PRO-ACT: Atassi N, Berry J, Shui A, et al. The PRO-ACT database: design, initial analyses, and
+  predictive features. Neurology. 2014;83(19):1719-1725.
+- Lizio A, Lops J, Farè M, Pezzera S, Piras R, Sideri R, Tornabene D, Lunetta C, Diamanti L,
+  Sansone VA, Cerri F. Development and validation of predictive models for 6-month gastrostomy
+  timing in amyotrophic lateral sclerosis. BMJ Neurol Open. 2026;8:e001336.
+  doi:10.1136/bmjno-2025-001336.
+- King's staging: Roche JC, Rojas-Garcia R, Scott KM, et al. A proposed staging system for
+  amyotrophic lateral sclerosis. Brain. 2012;135(Pt 3):847-852.
+- VOC-ALS: Dubbioso R, Spisto M, Verde L, Iuzzolino VV, Senerchia G, Salvatore E, et al., Sannino G.
+  Voice signals database of ALS patients with different dysarthria severity and healthy controls.
+  Scientific Data. 2024;11:800.
 

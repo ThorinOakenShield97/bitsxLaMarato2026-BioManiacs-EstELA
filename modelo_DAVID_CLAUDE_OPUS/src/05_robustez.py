@@ -52,6 +52,10 @@ N_BOOT = 500
 UMBRAL_CALIB_PP = 5.0
 MIN_EVENTOS_IND = 5   # eventos mínimos de cada tipo entre los ausentes para crear indicador
 LIZIO = {"intercepto": 3.324, "edad": 0.073, "bulbar": -0.694, "fvc": -0.032}
+CITA_LIZIO = ("Lizio A, Lops J, Farè M, Pezzera S, Piras R, Sideri R, Tornabene D, Lunetta C, "
+              "Diamanti L, Sansone VA, Cerri F. Development and validation of predictive models for "
+              "6-month gastrostomy timing in amyotrophic lateral sclerosis. BMJ Neurol Open. "
+              "2026;8:e001336. doi:10.1136/bmjno-2025-001336.")
 
 CONT_S = {k: v for k, v in lm.CONTINUAS.items() if k != "respiratoria"}
 BIN_S = {"sexo_mujer": "mujer vs hombre", "vc_SVC": "capacidad vital con SVC vs FVC",
@@ -499,6 +503,7 @@ def informe(tab_a, tor_s, tor_m, info_a, tab_b, excl_b, sg, tiempos):
 
     # B
     L += ["## B. Comparación con Lizio 2026 (AF-PM), gastrostomía a 6 meses",
+          f"Referencia: {CITA_LIZIO}", "",
           "AF-PM: logit(p) = 3,324 + 0,073·edad − 0,694·bulbar − 0,032·FVC%, aplicado sin "
           "reentrenar en la primera visita de la muestra principal. Desenlace: solo gastrostomía "
           "o ambos en 6 meses. Nuestro modelo: predicción fuera de fold (CV). Mismos pacientes y "

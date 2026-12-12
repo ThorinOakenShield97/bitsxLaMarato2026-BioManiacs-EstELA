@@ -110,3 +110,31 @@ estimación baja.
 - El evento se fecha en la visita en que se detecta.
 - El mes de la censura se observa solo en parte.
 - Solo hay validación interna; falta la externa en ASSESS ALL ALS.
+
+## App (Streamlit)
+App de apoyo a la decisión compartida con dos perfiles (Neurólogo / Paciente y familia) y una
+pestaña "Sobre el modelo". Solo usa `results/modelo_coeficientes.json` y resultados agregados de
+`results/` y `docs/`; nunca datos de pacientes ni `data/processed/`. Lo introducido vive solo en la
+sesión (no se guarda ni se envía; estadísticas de uso de Streamlit desactivadas). Los pacientes de
+ejemplo son inventados. El análisis de voz no entra en el cálculo.
+
+```bash
+.venv/bin/pip install streamlit plotly        # una vez
+cd modelo_DAVID_CLAUDE_OPUS && ../.venv/bin/streamlit run app/app.py
+```
+Se abre en http://localhost:8501 (también desde el móvil en la misma red, con la "Network URL" que
+muestra Streamlit). Arrancando desde `modelo_DAVID_CLAUDE_OPUS/` se aplica el tema de
+`.streamlit/config.toml`; desde otro directorio la app funciona igual (rutas relativas a
+`app/`), aunque Streamlit no lee ese archivo de tema.
+
+- `app/motor.py`: cálculo del modelo landmark a partir del JSON (sin Streamlit).
+- `app/app.py`: interfaz.
+- `tests/test_app.py`: comprueba que el motor reproduce exactamente `src/03_modelo_landmark.py`
+  (85 landmarks reales y 7 vectores sintéticos, diferencia < 1e-9) y las pendientes de `01`.
+  Ejecutar: `.venv/bin/python modelo_DAVID_CLAUDE_OPUS/tests/test_app.py` (necesita `data/processed/`).
+
+## Referencias
+- Lizio A, Lops J, Farè M, Pezzera S, Piras R, Sideri R, Tornabene D, Lunetta C, Diamanti L, Sansone VA, Cerri F. Development and validation of predictive models for 6-month gastrostomy timing in amyotrophic lateral sclerosis. BMJ Neurol Open. 2026;8:e001336. doi:10.1136/bmjno-2025-001336.
+- Dubbioso R, Spisto M, Verde L, et al. Voice signals database of ALS patients with different
+  dysarthria severity and healthy controls. Scientific Data. 2024;11:800 (VOC-ALS).
+
