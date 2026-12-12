@@ -127,10 +127,8 @@ def primer_evento(der, desen, t0, etiqueta):
 def auc(y, s):
     y = np.asarray(y, bool); s = np.asarray(s, float)
     n1, n0 = y.sum(), (~y).sum()
-    orden = s.argsort(); rk = np.empty(len(s)); rk[orden] = np.arange(1, len(s) + 1)
-    for v in np.unique(s):                                    # rangos medios en empates
-        m = s == v
-        rk[m] = rk[m].mean()
+    _, inv, cnt = np.unique(s, return_inverse=True, return_counts=True)
+    rk = (np.cumsum(cnt) - (cnt - 1) / 2)[inv]               # rangos medios en empates, O(n log n)
     return float((rk[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
 
 
@@ -222,6 +220,105 @@ def metricas(L, n_boot=200, seed=42):
 
 
 # --------------------------------------------------------------------------- #
+# Recalibración del intercepto (un desplazamiento δ_k por causa, sumado a β0_k = coef. de 'const')
+# --------------------------------------------------------------------------- #
+CATS = ["solo_gastrostomia", "solo_vni", "ambos", "muerte"]
+H_RECAL = 12
+
+
+def disenos(xs, modelo):
+    """Vectores de diseño (n, 12, p) calculados una sola vez (motor de la web)."""
+    return np.array([[mw.motor.vector_diseno(x, modelo, s) for s in range(1, mw.HMAX + 1)] for x in xs])
+
+
+def cif_desde(D, beta):
+    """CIF (n, 12, 4) para unos coeficientes beta (p, 4); mismo cálculo que motor_web.predecir."""
+    eta = D @ beta
+    m = np.maximum(0.0, eta.max(axis=2, keepdims=True))
+    z = np.exp(np.concatenate([np.zeros(eta.shape[:2] + (1,)), eta], axis=2) - m)
+    p = z / z.sum(axis=2, keepdims=True)
+    S = np.cumprod(p[:, :, 0], axis=1)
+    S_prev = np.concatenate([np.ones((len(D), 1)), S[:, :-1]], axis=1)
+    return np.cumsum(S_prev[:, :, None] * p[:, :, 1:], axis=1)
+
+
+def recalibrar(D, beta, i_const, T, E, max_iter=200, tol=1e-10):
+    """δ (4) tal que la incidencia predicha media a 12 m = observada (Aalen-Johansen) en cada
+    causa con >= 20 casos (las demás, δ = 0). Iteración δ_k += log(obs_k / pred_k)."""
+    T, E = np.asarray(T), np.asarray(E)
+    obs = np.array([aalen_johansen(T, E, [k + 1], H_RECAL) for k in range(4)])
+    casos = np.array([((E == k + 1) & (T <= H_RECAL)).sum() for k in range(4)])
+    act = [k for k in range(4) if casos[k] >= N_MIN and obs[k] > 0]
+    delta = np.zeros(4)
+    for it in range(max_iter):
+        b = beta.copy(); b[i_const] += delta
+        pred = cif_desde(D, b)[:, H_RECAL - 1].mean(axis=0)
+        paso = np.zeros(4)
+        paso[act] = np.log(obs[act] / pred[act])
+        delta += paso
+        if np.abs(paso).max() < tol:
+            break
+    return delta, [CATS[k] for k in act], it + 1
+
+
+def resumen_calibracion(met):
+    """Predicho, observado, diferencia (pp) y error por grupos de riesgo, por horizonte y causa."""
+    out = []
+    for f in met:
+        cal = f.get("calibracion") or []
+        out.append({"H": f["H"], "causa": f["causa"], "predicho": f["predicho_medio"],
+                    "observado": f["observado_aalen_johansen"],
+                    "predicho_menos_observado_pp": 100 * (f["predicho_medio"] - f["observado_aalen_johansen"]),
+                    "error_calibracion_grupos_pp": (100 * float(np.mean([abs(g["predicho"] - g["observado"]) for g in cal]))
+                                                    if cal else None),
+                    "AUC": f["AUC"]})
+    return out
+
+
+def con_cif(L, cif):
+    return [{**x, "cif": cif[i].tolist()} for i, x in enumerate(L)]
+
+
+def bloque_recalibracion(L, modelo):
+    """Recalibración en la muestra y con validación cruzada en 2 mitades por paciente."""
+    D = disenos([x["x"] for x in L], modelo)
+    beta = mw.motor._beta(modelo)
+    i_const = modelo["variables"].index("const")
+    T, E = np.array([x["s"] for x in L]), np.array([x["cod"] for x in L])
+    cif0 = cif_desde(D, beta)
+    assert np.abs(cif0 - np.array([x["cif"] for x in L])).max() < 1e-12, "cif_desde != motor_web"
+    delta, act, it = recalibrar(D, beta, i_const, T, E)
+    b = beta.copy(); b[i_const] += delta
+    cif_en = cif_desde(D, b)
+    # Validación cruzada: se estima δ en una mitad de pacientes y se aplica a la otra
+    pids = np.array([x["pid"] for x in L])
+    u = np.unique(pids)
+    mitad = dict(zip(np.random.default_rng(42).permutation(u), np.arange(len(u)) % 2))
+    f = np.array([mitad[p_] for p_ in pids])
+    cif_cv = np.zeros_like(cif0)
+    deltas_cv = []
+    for k in (0, 1):
+        tr, te = f != k, f == k
+        d_k, _, _ = recalibrar(D[tr], beta, i_const, T[tr], E[tr])
+        deltas_cv.append(dict(zip(CATS, d_k.tolist())))
+        bk = beta.copy(); bk[i_const] += d_k
+        cif_cv[te] = cif_desde(D[te], bk)
+    return {
+        "delta_intercepto": dict(zip(CATS, delta.tolist())),
+        "como_aplicarlo": "sumar delta_intercepto[k] al coeficiente 'const' de la categoría k "
+                          "(modelo_coeficientes.json -> coeficientes[k]['const'])",
+        "causas_recalibradas": act, "iteraciones": it, "horizonte_ajuste_meses": H_RECAL,
+        "nota": "δ iguala la incidencia predicha media y la observada (Aalen-Johansen) a 12 meses; "
+                "causas con < 20 casos no se recalibran (δ = 0). 'en_muestra' es optimista; "
+                "'validacion_cruzada_2_mitades' estima δ en una mitad de pacientes y evalúa en la otra.",
+        "delta_por_mitad": deltas_cv,
+        "antes": resumen_calibracion(metricas(L)),
+        "despues_en_muestra": resumen_calibracion(metricas(con_cif(L, cif_en))),
+        "despues_validacion_cruzada_2_mitades": resumen_calibracion(metricas(con_cif(L, cif_cv))),
+    }
+
+
+# --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description="Validación externa federada (solo métricas agregadas).")
     ap.add_argument("csv")
@@ -230,12 +327,13 @@ def main():
     ap.add_argument("--etiqueta", choices=["alsfrs", "dispositivos"], default="alsfrs",
                     help="cómo se definen gastrostomía y VNI (alsfrs = como el entrenamiento)")
     ap.add_argument("--modelo", default=str(RAIZ / "results/modelo_coeficientes.json"))
+    ap.add_argument("--sin-recalibrar", action="store_true", help="no estimar la recalibración del intercepto")
     a = ap.parse_args()
     modelo = json.load(open(a.modelo, encoding="utf-8"))
     pacientes = leer_pacientes(a.csv)
     excl = {"menos_de_2_visitas": 0, "no_aplica_en_la_primera_visita": 0}
     L = []
-    for p in pacientes:
+    for pid, p in enumerate(pacientes):
         der = mw.derivar(p)
         if len(der) < 2:
             excl["menos_de_2_visitas"] += 1
@@ -249,7 +347,7 @@ def main():
             if s <= 0:
                 continue
             cif = mw.predecir(d["x"], modelo)["cif"]
-            L.append({"cod": cod, "s": s, "cif": cif})
+            L.append({"cod": cod, "s": s, "cif": cif, "x": d["x"], "pid": pid})   # x y pid: solo en memoria
     if len(L) < N_MIN:
         raise SystemExit(f"Menos de {N_MIN} landmarks evaluables: no se informa ninguna métrica.")
     res = {"modelo": modelo.get("modelo"), "metodo_ajuste": modelo.get("metodo_ajuste"),
@@ -258,6 +356,8 @@ def main():
            "excluidos": {k: (v if v >= N_MIN or v == 0 else "<20") for k, v in excl.items()},
            "n_landmarks": len(L), "supresion": f"cifras con < {N_MIN} personas, casos o controles suprimidas",
            "metricas": metricas(L)}
+    if not a.sin_recalibrar:
+        res["recalibracion"] = bloque_recalibracion(L, modelo)
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
     (out / "metricas_agregadas.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     nombres = {"solo_gastrostomia": "solo gastrostomía", "solo_vni": "solo VNI", "ambos": "ambos",
@@ -270,6 +370,18 @@ def main():
         auc_txt = "suprimido" if f["AUC"] is None else f"{f['AUC']:.3f} [{f['AUC_IC95'][0]:.3f}–{f['AUC_IC95'][1]:.3f}]"
         lin.append(f"| {f['H']} m | {nombres[f['causa']]} | {auc_txt} | {f['casos']} / {f['controles']} | "
                    f"{100 * f['predicho_medio']:.1f} / {100 * f['observado_aalen_johansen']:.1f} % |")
+    if "recalibracion" in res:
+        rc = res["recalibracion"]
+        lin += ["", "## Recalibración del intercepto (δ sumado a β0 de cada causa)", "",
+                "δ: " + ", ".join(f"{nombres[k]} {v:+.3f}" for k, v in rc["delta_intercepto"].items())
+                + f" (causas recalibradas: {', '.join(nombres[c] for c in rc['causas_recalibradas']) or 'ninguna'}).",
+                "", "| H | Desenlace | Pred. − obs. antes | Después (en muestra) | Después (validación cruzada) | Error por grupos antes / después (VC) |",
+                "|---|---|---|---|---|---|"]
+        for a0, a1, a2 in zip(rc["antes"], rc["despues_en_muestra"], rc["despues_validacion_cruzada_2_mitades"]):
+            e0, e2 = a0["error_calibracion_grupos_pp"], a2["error_calibracion_grupos_pp"]
+            lin.append(f"| {a0['H']} m | {nombres[a0['causa']]} | {a0['predicho_menos_observado_pp']:+.1f} pp | "
+                       f"{a1['predicho_menos_observado_pp']:+.1f} pp | {a2['predicho_menos_observado_pp']:+.1f} pp | "
+                       f"{'—' if e0 is None else f'{e0:.1f}'} / {'—' if e2 is None else f'{e2:.1f}'} pp |")
     (out / "metricas_agregadas.md").write_text("\n".join(lin) + "\n", encoding="utf-8")
     print("\n".join(lin))
     print(f"\nGuardado en {out}/ (metricas_agregadas.json y .md). Solo agregados.")

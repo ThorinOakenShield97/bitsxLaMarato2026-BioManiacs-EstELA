@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react'
 import { dataQuality, predictAllVisits, type Model } from '@/engine'
-import { asPatient, type FormData } from '@/domain/clinical'
+import { asPatient, type FormData, type History } from '@/domain/clinical'
 import { defaults } from '@/domain/display'
 import type { Demo } from '@/content/portal'
 import es from '@/i18n/es.json'
 
 export function useSession(model: Model) {
-  const [rows, setRows] = useState<FormData[]>([])
+  const [history, setHistory] = useState<History>({ id: '', entries: [] })
+  const rows = history.entries
   const [demo, setDemo] = useState<Demo>()
   const [index, select] = useState(0)
   const [thresholds, configure] = useState(defaults)
@@ -16,7 +17,8 @@ export function useSession(model: Model) {
   const names = predictions.map((v, i) => demo ? es.general.day + ' ' + v.dia :
     rows[i].date.split('-').reverse().join('/'))
   const update = (entries: FormData[], i: number) => {
-    setRows(entries)
+    const id = entries.length ? history.id || crypto.randomUUID() : ''
+    setHistory({ id, entries })
     select(Math.max(0, Math.min(i, entries.length - 1)))
   }
   const choose = (entry?: Demo) => {

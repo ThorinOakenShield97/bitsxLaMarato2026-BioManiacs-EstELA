@@ -9,8 +9,10 @@ import { Button } from './button'
 import { Derived, Link } from './common'
 
 const f = es.form
-function Editor({ s, index, close }: { s: Session; index: number; close: () => void }) {
-  const { rows, model } = s
+function Editor({ s, rows, index, close }: {
+  s: Session; rows: FormData[]; index: number; close: () => void
+}) {
+  const { model } = s
   const { register, handleSubmit, control, getFieldState, formState } = useForm<FormData>({
     defaultValues: initial(rows, index), resolver: zodResolver(validation(model, rows, index)),
   })
@@ -72,8 +74,14 @@ function Editor({ s, index, close }: { s: Session; index: number; close: () => v
 
 export function Clinical({ s }: { s: Session }) {
   const [edit, setEdit] = useState<number | null>(null)
+  const [pending, setPending] = useState<FormData[]>()
+  function begin(i: number) {
+    setEdit(i)
+    document.querySelector('main')?.scrollTo?.(0,0)
+  }
   if (s.demo) return <div className="card"><p>{f.demo}</p><Button onClick={() => s.choose()}>{f.back}</Button></div>
-  if (!s.rows.length || edit != null) return <Editor s={s} index={edit ?? 0} close={() => {
+  if (!s.rows.length || edit != null) return <Editor s={s} rows={pending ?? s.rows} index={edit ?? 0} close={() => {
+    setPending(undefined)
     setEdit(null)
     document.querySelector('main')?.scrollTo?.(0,0)
   }}/>
@@ -81,19 +89,21 @@ export function Clinical({ s }: { s: Session }) {
     if (!confirm(f.remove)) return
     const rows = s.rows.filter((_, n) => n !== i)
     if (!i && rows.length) {
-      const { age, sex, onset, start } = s.rows[0]
-      rows[0] = { ...rows[0], age, sex, onset, start }
-      setEdit(0)
+      const { sex, onset, start } = s.rows[0]
+      rows[0] = { ...rows[0], age: '', sex, onset, start }
+      setPending(rows)
+      begin(0)
+      return
     }
     s.update(rows, i)
   }
   return <>
     <section className="card">
       <div className="between"><h2>{f.history}</h2>
-        <Button onClick={() => setEdit(s.rows.length)}>{f.add}</Button></div>
+        <Button onClick={() => begin(s.rows.length)}>{f.add}</Button></div>
       {s.names.map((name, i) => <div className="between" key={name}>
         <Button variant={s.index === i ? 'default' : 'ghost'} onClick={() => s.select(i)}>{name}</Button>
-        <div className="row"><Button variant="ghost" onClick={() => setEdit(i)}>{f.edit}</Button>
+        <div className="row"><Button variant="ghost" onClick={() => begin(i)}>{f.edit}</Button>
           <Button variant="ghost" onClick={() => remove(i)}>{f.delete}</Button></div>
       </div>)}
       <Button variant="ghost" onClick={() => { if (confirm(f.confirm)) s.update([],0) }}>{f.clear}</Button>

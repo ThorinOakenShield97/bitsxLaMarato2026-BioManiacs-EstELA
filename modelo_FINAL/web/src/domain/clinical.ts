@@ -19,7 +19,7 @@ export const empty: FormData = {
 }
 export function initial(rows: FormData[], index: number) {
   const { age, sex, onset, start } = rows[0] ?? empty
-  return rows[index] ?? { ...empty, age, sex, onset, start }
+  return { ...(rows[index] ?? empty), age, sex, onset, start }
 }
 const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86400000
 export function validation(model: Model, rows: FormData[], index: number) {

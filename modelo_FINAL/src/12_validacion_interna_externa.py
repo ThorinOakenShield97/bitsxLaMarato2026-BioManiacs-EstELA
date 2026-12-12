@@ -32,6 +32,13 @@ import pandas as pd
 from scipy import stats
 from sklearn.metrics import roc_auc_score
 
+_spec_v = importlib.util.spec_from_file_location(
+    "validar", Path(__file__).resolve().parent.parent / "validacion_externa/validar.py")
+validar = importlib.util.module_from_spec(_spec_v)
+_spec_v.loader.exec_module(validar)
+COLS_X = ["bulbar", "respiratoria", "vc", "vc_tipo", "peso_pct_cambio", "dfs", "pend_bulbar",
+          "pend_vc", "edad", "sexo_mujer", "inicio_bulbar", "meses_desde_inicio"]
+
 RAIZ = Path(__file__).resolve().parent.parent   # modelo_FINAL/
 SRC, PROC, RES = RAIZ / "src", RAIZ / "data/processed", RAIZ / "results"
 N_BOOT = 300
@@ -79,6 +86,24 @@ def grupos(L, vis, m01):
     return principal, secundario, g
 
 
+def recalibracion_grupo(res, par, cols, forma, Lt, cif):
+    """Recalibración del intercepto (validar.py) en el grupo excluido, con el modelo entrenado sin él."""
+    modelo_tr = {"variables": cols, "forma_horizonte": forma,
+                 "coeficientes": {c: {v: float(res.params.iloc[i, j]) for i, v in enumerate(cols)}
+                                  for j, c in enumerate(validar.CATS)},
+                 "medianas_imputacion": par["medianas"], "moda_sexo_mujer": par["moda_sexo"]}
+    Lv = []
+    for i, r in enumerate(Lt[COLS_X + ["s_evento", "cod", "subject_id"]].to_dict("records")):
+        x = {k: (None if isinstance(r[k], float) and np.isnan(r[k]) else r[k]) for k in COLS_X}
+        Lv.append({"x": x, "s": int(r["s_evento"]), "cod": int(r["cod"]), "pid": r["subject_id"],
+                   "cif": cif[i, :, 1:].tolist()})
+    rc = validar.bloque_recalibracion(Lv, modelo_tr)
+    sel = lambda lista: [f for f in lista if f["causa"] in CAUSAS]
+    return {"delta_intercepto": rc["delta_intercepto"], "causas_recalibradas": rc["causas_recalibradas"],
+            "antes": sel(rc["antes"]), "despues_en_muestra": sel(rc["despues_en_muestra"]),
+            "despues_validacion_cruzada_2_mitades": sel(rc["despues_validacion_cruzada_2_mitades"])}
+
+
 def evaluar_grupo(lm, L, filas, forma, grupo_de, nombre, rng):
     te_ids = set(grupo_de[grupo_de == nombre].index)
     tr_L, tr_f = L[~L.subject_id.isin(te_ids)], filas[~filas.subject_id.isin(te_ids)]
@@ -86,6 +111,7 @@ def evaluar_grupo(lm, L, filas, forma, grupo_de, nombre, rng):
     res, _ = lm.ajustar(tr_f, par)
     Lt = L[L.subject_id.isin(te_ids) & (L.primera_visita == 1)].reset_index(drop=True)
     cif = lm.predecir_cif(res, par, Lt)
+    recal = recalibracion_grupo(res, par, list(lm.disenar(Lt.head(1), par, np.array([1])).columns), forma, Lt, cif)
     out = []
     T, E = Lt.s_evento.to_numpy(), Lt.cod.to_numpy()
     for H in (6, 12):
@@ -112,7 +138,7 @@ def evaluar_grupo(lm, L, filas, forma, grupo_de, nombre, rng):
                         "predicho": float(p.mean()), "observado": float(obs),
                         "error_calibracion_deciles": ici,
                         "pred_menos_obs_pp": float(100 * (p.mean() - obs)), "metodo_ajuste": getattr(res, "metodo", "")})
-    return out
+    return out, recal
 
 
 def metaanalisis(filas):
@@ -155,13 +181,14 @@ def main():
                         "fijada_antes_de_resultados": True},
               "grupos_crudos": {k: int(v) for k, v in crudo.value_counts().items() if v >= N_MIN}}
     for nombre_part, part in [("principal", principal), ("secundario", secundario)]:
-        filas_r = []
+        filas_r, recal = [], {}
         for g in sorted(part.unique()):
             n = int((part == g).sum())
             if n < N_MIN:
                 continue
             t = time.time()
-            filas_r += evaluar_grupo(lm, L, filas, forma, part, g, rng)
+            fr, recal[g] = evaluar_grupo(lm, L, filas, forma, part, g, rng)
+            filas_r += fr
             print(f"  [{nombre_part}] {g:<24} n={n:5d} ({time.time() - t:.0f} s)")
         meta = {}
         for H in (6, 12):
@@ -169,11 +196,48 @@ def main():
                 fs = [f for f in filas_r if f["H"] == H and f["causa"] == causa]
                 meta[f"{causa}_{H}m"] = metaanalisis(fs)
         salida[nombre_part] = {"grupos": {g: int((part == g).sum()) for g in sorted(part.unique())},
-                               "resultados": filas_r, "metaanalisis": meta}
+                               "resultados": filas_r, "metaanalisis": meta,
+                               "recalibracion": recal, "recalibracion_resumen": resumen_recal(recal)}
     json.dump(salida, open(RES / "validacion_interna_externa.json", "w", encoding="utf-8"),
               indent=2, ensure_ascii=False)
     escribir_md(salida)
     print(f"Guardado: results/validacion_interna_externa.md/.json ({time.time() - t0:.0f} s)")
+
+
+def resumen_recal(recal):
+    """Media entre grupos de |predicho − observado| y del error por grupos de riesgo (pp)."""
+    out = []
+    for H in (6, 12):
+        for causa in CAUSAS:
+            fila = {"H": H, "causa": causa}
+            for clave, nombre in [("antes", "antes"), ("despues_en_muestra", "en_muestra"),
+                                  ("despues_validacion_cruzada_2_mitades", "validacion_cruzada")]:
+                v = [next(f for f in r[clave] if f["H"] == H and f["causa"] == causa) for r in recal.values()]
+                fila[f"media_abs_pred_menos_obs_pp_{nombre}"] = float(np.mean([abs(x["predicho_menos_observado_pp"]) for x in v]))
+                fila[f"max_abs_pred_menos_obs_pp_{nombre}"] = float(np.max([abs(x["predicho_menos_observado_pp"]) for x in v]))
+                e = [x["error_calibracion_grupos_pp"] for x in v if x["error_calibracion_grupos_pp"] is not None]
+                fila[f"media_error_grupos_pp_{nombre}"] = float(np.mean(e)) if e else None
+            out.append(fila)
+    return out
+
+
+def recal_txt(pr):
+    rr = {(f["H"], f["causa"]): f for f in pr["recalibracion_resumen"]}
+    v, r, g = rr[(12, "solo_vni")], rr[(12, "respiracion_antes_o_a_la_vez")], rr[(12, "solo_gastrostomia")]
+    aucs = [abs(a["AUC"] - b["AUC"]) for x in pr["recalibracion"].values()
+            for a, b in zip(x["antes"], x["despues_validacion_cruzada_2_mitades"])
+            if a["AUC"] is not None and b["AUC"] is not None]
+    return (f"- **Recalibrar el intercepto lo corrige casi del todo.** Con un desplazamiento por causa "
+            f"estimado en el propio centro (validación cruzada en dos mitades), la diferencia media entre "
+            f"predicho y observado a 12 meses baja de {v['media_abs_pred_menos_obs_pp_antes']:.1f} a "
+            f"{v['media_abs_pred_menos_obs_pp_validacion_cruzada']:.1f} puntos en VNI (peor grupo "
+            f"{v['max_abs_pred_menos_obs_pp_antes']:.1f} → {v['max_abs_pred_menos_obs_pp_validacion_cruzada']:.1f}), de "
+            f"{r['media_abs_pred_menos_obs_pp_antes']:.1f} a {r['media_abs_pred_menos_obs_pp_validacion_cruzada']:.1f} "
+            f"en respiración antes o a la vez y de {g['media_abs_pred_menos_obs_pp_antes']:.1f} a "
+            f"{g['media_abs_pred_menos_obs_pp_validacion_cruzada']:.1f} en gastrostomía. El error por grupos de "
+            f"riesgo de VNI baja de {v['media_error_grupos_pp_antes']:.1f} a {v['media_error_grupos_pp_validacion_cruzada']:.1f} "
+            f"puntos (el intercepto corrige el nivel, no la pendiente). El AUC apenas cambia (≤ {max(aucs):.2f}). "
+            "Necesita unos cientos de pacientes del centro con seguimiento a 12 meses y >= 20 eventos por causa.")
 
 
 def escribir_md(s):
@@ -210,6 +274,23 @@ def escribir_md(s):
                      f"{m['AUC_combinado']:.3f} [{m['IC95'][0]:.3f}–{m['IC95'][1]:.3f}] | "
                      f"{'—' if pi is None else f'{pi[0]:.3f}–{pi[1]:.3f}'} | {100 * m['I2']:.0f} % |")
         L.append("")
+    for part in ("principal", "secundario"):
+        d = s[part]
+        L += [f"## Recalibración del intercepto en el grupo excluido (partición {part})", "",
+              "Con `validacion_externa/validar.py`: un desplazamiento δ por causa sumado al intercepto, "
+              "que iguala la incidencia predicha y la observada a 12 meses en el grupo. *En muestra* es "
+              "optimista (δ se estima y evalúa con los mismos pacientes); *validación cruzada* estima δ "
+              "en una mitad de pacientes del grupo y evalúa en la otra.", "",
+              "| H | Desenlace | Media |pred − obs| antes | En muestra | Validación cruzada | Máx. antes → VC | Error por grupos de riesgo antes → VC |",
+              "|---|---|---|---|---|---|---|"]
+        for f in d["recalibracion_resumen"]:
+            L.append(f"| {f['H']} m | {nom[f['causa']]} | {f['media_abs_pred_menos_obs_pp_antes']:.1f} pp | "
+                     f"{f['media_abs_pred_menos_obs_pp_en_muestra']:.1f} pp | {f['media_abs_pred_menos_obs_pp_validacion_cruzada']:.1f} pp | "
+                     f"{f['max_abs_pred_menos_obs_pp_antes']:.1f} → {f['max_abs_pred_menos_obs_pp_validacion_cruzada']:.1f} pp | "
+                     f"{f['media_error_grupos_pp_antes']:.1f} → {f['media_error_grupos_pp_validacion_cruzada']:.1f} pp |")
+        L += ["", "δ por grupo (sumado a β0): " + "; ".join(
+            f"{g}: " + ", ".join(f"{k.replace('solo_', '')} {v:+.2f}" for k, v in r["delta_intercepto"].items())
+            for g, r in d["recalibracion"].items()), ""]
     pr = s["principal"]
     def rango(campo, causa, H):
         v = [f[campo] for f in pr["resultados"] if f["causa"] == causa and f["H"] == H]
@@ -229,6 +310,7 @@ def escribir_md(s):
           "clínica, calendario de visitas). En un centro nuevo conviene **recalibrar** (al menos el "
           "intercepto de cada causa) antes de usar las cifras absolutas; el orden de riesgo sí es "
           "transportable.",
+          recal_txt(pr),
           "- Cuando el grupo excluido es el de solo SVC (y, en la partición secundaria, el de solo R), MNLogit no converge con el resto y se usa el "
           "respaldo L2 (sin IC de los OR; no afecta a las predicciones).",
           "- Los grupos aproximan orígenes, no son ensayos reales. La validación externa de verdad "

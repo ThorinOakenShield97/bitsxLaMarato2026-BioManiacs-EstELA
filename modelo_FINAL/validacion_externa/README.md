@@ -37,6 +37,45 @@ python validar.py SUS_DATOS.csv --salida resultados/        # sus datos / your d
 - `ejemplo_salida/` muestra el resultado con los datos **sintéticos**, que no miden el rendimiento
   real. / shows the output on **synthetic** data (not a performance estimate).
 
+### Recalibración del intercepto · Intercept recalibration
+
+**ES**
+- Por defecto, `validar.py` estima además **un desplazamiento por causa** (δ para solo
+  gastrostomía, solo VNI, ambos y muerte). Se suma al intercepto (`coeficientes[k]["const"]`) para
+  que la incidencia predicha media a **12 meses** sea igual a la observada (Aalen-Johansen) en los
+  datos del centro.
+- Las causas con menos de 20 casos no se recalibran (δ = 0).
+- La salida (`recalibracion` en el JSON y una tabla en el `.md`) incluye δ y la calibración
+  **antes** y **después**, de dos formas:
+  - **en la muestra**: optimista, porque se estima y se evalúa con los mismos pacientes;
+  - **con validación cruzada en dos mitades** de pacientes: δ se estima en una mitad y se evalúa en
+    la otra.
+- Solo se devuelven agregados: δ (4 números) y métricas, nunca datos individuales.
+- Se desactiva con `--sin-recalibrar`.
+- **Qué esperar** (validación interna-externa en PRO-ACT, 5 grupos de origen, validación cruzada):
+  - la diferencia media entre predicho y observado a 12 meses baja de 9,5 a 0,4 puntos en VNI
+    (peor grupo, de 14,3 a 0,8) y de 3,5 a 1,4 en gastrostomía;
+  - el error por grupos de riesgo de VNI baja de 11,1 a 5,2 puntos, porque el intercepto corrige
+    el nivel, no la pendiente;
+  - el AUC apenas cambia (≤ 0,02).
+
+  Detalle en `../results/validacion_interna_externa.md`.
+- **Uso:** para aplicar el modelo recalibrado en el centro, sumar δ al `const` de cada categoría
+  en una copia de `modelo_coeficientes.json`. Hay que documentarlo como versión recalibrada local.
+
+**EN**
+- By default `validar.py` also estimates **one shift per cause** (δ for gastrostomy only, NIV only,
+  both and death). It is added to the intercept (`coeficientes[k]["const"]`) so that the mean
+  predicted **12-month** incidence equals the observed one (Aalen-Johansen) at the site.
+- Causes with fewer than 20 cases are not recalibrated (δ = 0).
+- The output reports δ and calibration **before** and **after**, both **in-sample** (optimistic)
+  and with **2-fold cross-validation** over patients.
+- Aggregates only (four δ values and metrics).
+- Disable it with `--sin-recalibrar`.
+- **Expected effect** (PRO-ACT internal-external validation, cross-validated): NIV 12-month mean
+  |predicted − observed| goes from 9.5 to 0.4 points (worst group, 14.3 to 0.8); the NIV error by
+  risk group goes from 11.1 to 5.2 points; AUC changes by ≤ 0.02.
+
 ## 2. Formato del CSV · CSV format
 
 Una fila por **registro** (visita o medición), formato largo. Los datos del paciente (`edad`,

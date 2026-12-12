@@ -365,4 +365,11 @@ Carpeta modelo_FINAL/ (README con el orden de ejecución; detalle en modelo_FINA
   fechas se convierten a días desde la primera ftdat; excluir controles (dsicf = 3). Pendiente de
   confirmar con IDIBELL: código de prtrt para "ventilation" (vacío en el diccionario).
 - web/model/resultados/validacion_interna_externa.json ya contiene los resultados (sin "pendiente").
+- Recalibración del intercepto (validar.py, por defecto; --sin-recalibrar para omitirla): un δ por
+  causa sumado a coeficientes[k]["const"] que iguala la incidencia predicha media y la observada
+  (Aalen-Johansen) a 12 meses en el centro; causas con < 20 casos -> δ = 0. Se informa la
+  calibración antes/después en la muestra y con validación cruzada en 2 mitades de pacientes; solo
+  agregados. En la validación interna-externa (VC): |pred − obs| VNI 12 m 9,5 -> 0,4 pp (peor
+  grupo 14,3 -> 0,8), gastrostomía 3,5 -> 1,4; error por grupos de VNI 11,1 -> 5,2 pp; AUC cambia
+  <= 0,02. Recomendación: en ASSESS/IDIBELL, informar el modelo tal cual y la versión recalibrada.
 

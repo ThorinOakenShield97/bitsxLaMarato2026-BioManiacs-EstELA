@@ -85,9 +85,40 @@ Grupos (pacientes): R_y_original 978, solo_R 4,174
 | solo VNI 12m | 2 | 0.648–0.691 | 0.664 [0.623–0.704] | — | 62 % |
 | respiración antes o a la vez 12m | 2 | 0.650–0.688 | 0.663 [0.627–0.698] | — | 49 % |
 
+## Recalibración del intercepto en el grupo excluido (partición principal)
+
+Con `validacion_externa/validar.py`: un desplazamiento δ por causa sumado al intercepto, que iguala la incidencia predicha y la observada a 12 meses en el grupo. *En muestra* es optimista (δ se estima y evalúa con los mismos pacientes); *validación cruzada* estima δ en una mitad de pacientes del grupo y evalúa en la otra.
+
+| H | Desenlace | Media |pred − obs| antes | En muestra | Validación cruzada | Máx. antes → VC | Error por grupos de riesgo antes → VC |
+|---|---|---|---|---|---|---|
+| 6 m | solo gastrostomía | 2.2 pp | 1.0 pp | 1.3 pp | 4.6 → 2.2 pp | 3.4 → 2.4 pp |
+| 6 m | solo VNI | 5.5 pp | 2.3 pp | 2.1 pp | 7.9 → 3.6 pp | 5.9 → 3.7 pp |
+| 6 m | respiración antes o a la vez | 6.1 pp | 2.3 pp | 1.9 pp | 9.9 → 2.6 pp | 6.5 → 3.7 pp |
+| 12 m | solo gastrostomía | 3.5 pp | 0.0 pp | 1.4 pp | 6.6 → 5.1 pp | 5.3 → 4.0 pp |
+| 12 m | solo VNI | 9.5 pp | 0.0 pp | 0.4 pp | 14.3 → 0.8 pp | 11.1 → 5.2 pp |
+| 12 m | respiración antes o a la vez | 11.0 pp | 0.9 pp | 1.1 pp | 15.9 → 2.2 pp | 12.2 → 6.3 pp |
+
+δ por grupo (sumado a β0): ambos·espaciado: gastrostomia -0.29, vni -0.54, ambos +0.00, muerte +0.00; otros: gastrostomia +0.52, vni +0.85, ambos +0.00, muerte +0.00; solo_FVC·espaciado: gastrostomia -0.50, vni +0.16, ambos +1.21, muerte +0.00; solo_FVC·mensual: gastrostomia +0.06, vni -0.42, ambos +0.00, muerte +0.12; solo_SVC·mensual: gastrostomia +0.37, vni -0.57, ambos -0.58, muerte +0.03
+
+## Recalibración del intercepto en el grupo excluido (partición secundario)
+
+Con `validacion_externa/validar.py`: un desplazamiento δ por causa sumado al intercepto, que iguala la incidencia predicha y la observada a 12 meses en el grupo. *En muestra* es optimista (δ se estima y evalúa con los mismos pacientes); *validación cruzada* estima δ en una mitad de pacientes del grupo y evalúa en la otra.
+
+| H | Desenlace | Media |pred − obs| antes | En muestra | Validación cruzada | Máx. antes → VC | Error por grupos de riesgo antes → VC |
+|---|---|---|---|---|---|---|
+| 6 m | solo gastrostomía | 1.2 pp | 0.4 pp | 0.5 pp | 1.3 → 0.6 pp | 1.3 → 1.4 pp |
+| 6 m | solo VNI | 3.8 pp | 1.5 pp | 1.5 pp | 5.9 → 3.0 pp | 4.5 → 2.9 pp |
+| 6 m | respiración antes o a la vez | 4.3 pp | 1.7 pp | 1.7 pp | 5.9 → 3.0 pp | 4.6 → 2.7 pp |
+| 12 m | solo gastrostomía | 3.1 pp | 0.0 pp | 0.2 pp | 4.0 → 0.3 pp | 3.5 → 2.5 pp |
+| 12 m | solo VNI | 4.6 pp | 0.0 pp | 0.4 pp | 6.2 → 0.5 pp | 6.5 → 5.5 pp |
+| 12 m | respiración antes o a la vez | 4.6 pp | 0.0 pp | 0.1 pp | 5.7 → 0.1 pp | 6.8 → 5.1 pp |
+
+δ por grupo (sumado a β0): R_y_original: gastrostomia +0.41, vni -0.26, ambos +0.20, muerte +0.68; solo_R: gastrostomia -0.30, vni -0.22, ambos -0.24, muerte -0.73
+
 ## Conclusión (en lenguaje sencillo)
 
 - **La capacidad de ordenar a los pacientes se mantiene al cambiar de grupo.** A 12 meses, el AUC de gastrostomía va de 0.80 a 0.81 (combinado 0.80, I² 0 %) y el de VNI de 0.68 a 0.74 (combinado 0.70); algo por debajo de la CV habitual (0,82 y 0,71), como es esperable al evaluar fuera del grupo de entrenamiento.
 - **La cifra absoluta no se mantiene tan bien.** La diferencia entre riesgo predicho y observado a 12 meses va de -4 a +7 puntos en gastrostomía y de -14 a +12 en VNI (-16 a +14 en respiración antes o a la vez), según el grupo: la frecuencia de VNI depende mucho del origen de los pacientes (práctica clínica, calendario de visitas). En un centro nuevo conviene **recalibrar** (al menos el intercepto de cada causa) antes de usar las cifras absolutas; el orden de riesgo sí es transportable.
-- Cuando el grupo excluido es el de solo SVC, MNLogit no converge con el resto y se usa el respaldo L2 (sin IC de los OR; no afecta a las predicciones).
+- **Recalibrar el intercepto lo corrige casi del todo.** Con un desplazamiento por causa estimado en el propio centro (validación cruzada en dos mitades), la diferencia media entre predicho y observado a 12 meses baja de 9.5 a 0.4 puntos en VNI (peor grupo 14.3 → 0.8), de 11.0 a 1.1 en respiración antes o a la vez y de 3.5 a 1.4 en gastrostomía. El error por grupos de riesgo de VNI baja de 11.1 a 5.2 puntos (el intercepto corrige el nivel, no la pendiente). El AUC apenas cambia (≤ 0.02). Necesita unos cientos de pacientes del centro con seguimiento a 12 meses y >= 20 eventos por causa.
+- Cuando el grupo excluido es el de solo SVC (y, en la partición secundaria, el de solo R), MNLogit no converge con el resto y se usa el respaldo L2 (sin IC de los OR; no afecta a las predicciones).
 - Los grupos aproximan orígenes, no son ensayos reales. La validación externa de verdad queda para ASSESS ALL ALS (`validacion_externa/`).
