@@ -47,3 +47,6 @@ La app de Streamlit está en `app/streamlit_app.py`. Instala sus dependencias co
 
 La comparación de los tres modelos está en `docs/comparacion_modelo_david.md`. La ruta de
 validación externa y evaluación de VOC-ALS se mantiene en `AGENT_CONTEXT.md`.
+
+La propuesta del portal web orientado a una visita compartida está en
+`docs/propuesta_portal_web.md`.
