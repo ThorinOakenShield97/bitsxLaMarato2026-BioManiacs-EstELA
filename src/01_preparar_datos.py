@@ -282,7 +282,9 @@ def cargar_paciente():
     bulbar = (sitio.isin(["onset: bulbar", "bulbar", "onset: limb and bulbar"]) |
               (h.Site_of_Onset___Bulbar == "1") | (h.Site_of_Onset___Limb_and_Bulbar == "1"))
     h["bulbar"] = bulbar.astype(float).where(conocido)
-    inicio_bulbar = h.groupby("subject_id").bulbar.max()
+    ib = h.groupby("subject_id").bulbar.max()
+    # Categoría propia para el desconocido (también pacientes sin fila en ALSHISTORY, ver abajo).
+    inicio_bulbar = ib.map({1.0: "bulbar", 0.0: "no_bulbar"})
 
     dm = leer("DEMOGRAPHICS", ["subject_id", "Age", "Sex"])
     dm = a_numero(dm, ["Age"]).drop_duplicates("subject_id").set_index("subject_id")
@@ -296,6 +298,7 @@ def cargar_paciente():
 
 def anadir_variables(v, pac):
     v = v.join(pac, on="subject_id")
+    v["inicio_bulbar"] = v.inicio_bulbar.fillna("desconocido")
     v["meses_desde_entrada"] = v.dia / DIAS_MES
     v["meses_desde_inicio"] = (v.dia - v.onset_dia) / DIAS_MES
     v["dfs"] = ((48 - v.ALSFRS_R_Total) / v.meses_desde_inicio).where(v.meses_desde_inicio > 0)
@@ -304,7 +307,7 @@ def anadir_variables(v, pac):
 
     for c in ["bulbar", "respiratoria", "vc", "pend_vc", "peso_pct_cambio", "imc",
               "dfs", "pend_bulbar", "meses_desde_inicio", "edad", "sexo_mujer",
-              "inicio_bulbar", "ALSFRS_R_Total"]:
+              "ALSFRS_R_Total"]:
         v[f"{c}_ausente"] = v[c].isna().astype(int)
     return v
 
@@ -366,11 +369,14 @@ def construir_eventos(v):
     ev["muestra_principal"] = (~(ev.excl_una_visita | ev.excl_evento_primera_visita) &
                                (ev.tiene_alsfrs_r == 1))
     # Sensibilidad: solo se excluye gastrostomía en la primera visita; VNI basal es variable.
-    # vni_basal = 0 también cuando no se puede observar (primera visita sin ALSFRS-R).
+    # vni_basal = NaN cuando no se puede observar (primera visita sin R_3).
     ev["excl_sens_gastro_primera_visita"] = (~ev.excl_una_visita &
                                              (ev.dia_gastro == ev.dia_primera_visita))
     ev["muestra_sensibilidad"] = ~(ev.excl_una_visita | ev.excl_sens_gastro_primera_visita)
-    ev["vni_basal"] = (ev.dia_vni == ev.dia_primera_visita).astype(int)
+    primera = v.sort_values(["subject_id", "dia"]).drop_duplicates("subject_id")
+    r3_basal = primera.set_index("subject_id").R_3_Respiratory_Insufficiency
+    ev["vni_basal_observada"] = r3_basal.notna().astype(int)
+    ev["vni_basal"] = (r3_basal <= 3).astype(float).where(r3_basal.notna())
     ev["incluido"] = ev.muestra_principal | ev.muestra_sensibilidad
     return ev.reset_index()
 
@@ -413,7 +419,7 @@ Pacientes con >= 1 visita ALSFRS: {len(ev):,}
 Sensibilidad (solo gastrostomía, todos los pacientes): {rT[0]:,}
     ├── Excluidos: una sola visita: {rT[1]:,}
     ├── Excluidos: gastrostomía en la primera visita: {rT[2]:,}
-    └── Incluidos: {len(rT[3]):,} pacientes ({int(rT[3].vni_basal.sum()):,} con VNI basal, variable vni_basal)
+    └── Incluidos: {len(rT[3]):,} pacientes ({int(rT[3].vni_basal.sum()):,} con VNI basal; {int((rT[3].vni_basal_observada == 0).sum()):,} con VNI basal no observable)
         gastrostomía {sens['gastrostomia']:,} · muerte {sens['muerte']:,} · censurados {sens['censurado']:,}
 ```
 
@@ -553,7 +559,7 @@ def main():
 
     # Guardar (visitas solo de pacientes incluidos; eventos de todos)
     incl = ev.loc[ev.incluido, ["subject_id", "muestra_principal", "muestra_sensibilidad",
-                                "vni_basal"]]
+                                "vni_basal", "vni_basal_observada"]]
     vis = v.merge(incl, on="subject_id", how="inner")
     vis.to_parquet(SALIDA / "visitas.parquet", index=False)
     ev.to_parquet(SALIDA / "eventos.parquet", index=False)
@@ -581,7 +587,10 @@ def main():
     print("Ausentes en otras variables (muestra principal): " + ", ".join(
         f"{c} {100 * vp[c].isna().mean():.0f} %" for c in
         ["bulbar", "respiratoria", "dfs", "pend_bulbar", "pend_vc", "imc",
-         "meses_desde_inicio", "inicio_bulbar", "edad", "sexo_mujer"]))
+         "meses_desde_inicio", "edad", "sexo_mujer"]))
+    print("Inicio (pacientes, muestra principal): " + ", ".join(
+        f"{k} {n:,}" for k, n in
+        vp.drop_duplicates("subject_id").inicio_bulbar.value_counts().items()))
     print("\nValidación de la etiqueta de gastrostomía (Gastrostomy tube insertion):")
     for nombre in ["estricta", "amplia"]:
         r = res[nombre]

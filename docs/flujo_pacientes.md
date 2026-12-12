@@ -23,7 +23,7 @@ Pacientes con >= 1 visita ALSFRS: 9,751
 Sensibilidad (solo gastrostomía, todos los pacientes): 9,751
     ├── Excluidos: una sola visita: 401
     ├── Excluidos: gastrostomía en la primera visita: 458
-    └── Incluidos: 8,892 pacientes (271 con VNI basal, variable vni_basal)
+    └── Incluidos: 8,892 pacientes (271 con VNI basal; 3,469 con VNI basal no observable)
         gastrostomía 1,648 · muerte 487 · censurados 6,757
 ```
 
