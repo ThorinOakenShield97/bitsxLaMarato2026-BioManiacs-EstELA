@@ -170,6 +170,14 @@
     "legend": "Cada figura representa una persona. Les figures es reparteixen per arrodoniment.",
     "resp": "Ventilació abans o alhora que la gastrostomia",
     "explain": "La gastrostomia ajuda a alimentar-se mitjançant una sonda. La ventilació no invasiva (VNI) ajuda a respirar amb una mascareta.",
+    "modelInfoTitle": "Com funciona aquesta estimació",
+    "modelInfoWhat": "La web combina l’edat, el tipus d’inici i les dades clíniques de les visites introduïdes amb patrons apresos de persones amb ELA de PRO-ACT.",
+    "modelInfoHow": "Estima quin primer esdeveniment es podria registrar durant els pròxims mesos: gastrostomia, VNI, tots dos a la mateixa visita o mort abans d’aquests tractaments.",
+    "modelInfoLimits": "Són probabilitats per a grups de referència, no una certesa sobre una persona. PRO-ACT registra tractaments rebuts; el model no determina quan són clínicament necessaris ni recomana iniciar-los.",
+    "timelineTitle": "Com canvia la possibilitat estimada amb el temps",
+    "timelineResp": "VNI abans o alhora que la gastrostomia",
+    "timelineNutrition": "Gastrostomia primer",
+    "timelineNote": "Les corbes mostren la probabilitat acumulada que es registri cada primer esdeveniment fins a aquell mes. La corba de VNI inclou els casos en què tots dos tractaments es registren a la mateixa visita.",
     "caution": "Falten dades o cal revisar-les. L’equip et pot ajudar a interpretar aquestes xifres.",
     "events": [
       "Continuen amb vida sense cap dels dos tractaments",
@@ -309,7 +317,15 @@
     "predictions": "Probabilitats a",
     "noPred": "Sense predicció",
     "fixed": "Aquests llindars només canvien l’indicador professional.",
-    "sparse": "Les mesures absents es mostren com a buits."
+    "sparse": "Les mesures absents es mostren com a buits.",
+    "modelInfoTitle": "Com funciona el model i com s’ha avaluat",
+    "modelInfoMethod": "El model fa servir una regressió logística multinomial en temps discret. Considera la gastrostomia, la VNI, tots dos tractaments a la mateixa visita i la mort com a primers esdeveniments que competeixen entre si. Les variables s’actualitzen en seleccionar cada visita; l’horitzó màxim és de 12 mesos.",
+    "modelInfoValidation": "Avaluació interna a PRO-ACT per a pacients en la primera visita.",
+    "modelInfoTable": "Mètriques d’avaluació interna per a respiració abans o alhora que la gastrostomia",
+    "modelInfoAuc": "AUC (IC95%)",
+    "modelInfoCalibration": "Risc mitjà predit / observat",
+    "modelInfoCounts": "Casos / controls",
+    "modelInfoInterpretation": "L’AUC mesura com ordena el model les persones segons el risc; el calibratge compara el risc mitjà predit amb la incidència observada. Són resultats de grup, no un interval de certesa individual. És validació interna, no externa; el desenllaç reflecteix tractaments registrats a PRO-ACT."
   },
   "review": "Text clínic pendent de revisió",
   "center": {

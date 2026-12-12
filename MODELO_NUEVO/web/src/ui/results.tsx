@@ -2,6 +2,7 @@ import { CenterComparison } from './center'
 import { useId, useState } from 'react'
 import { contributions, type Cause } from '@/engine'
 import { benefit, months, familyMonths, finalMonth } from '@/content/portal'
+import { perf } from '@/content/science'
 import { allocate, frequency, percent, probabilities, familyAction, number, type Valid } from '@/domain/display'
 import type { Session } from '@/state/session'
 import { Curves, color } from './charts'
@@ -48,6 +49,8 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
   const causes = s.model.categorias.slice(1) as Cause[]
   const [cause, setCause] = useState(causes[0])
   const parts = contributions(s.model, v, cause, finalMonth).sort((a,b) => Math.abs(b.valor) - Math.abs(a.valor))
+  const respiratoryPerformance = perf.primera_visita.filter(row =>
+    row.causa === 'respiracion_antes_o_a_la_vez' && [6, 12].includes(row.H))
   return <>
     <Indicator s={s} v={v}/>
     <section className="card">
@@ -72,6 +75,28 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
         <tbody>{parts.map(c => <tr key={c.variable}><td>{label(c.variable)}</td><td>{number(c.valor)}</td></tr>)}</tbody>
       </table>
     </section>
+    <details className="card">
+      <summary>{text.pro.modelInfoTitle}</summary>
+      <div className="stack">
+        <p>{text.pro.modelInfoMethod}</p>
+        <p>{text.pro.modelInfoValidation} · {perf.nota}</p>
+        <div className="scroll" tabIndex={0} role="region" aria-label={text.pro.modelInfoTable}>
+          <table>
+            <thead><tr>
+              <th>{text.general.month}</th><th>{text.pro.modelInfoAuc}</th>
+              <th>{text.pro.modelInfoCalibration}</th><th>{text.pro.modelInfoCounts}</th>
+            </tr></thead>
+            <tbody>{respiratoryPerformance.map(row => <tr key={row.H}>
+              <th>{row.H} {text.general.months}</th>
+              <td>{number(row.AUC)} ({row.AUC_IC95.map(number).join('–')})</td>
+              <td>{percent(row.predicho_medio)} / {percent(row.observado_aalen_johansen)}</td>
+              <td>{number(row.casos)} / {number(row.controles)}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p className="muted">{text.pro.modelInfoInterpretation}</p>
+      </div>
+    </details>
   </>
 }
 
@@ -92,9 +117,20 @@ function Pictogram({ values }: { values: number[] }) {
   </svg>
 }
 
-export function Family({ v }: { v: Valid }) {
+export function Family({ s, v }: { s: Session; v: Valid }) {
+  const causes = s.model.categorias.slice(1)
+  const nutritionIndex = causes.indexOf('solo_gastrostomia')
+  const timeline = months.filter(m => s.model.horizonte.valores_s.includes(m))
   return <div className="family stack">
     <p>{text.family.intro}</p><p>{text.family.explain}</p>
+    <details className="card">
+      <summary>{text.family.modelInfoTitle}</summary>
+      <div className="stack">
+        <p>{text.family.modelInfoWhat}</p>
+        <p>{text.family.modelInfoHow}</p>
+        <p>{text.family.modelInfoLimits}</p>
+      </div>
+    </details>
     {familyAction(v.p_respiracion_antes_o_a_la_vez[finalMonth - 1]) && <p className="notice">{text.family.action}</p>}
     {v.avisos.length > 0 && <p>{text.family.caution}</p>}
     {familyMonths.map(m => {
@@ -112,6 +148,14 @@ export function Family({ v }: { v: Valid }) {
         <p>{text.family.resp} · <strong>{phrase(v.p_respiracion_antes_o_a_la_vez[m - 1])}</strong></p>
       </section>
     })}
+    <Plot title={text.family.timelineTitle}
+      series={[{ name: text.family.timelineResp, color: 2 }, { name: text.family.timelineNutrition, color: 1 }]}
+      probability axis={text.general.month}
+      points={timeline.map(m => ({
+        x: String(m),
+        values: [v.p_respiracion_antes_o_a_la_vez[m - 1], v.cif[m - 1][nutritionIndex]],
+      }))}/>
+    <p className="muted">{text.family.timelineNote}</p>
     <p>{text.general.note}</p><p>{limitaciones[0]}</p>
   </div>
 }
@@ -123,6 +167,6 @@ export function Results({ s, personal }: { s: Session; personal: boolean }) {
     {!personal && s.research && <CenterComparison s={s}/>}
     {!v.aplica ? <section className="card"><h2>{text.general.notApplicable}</h2>
       {personal ? <p>{avisos.no_aplica}</p> : <Warnings list={v.avisos}/>}</section>
-      : personal ? <Family v={v}/> : <Professional v={v} s={s}/>}
+      : personal ? <Family v={v} s={s}/> : <Professional v={v} s={s}/>}
   </>
 }
