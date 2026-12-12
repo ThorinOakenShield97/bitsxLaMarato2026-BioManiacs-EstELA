@@ -33,6 +33,7 @@ COLOR_CAT = {"solo_gastrostomia": "#0E9F6E", "solo_vni": AZUL, "ambos": "#7C3AED
 NOMBRE_CAT = {"solo_gastrostomia": "Solo gastrostomía", "solo_vni": "Solo VNI",
               "ambos": "Ambas a la vez", "muerte": "Muerte sin evento previo",
               "respiracion_antes_o_a_la_vez": "Respiración antes o a la vez"}
+NOTA_ESCALA = "Redacción simplificada de la escala ALSFRS-R; no es la versión validada."
 PIE = ("Modelo entrenado con pacientes de ensayos clínicos (PRO-ACT), con validación solo interna. "
        "Es un apoyo a la decisión compartida: no sustituye el criterio clínico.")
 
@@ -413,6 +414,7 @@ def formulario_visita(pid, nuevo=False):
                 gastro = c1.checkbox("Ya tiene gastrostomía")
                 vni = c2.checkbox("Ya usa VNI")
             else:
+                st.caption(NOTA_ESCALA)
                 cols = st.columns(3)
                 for k, (q, txt, ops) in enumerate(ITEMS):
                     items[q] = 4 - cols[k % 3].selectbox(f"{q.upper()} · {txt}", list(range(5)),
@@ -502,6 +504,7 @@ def cuestionario(pid):
     st.markdown("### Responder el cuestionario (una pregunta cada vez)")
     st.info("Las respuestas autoinformadas pueden diferir de las del equipo clínico: el modelo se "
             "entrenó con el ALSFRS-R administrado por evaluadores en ensayos clínicos.")
+    st.caption(NOTA_ESCALA)
     est = st.session_state.setdefault("cuest", {"paso": 0, "resp": {}, "pid": pid})
     if est["pid"] != pid:
         est.update(paso=0, resp={}, pid=pid)
@@ -587,8 +590,10 @@ def sobre_el_modelo():
         st.markdown(
             "- **PRO-ACT:** Atassi N, et al. The PRO-ACT database: design, initial analyses, and "
             "predictive features. *Neurology*. 2014;83(19):1719-1725.\n"
-            "- **Lizio et al. 2026**, *BMJ Neurology Open*: modelos AF-PM/AN-PM de gastrostomía a 6 meses "
-            "(referencia de comparación).\n"
+            "- **Lizio A**, Lops J, Farè M, Pezzera S, Piras R, Sideri R, Tornabene D, Lunetta C, "
+            "Diamanti L, Sansone VA, Cerri F. Development and validation of predictive models for "
+            "6-month gastrostomy timing in amyotrophic lateral sclerosis. *BMJ Neurol Open*. "
+            "2026;8:e001336. doi:10.1136/bmjno-2025-001336 (modelo AF-PM, referencia de comparación).\n"
             "- **Roche JC, et al.** A proposed staging system for amyotrophic lateral sclerosis. "
             "*Brain*. 2012;135(3):847-852 (estadiaje de King's).\n"
             "- **Dubbioso R, et al.** Voice signals database of ALS patients with different dysarthria "

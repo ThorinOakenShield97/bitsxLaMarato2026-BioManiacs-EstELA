@@ -40,6 +40,8 @@ En el modelo principal, gastrostomía = solo gastrostomía + ambos.
 Tabla completa: `results/odds_ratios_sensibilidad.csv`. Gráfico: `results/robustez_or_sensibilidad.png`.
 
 ## B. Comparación con Lizio 2026 (AF-PM), gastrostomía a 6 meses
+Referencia: Lizio A, Lops J, Farè M, Pezzera S, Piras R, Sideri R, Tornabene D, Lunetta C, Diamanti L, Sansone VA, Cerri F. Development and validation of predictive models for 6-month gastrostomy timing in amyotrophic lateral sclerosis. BMJ Neurol Open. 2026;8:e001336. doi:10.1136/bmjno-2025-001336.
+
 AF-PM: logit(p) = 3,324 + 0,073·edad − 0,694·bulbar − 0,032·FVC%, aplicado sin reentrenar en la primera visita de la muestra principal. Desenlace: solo gastrostomía o ambos en 6 meses. Nuestro modelo: predicción fuera de fold (CV). Mismos pacientes y mismas réplicas bootstrap para los dos modelos (diferencia pareada).
 - No aplicable (faltan variables): 701 sin edad; 1,123 sin capacidad vital.
 - Los pacientes con solo SVC se analizan aparte, sustituyendo FVC% por SVC% (la fórmula está hecha con FVC).

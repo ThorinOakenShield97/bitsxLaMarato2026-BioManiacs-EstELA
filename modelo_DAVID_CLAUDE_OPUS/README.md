@@ -133,3 +133,8 @@ muestra Streamlit). Arrancando desde `modelo_DAVID_CLAUDE_OPUS/` se aplica el te
   (85 landmarks reales y 7 vectores sintéticos, diferencia < 1e-9) y las pendientes de `01`.
   Ejecutar: `.venv/bin/python modelo_DAVID_CLAUDE_OPUS/tests/test_app.py` (necesita `data/processed/`).
 
+## Referencias
+- Lizio A, Lops J, Farè M, Pezzera S, Piras R, Sideri R, Tornabene D, Lunetta C, Diamanti L, Sansone VA, Cerri F. Development and validation of predictive models for 6-month gastrostomy timing in amyotrophic lateral sclerosis. BMJ Neurol Open. 2026;8:e001336. doi:10.1136/bmjno-2025-001336.
+- Dubbioso R, Spisto M, Verde L, et al. Voice signals database of ALS patients with different
+  dysarthria severity and healthy controls. Scientific Data. 2024;11:800 (VOC-ALS).
+
