@@ -60,3 +60,15 @@ El entrenamiento usa todas las visitas anteriores al primer evento o censura. Ca
 
 En validación interna a seis meses, 4.844 visitas evaluables de 836 personas dieron AUC macro 0,8230 y Brier 0,34266. Se reutilizó esta validación para elegir variables y cortes. Son resultados exploratorios, sin validación externa. Las señales pueden reflejar prácticas de tratamiento y disponibilidad de datos. El modelo no identifica el momento óptimo de una intervención.
 
+
+## Aplicación de demostración
+
+Interfaz Streamlit en `app/` con tres vistas: «Neurólogo», «Paciente y familia» y «Sobre el modelo». `app/motor.py` adapta `predict.Model` sin depender de Streamlit: calcula las siete entradas de cada visita con los datos disponibles hasta ese día, comprueba la elegibilidad antes de predecir (deja de calcular desde la primera gastrostomía, Q3 ≤ 1, Q5b, asistencia ventilatoria o Q12 ≤ 3) y devuelve horizontes y curvas. Los casos de `app/ejemplos.py` son ficticios. Lo introducido vive solo en la sesión. No lee datos clínicos ni necesita conexión.
+
+```bash
+python -m pip install -r requirements-app.txt
+python -m unittest -v          # incluye test_app.py: adaptador y recorridos de la interfaz
+python -m streamlit run app/app.py --server.address localhost --server.port 8501
+```
+
+Ejecutar desde esta carpeta para que se aplique `.streamlit/config.toml`. La fuente Atkinson Hyperlegible Next (licencia OFL, `app/static/fonts/OFL.txt`) se sirve en local.

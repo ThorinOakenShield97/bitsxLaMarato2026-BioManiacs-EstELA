@@ -1,0 +1,33 @@
+# Tema de la app. Ejecutar Streamlit desde XGBoost_7v_model/ para que se aplique.
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#21425C"
+backgroundColor = "#F5F7F6"
+secondaryBackgroundColor = "#E8EEEB"
+textColor = "#172B3A"
+linkColor = "#0B5C8C"
+borderColor = "#C9D3CF"
+showWidgetBorder = true
+baseRadius = "0.5rem"
+baseFontSize = 18
+font = "Atkinson Hyperlegible Next, system-ui, sans-serif"
+headingFontWeights = 700
+headingFontSizes = ["2.25rem", "1.45rem", "1.2rem"]
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/AtkinsonHyperlegibleNext-latin.woff2"
+weight = "200 800"
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#EAF0ED"
