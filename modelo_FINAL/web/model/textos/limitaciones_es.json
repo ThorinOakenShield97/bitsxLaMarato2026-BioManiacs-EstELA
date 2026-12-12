@@ -1,0 +1,12 @@
+{
+  "estado": "definitivo",
+  "limitaciones": [
+    "Entrenado con pacientes de ensayos clínicos (PRO-ACT); solo validación interna.",
+    "Gastrostomía y VNI son tratamientos recibidos, no la necesidad clínica; se fechan en la visita en que se detectan (retraso mediano ~20 días).",
+    "La muerte solo cuenta si ocurre <= 30 días tras la última visita: su probabilidad está infraestimada.",
+    "La VNI se distingue de forma moderada (AUC ~0,71); un modelo de árboles con más variables lo hace algo mejor.",
+    "Horizonte máximo de 12 meses; las covariables se congelan en la visita: hay que actualizar la predicción en cada visita.",
+    "El evento siguiente es descriptivo poblacional, no una predicción individual.",
+    "Apoyo a la decisión compartida: no sustituye el criterio clínico."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "N05",
+  "descripcion": "casilla 'ya tiene gastrostomía' -> no aplica",
+  "sintetico": true,
+  "entrada": {
+    "edad": 60,
+    "sexo": "hombre",
+    "inicio": "no_bulbar",
+    "meses_inicio_primera": 18.0,
+    "registros": [
+      {
+        "dia": 0,
+        "items": {
+          "q1": 3,
+          "q2": 3,
+          "q3": 4,
+          "q4": 4,
+          "q5a": 4,
+          "q6": 3,
+          "q7": 3,
+          "q8": 3,
+          "q9": 3,
+          "q10": 4,
+          "q11": 4,
+          "q12": 4
+        },
+        "vc": 80,
+        "vc_tipo": "FVC",
+        "peso": 70,
+        "peso_unidad": "kg",
+        "gastrostomia": true
+      }
+    ]
+  },
+  "visitas": [
+    {
+      "indice_visita": 0,
+      "dia": 0.0,
+      "aplica": false,
+      "visita_agregada": {
+        "n_registros": 1,
+        "evt_gastro": true,
+        "evt_vni": false,
+        "items": {
+          "q1": 3.0,
+          "q2": 3.0,
+          "q3": 4.0,
+          "q4": 4.0,
+          "q5a": 4.0,
+          "q5b": null,
+          "q6": 3.0,
+          "q7": 3.0,
+          "q8": 3.0,
+          "q9": 3.0,
+          "q10": 4.0,
+          "q11": 4.0,
+          "q12": 4.0
+        },
+        "bulbar": 10.0,
+        "respiratoria": 12.0,
+        "total": 42.0,
+        "total_calculado": true,
+        "autoinforme": false
+      },
+      "variables_derivadas": {
+        "bulbar": 10.0,
+        "respiratoria": 12.0,
+        "vc": 80.0,
+        "vc_tipo": "FVC",
+        "peso_pct_cambio": 0.0,
+        "dfs": 0.3333333333333333,
+        "pend_bulbar": null,
+        "pend_vc": null,
+        "edad": 60,
+        "meses_desde_inicio": 18.0,
+        "sexo_mujer": 0.0,
+        "inicio_bulbar": "no_bulbar"
+      },
+      "avisos": [
+        {
+          "codigo": "no_aplica",
+          "detalle": "gastrostomia"
+        },
+        {
+          "codigo": "pendiente_no_calculable",
+          "variable": "pend_bulbar"
+        },
+        {
+          "codigo": "pendiente_no_calculable",
+          "variable": "pend_vc"
+        }
+      ]
+    }
+  ],
+  "delta_eta_visita0_a_1": null
+}

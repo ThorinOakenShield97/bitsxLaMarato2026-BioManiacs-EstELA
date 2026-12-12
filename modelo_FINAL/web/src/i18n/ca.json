@@ -1,0 +1,21 @@
+{
+  "languages": { "es": "Español", "ca": "Català" },
+  "nav": "Seccions",
+  "language": "Idioma",
+  "skip": "Salta al contingut",
+  "footer": "Prototip de recerca. Entrenat amb pacients d’assaigs clínics (PRO-ACT); validació interna. Suport a la presa de decisions compartida; no substitueix el criteri clínic.",
+  "pages": {
+    "inicio": "Inici",
+    "formulario": "Formulari clínic",
+    "calidad": "Qualitat de les dades",
+    "prediccion": "Predicció professional",
+    "familia": "Pacient i família",
+    "evolucion": "Evolució longitudinal",
+    "cambios": "Canvis entre visites",
+    "comparacion": "Comparació de perfils",
+    "cientifico": "Panell científic",
+    "decision": "Corbes de decisió",
+    "informe": "Informe imprimible",
+    "demo": "Mode de demostració"
+  }
+}

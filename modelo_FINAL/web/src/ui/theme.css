@@ -1,0 +1,18 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "../";
+
+@theme inline {
+  --color-background: var(--color-slate-50);
+  --color-foreground: var(--color-slate-900);
+  --color-primary: var(--color-teal-800);
+  --color-primary-foreground: white;
+  --color-accent: var(--color-teal-50);
+  --color-accent-foreground: var(--color-teal-900);
+  --color-border: var(--color-slate-200);
+}
+
+@layer base {
+  body { @apply bg-background text-foreground; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-blue-700; }
+}

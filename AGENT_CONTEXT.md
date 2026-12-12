@@ -302,3 +302,43 @@ Carpeta modelo_FINAL/ (README con el orden de ejecución; detalle en modelo_FINA
   capacidad vital basal/mínima, meses desde el diagnóstico y no linealidad explicarían la ventaja
   de zhip en VNI.
 
+## Portal web (fase 0)
+- La web (React + TypeScript, Codex) reproduce el modelo final a partir de
+  modelo_FINAL/web/model/ (solo lectura para la web), generado por modelo_FINAL/src/export_web.py.
+  Especificación definitiva: modelo_FINAL/web/docs/MODEL_SPEC.md v2.0.
+- Fuente de verdad = reglas del entrenamiento (01/03). Motor de referencia de la web:
+  modelo_FINAL/src/motor_web.py (derivación completa de 01 + diseño/predicción de app/motor.py).
+  Reglas fijadas: día 0 = primera visita; registros del mismo día promediados (ALSFRS-R), con las
+  marcas de evento ANTES de promediar; aplicabilidad absorbente; capacidad vital = última FVC en
+  [t0-90, t0] o, si no, última SVC (intentos fuera de 10-200 % descartados); peso en kg/lb (sin
+  unidad -> unidad del paciente), media diaria, saltos > ±30 % frente al último aceptado
+  descartados, % de cambio frente al primer aceptado (negativo = pérdida), ventana [t0-60, t0];
+  inicio plausible si día_inicio = -meses·30.44 está en [-3650, 0]; ΔFS = (48 - total)/meses solo
+  si meses > 0; pendientes MCO con [t0-182.64, t0], >= 2 medidas y >= 30 días; s y s² sin
+  centrar; variables en unidades clínicas.
+- modelo_web.json v1.0.0 con sha256 (de su JSON canónico sin el campo sha). Golden: 72 pacientes
+  SINTÉTICOS (145 visitas que aplican) con todos los intermedios; verificados frente a 03 (< 1e-15)
+  y a las funciones de 01; tolerancia de la web 1e-9. resultados/: solo agregados (n >= 20).
+  Textos en catalán: pendientes de revisión.
+- Limitación conocida del plan B (app Streamlit): no aplica el filtro de saltos de peso, la
+  plausibilidad del inicio, el descarte de intentos de capacidad vital, la agregación del mismo
+  día ni la aplicabilidad absorbente; con entradas limpias coincide con la web (< 1e-15).
+- Validación interna-externa (results/validacion_interna_externa.md) pendiente: se exporta como
+  "pendiente": true.
+- Sexo y edad: el motor conserva la regla del entrenamiento (sexo ausente -> moda, hombre; edad
+  ausente -> mediana + indicador; edad = la de la primera visita, fija), pero la UI de la web los
+  exige como obligatorios en la primera visita.
+- Las cifras de voz de resultados/voz.json se leen de results/voz_degradacion.json (lo escribe
+  09_voz_degradacion.py); export_web.py no contiene cifras escritas a mano.
+- Todos los números del motor (umbrales de aplicabilidad Q3/Q5b/R3, ventanas, mínimos, rangos,
+  conversión de libras, 30.44, etc.) están como campos explícitos en modelo_web.json -> "parametros"
+  (copia de motor_web.PARAMETROS); "reglas" es solo texto. export_web.py falla si el motor usa un
+  número fuera de PARAMETROS. La web debe leer los números de "parametros" (p. ej., la ventana de
+  las pendientes es 6·30.44 = 182.64000000000001 en coma flotante; usar el valor del JSON).
+- Excepción documentada a "solo visitas previas": la unidad de los pesos SIN unidad se deduce con
+  toda la historia del paciente (también visitas futuras), como en 01. Solo afecta a la unidad, no
+  a los valores; la UI de la web exige la unidad en cada peso.
+- Integridad: la web verifica web/model/modelo_web.json.sha256 (sha256 de los BYTES del archivo);
+  el campo interno "sha256" es de contenido canónico (Python) y no es reproducible con
+  JSON.stringify. web/model/.gitattributes (* -text) evita cambios de fin de línea.
+

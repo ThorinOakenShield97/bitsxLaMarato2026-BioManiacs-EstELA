@@ -1,0 +1,21 @@
+{
+  "languages": { "es": "Español", "ca": "Català" },
+  "nav": "Secciones",
+  "language": "Idioma",
+  "skip": "Saltar al contenido",
+  "footer": "Prototipo de investigación. Entrenado con pacientes de ensayos clínicos (PRO-ACT); validación interna. Apoyo a la decisión compartida; no sustituye el criterio clínico.",
+  "pages": {
+    "inicio": "Inicio",
+    "formulario": "Formulario clínico",
+    "calidad": "Calidad de los datos",
+    "prediccion": "Predicción profesional",
+    "familia": "Paciente y familia",
+    "evolucion": "Evolución longitudinal",
+    "cambios": "Cambios entre visitas",
+    "comparacion": "Comparación de perfiles",
+    "cientifico": "Panel científico",
+    "decision": "Curvas de decisión",
+    "informe": "Informe imprimible",
+    "demo": "Modo demostración"
+  }
+}

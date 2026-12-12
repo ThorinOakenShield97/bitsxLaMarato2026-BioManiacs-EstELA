@@ -148,4 +148,4 @@ a la vez **0.712**.
   no se actualizan con la voz el ΔFS ni la pendiente bulbar, así que la pérdida real podría ser
   mayor.
 
-_Tiempo de `09_voz_degradacion.py`: 83 s._
+_Tiempo de `09_voz_degradacion.py`: 79 s._

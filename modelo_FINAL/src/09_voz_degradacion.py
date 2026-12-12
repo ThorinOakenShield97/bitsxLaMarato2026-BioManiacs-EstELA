@@ -15,7 +15,8 @@ Métricas a 6 y 12 meses para solo gastrostomía y "respiración antes o a la ve
 calibración (predicho/observado con Aalen-Johansen, error por deciles), media e intervalo
 (percentiles 2,5-97,5) entre repeticiones.
 
-Salidas: results/voz.md (incluye 07 y 08), results/voz_degradacion.png
+Salidas: results/voz.md (incluye 07 y 08), results/voz_degradacion.png,
+         results/voz_degradacion.json (tabla agregada)
 """
 import importlib.util
 import json
@@ -110,6 +111,14 @@ def main():
              .agg(AUC=("AUC", resumen), pred=("pred", resumen), obs=("obs", "mean"),
                   ici=("ici", resumen)).reset_index())
     grafico(agg, mv, RES / "voz_degradacion.png")
+    # Tabla agregada en JSON (la usa export_web.py; nunca datos por persona)
+    json.dump({"n_repeticiones": N_REP, "mejor_conjunto": mv["mejor_conjunto"],
+               "landmark": "primera visita", "pacientes_proact": int(len(Lp)),
+               "filas": [{"escenario": r.escenario, "H": int(r.H), "causa": r.causa,
+                          "AUC": r.AUC[0], "AUC_intervalo": [r.AUC[1], r.AUC[2]],
+                          "predicho": r.pred[0], "observado": r.obs, "error_calibracion": r.ici[0]}
+                         for r in agg.itertuples()]},
+              open(RES / "voz_degradacion.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     escribir(agg, mv, len(Lp), time.time() - t0)
     print(agg.assign(AUC=agg.AUC.map(lambda x: f"{x[0]:.3f} [{x[1]:.3f}-{x[2]:.3f}]"),
                      pred=agg.pred.map(lambda x: f"{100 * x[0]:.1f} %"),

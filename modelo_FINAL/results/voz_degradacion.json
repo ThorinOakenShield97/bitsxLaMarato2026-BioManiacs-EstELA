@@ -1,0 +1,268 @@
+{
+  "n_repeticiones": 20,
+  "mejor_conjunto": "c",
+  "landmark": "primera visita",
+  "pacientes_proact": 5152,
+  "filas": [
+    {
+      "escenario": "real",
+      "H": 6,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.7214965890485339,
+      "AUC_intervalo": [
+        0.7214965890485339,
+        0.7214965890485339
+      ],
+      "predicho": 0.13581486452020378,
+      "observado": 0.11722949028794569,
+      "error_calibracion": 0.01934068915563208
+    },
+    {
+      "escenario": "real",
+      "H": 6,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.8434270486889247,
+      "AUC_intervalo": [
+        0.8434270486889247,
+        0.8434270486889247
+      ],
+      "predicho": 0.058005028845996634,
+      "observado": 0.05174523118274694,
+      "error_calibracion": 0.007553491264425807
+    },
+    {
+      "escenario": "real",
+      "H": 12,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.7117780920619955,
+      "AUC_intervalo": [
+        0.7117780920619955,
+        0.7117780920619955
+      ],
+      "predicho": 0.28043074348551317,
+      "observado": 0.27437400672520185,
+      "error_calibracion": 0.030161735155770933
+    },
+    {
+      "escenario": "real",
+      "H": 12,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.824285864046421,
+      "AUC_intervalo": [
+        0.824285864046421,
+        0.824285864046421
+      ],
+      "predicho": 0.12553638495175162,
+      "observado": 0.12434290272225727,
+      "error_calibracion": 0.019731967514550492
+    },
+    {
+      "escenario": "voz_a_todos",
+      "H": 6,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.7203542622836634,
+      "AUC_intervalo": [
+        0.7164026368261912,
+        0.7246716083292842
+      ],
+      "predicho": 0.13210983955121264,
+      "observado": 0.11722949028794569,
+      "error_calibracion": 0.018387243845888673
+    },
+    {
+      "escenario": "voz_a_todos",
+      "H": 6,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.7902214669840273,
+      "AUC_intervalo": [
+        0.7778698506216366,
+        0.8153476142640992
+      ],
+      "predicho": 0.07229391098513567,
+      "observado": 0.051745231182746945,
+      "error_calibracion": 0.021751315339166792
+    },
+    {
+      "escenario": "voz_a_todos",
+      "H": 12,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.7050007358241605,
+      "AUC_intervalo": [
+        0.7009527675718551,
+        0.709101167923388
+      ],
+      "predicho": 0.2707854980301772,
+      "observado": 0.27437400672520185,
+      "error_calibracion": 0.02930722507646851
+    },
+    {
+      "escenario": "voz_a_todos",
+      "H": 12,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.7655634286175712,
+      "AUC_intervalo": [
+        0.7547997168105988,
+        0.7789900274547802
+      ],
+      "predicho": 0.1511851779763662,
+      "observado": 0.12434290272225727,
+      "error_calibracion": 0.031185139715445953
+    },
+    {
+      "escenario": "voz_a_tramo",
+      "H": 6,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.7241621160738938,
+      "AUC_intervalo": [
+        0.722082312649431,
+        0.7261299065208799
+      ],
+      "predicho": 0.13540124395203385,
+      "observado": 0.11722949028794569,
+      "error_calibracion": 0.023463941383404845
+    },
+    {
+      "escenario": "voz_a_tramo",
+      "H": 6,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.6911373952638566,
+      "AUC_intervalo": [
+        0.6711722686526685,
+        0.7041064775825399
+      ],
+      "predicho": 0.048748184259740535,
+      "observado": 0.051745231182746945,
+      "error_calibracion": 0.009692680380403692
+    },
+    {
+      "escenario": "voz_a_tramo",
+      "H": 12,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.6978981827221835,
+      "AUC_intervalo": [
+        0.6961880359148706,
+        0.7008239671647822
+      ],
+      "predicho": 0.2806086849092929,
+      "observado": 0.27437400672520185,
+      "error_calibracion": 0.03418322919300266
+    },
+    {
+      "escenario": "voz_a_tramo",
+      "H": 12,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.6741963314293485,
+      "AUC_intervalo": [
+        0.6585691710299652,
+        0.6881477125266331
+      ],
+      "predicho": 0.11691383744359567,
+      "observado": 0.12434290272225727,
+      "error_calibracion": 0.018984809909960463
+    },
+    {
+      "escenario": "voz_b_tramo",
+      "H": 6,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.7236109887269502,
+      "AUC_intervalo": [
+        0.7218193160809431,
+        0.7263795492290637
+      ],
+      "predicho": 0.13519987938969805,
+      "observado": 0.11722949028794569,
+      "error_calibracion": 0.023193917371931917
+    },
+    {
+      "escenario": "voz_b_tramo",
+      "H": 6,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.6898505859514394,
+      "AUC_intervalo": [
+        0.6673643203034672,
+        0.7015605596157415
+      ],
+      "predicho": 0.0511793315758167,
+      "observado": 0.051745231182746945,
+      "error_calibracion": 0.007716076434430756
+    },
+    {
+      "escenario": "voz_b_tramo",
+      "H": 12,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.6965376563210621,
+      "AUC_intervalo": [
+        0.694084212788707,
+        0.6990410382021612
+      ],
+      "predicho": 0.2798293326299782,
+      "observado": 0.27437400672520185,
+      "error_calibracion": 0.032184505548231504
+    },
+    {
+      "escenario": "voz_b_tramo",
+      "H": 12,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.6722051869418377,
+      "AUC_intervalo": [
+        0.6568236922854616,
+        0.6865964218119588
+      ],
+      "predicho": 0.12144014083199153,
+      "observado": 0.12434290272225727,
+      "error_calibracion": 0.01650056994148335
+    },
+    {
+      "escenario": "voz_c_tramo",
+      "H": 6,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.7231594960737762,
+      "AUC_intervalo": [
+        0.7210338615293852,
+        0.7253337101366814
+      ],
+      "predicho": 0.13526441379253812,
+      "observado": 0.11722949028794569,
+      "error_calibracion": 0.022529422118041924
+    },
+    {
+      "escenario": "voz_c_tramo",
+      "H": 6,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.6980400334727436,
+      "AUC_intervalo": [
+        0.6838541294945543,
+        0.7151466618253707
+      ],
+      "predicho": 0.04991553822886592,
+      "observado": 0.051745231182746945,
+      "error_calibracion": 0.008043204336771468
+    },
+    {
+      "escenario": "voz_c_tramo",
+      "H": 12,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "AUC": 0.6967924510261213,
+      "AUC_intervalo": [
+        0.6941416548810084,
+        0.698892553459496
+      ],
+      "predicho": 0.2801835679824737,
+      "observado": 0.27437400672520185,
+      "error_calibracion": 0.03207013406217808
+    },
+    {
+      "escenario": "voz_c_tramo",
+      "H": 12,
+      "causa": "solo_gastrostomia",
+      "AUC": 0.6815597162722697,
+      "AUC_intervalo": [
+        0.6642034749138673,
+        0.695063770739834
+      ],
+      "predicho": 0.11906058415494647,
+      "observado": 0.12434290272225727,
+      "error_calibracion": 0.016885259177426126
+    }
+  ]
+}
