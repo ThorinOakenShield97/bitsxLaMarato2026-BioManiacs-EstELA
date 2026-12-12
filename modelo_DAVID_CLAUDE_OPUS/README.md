@@ -33,6 +33,7 @@ Desde la raíz del repo:
 .venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/03_modelo_multinomial.py          # ~4 s (comparación)
 .venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/03_modelo_landmark.py             # ~60 s (PRINCIPAL)
 .venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/04_sensibilidad_ventana_muerte.py # ~25 s
+.venv/bin/python modelo_DAVID_CLAUDE_OPUS/src/05_robustez.py                    # ~40 s
 ```
 03_modelo_landmark necesita las dos tablas de 02, porque reajusta el modelo mensual en cada fold
 para compararlo (importa el código de 03_modelo_multinomial). 04 necesita
@@ -51,6 +52,7 @@ exploratorio: imprime cada cuánto hay visitas en cada tabla.
 | `03_modelo_multinomial.py` | `results/*_modelo_mensual.*`, `results/modelo_coeficientes_mensual.json`, `results/calibracion_modelo_mensual_test_*.png`, `data/processed/predicciones_test.parquet` |
 | `03_modelo_landmark.py` | `results/metricas.md` (tabla principal y comparación), `results/odds_ratios.csv/.png`, `results/modelo_coeficientes.json` (para la app: solo coeficientes, medianas y codificación), `results/calibracion_landmark_{primera,todas}.png`, `results/calibracion_modelo_mensual.png`, `data/processed/predicciones_cv.parquet` |
 | `04_sensibilidad_ventana_muerte.py` | `results/sensibilidad_ventana_muerte.md` (también se incluye en `results/metricas.md`) |
+| `05_robustez.py` | `results/robustez.md` (A: sensibilidad solo gastrostomía con todos los pacientes; B: comparación con Lizio 2026 AF-PM; C: subgrupos; conclusión en lenguaje sencillo), `results/odds_ratios_sensibilidad.csv`, `results/robustez_{or_sensibilidad,lizio_calibracion,subgrupos}.png` |
 
 `docs/prompt/` guarda las instrucciones con las que se generó el código.
 

@@ -190,3 +190,28 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
     (12 meses: 2,8 % observada con 30 días → 5,6 % con 90), que en el modelo principal es una
     estimación baja. Interpretación: el OR < 1 del inicio bulbar para muerte es efecto de riesgos
     competitivos (gastrostomía antes), no protección.
+15. Robustez (modelo_DAVID_CLAUDE_OPUS/src/05_robustez.py; resultados en results/robustez.md), mismos
+    folds y mismo código de evaluación que el modelo principal:
+    - Sensibilidad solo gastrostomía (8.892 pacientes): landmark con 3 salidas (sin evento,
+      gastrostomía, muerte; la VNI no es evento), sin subescala respiratoria, con escala_original
+      (0/1) y vni_basal. escala_original coincide al 100 % con "VNI basal no observada" (cada
+      paciente usa una sola escala): un solo indicador; vni_basal = 0 si no se observa.
+    - ΔFS en la escala original = (40 − ALSFRS_Total) / meses desde el inicio × 48/40
+      (APROXIMACIÓN). No plausible (NaN + indicador) si ALSFRS_Total fuera de 0-40, < 1 mes desde
+      el inicio o > máximo del ΔFS con ALSFRS-R (5,85): 16 visitas. Sin esta regla el ΔFS llegaba
+      a 73 puntos/mes y aplanaba su OR (1,03 en vez de 1,29).
+    - En ese modelo, indicador de ausente solo si >= 1 % de ausentes y >= 5 eventos de cada tipo
+      entre los ausentes (bulbar ausente: 1 gastrostomía, 0 muertes → separación), y fusión de
+      indicadores con > 98 % de coincidencia (dfs ~ meses desde el inicio).
+    - Resultado: mismas asociaciones para gastrostomía (bulbar 0,72 vs 0,68; ΔFS 1,29 vs 1,29;
+      peso 1,32 vs 1,37; edad 1,17 vs 1,18) y AUC similar en los mismos pacientes (12 m: 0,835 vs
+      0,819).
+16. Lizio 2026 (AF-PM) solo como referencia, sin reentrenar, en la primera visita (FVC%; con solo
+    SVC, aparte con SVC% en lugar de FVC%). Gastrostomía (solo o ambos) a 6 meses: AUC similar al
+    nuestro (FVC: 0,80 vs 0,81, diferencia no significativa; SVC: +0,021 a favor del nuestro), pero
+    AF-PM sobreestima mucho (15 % predicho vs 6 % observado) por venir de una cohorte con 52 % de
+    eventos; habría que recalibrar su intercepto.
+17. Subgrupos (12 meses, primera visita; inicio, terciles de ΔFS, sexo, edad, vc_tipo): ningún
+    subgrupo con |predicho − observado| > 5 puntos. Mayor desviación: ΔFS lento, VNI
+    sobreestimada ~4 puntos. AUC de VNI baja (0,56) cuando falta el ΔFS (falta la fecha de inicio).
+
