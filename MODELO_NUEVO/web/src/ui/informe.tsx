@@ -16,8 +16,10 @@ export function Report({ s }: { s: Session }) {
   const raw = patient.registros.find(r => r.dia === v.dia)!
   const quality = s.quality[s.index]
   const { general:g, report:t, form:f } = text
+  const rawItems = raw.items
+  const completeItems = rawItems != null && scale.items.every(item => Reflect.get(rawItems, item.codigo) != null)
   const values = [
-    ...(!s.demo && s.rows[0].start ? [[f.start,s.rows[0].start.split('-').reverse().join('/')]] : []),
+    ...(!s.demo && s.rows[0].months_start ? [[f.monthsStart,s.rows[0].months_start + ' ' + g.months]] : []),
     [f.age,patient.edad],[f.sex,patient.sexo && f[patient.sexo]],
     [f.onset,patient.inicio && f[patient.inicio === 'limb and bulbar' ? 'bulbar' : patient.inicio]],
     [t.days,v.dia],[t.source,visit.autoinforme ? f.autoinforme : t.clinical],
@@ -37,7 +39,7 @@ export function Report({ s }: { s: Session }) {
       <p>{text.footer}</p><p>{centerLabel(s)}</p>
       <section className="card">
         <dl className="fields">{values.map(([k,x]) => <div key={k}><dt className="muted">{k}</dt><dd>{x ?? g.noValue}</dd></div>)}</dl>
-        {raw.items && <><p>{scale.items.map(item => item.titulo + ' · ' + (Reflect.get(visit.items,item.codigo) ?? g.noValue)).join(' / ')}</p>
+        {completeItems && <><p>{scale.items.map(item => item.titulo + ' · ' + (Reflect.get(visit.items,item.codigo) ?? g.noValue)).join(' / ')}</p>
           <p className="muted">{scale.aviso}</p></>}
       </section>
       <Derived v={v}/>
@@ -51,7 +53,7 @@ export function Report({ s }: { s: Session }) {
             rows={[...s.model.categorias,'resp' as const].map((c,i) => [text.events[c], ...months.map(m =>
               percent(c === 'resp' ? v.p_respiracion_antes_o_a_la_vez[m-1] : probabilities(v,m)[i]))])}/>
         </section>
-        <Family v={v}/>
+        <Family v={v} s={s}/>
       </> : <h2>{g.notApplicable}</h2>}
       <section className="card"><h2>{g.limits}</h2>
         <p className="notice">{text.science.recal}</p>

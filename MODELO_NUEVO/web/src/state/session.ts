@@ -14,7 +14,7 @@ export function useSession(model: Model) {
   const [center, setCenter] = useState<Center>()
   const [research, setResearch] = useState(false)
   const [thresholds, configure] = useState(defaults)
-  const patient = useMemo(() => demo ?? (rows.length ? asPatient(model, rows) : null), [demo, model, rows])
+  const patient = useMemo(() => demo ?? (rows.length ? asPatient(rows) : null), [demo, rows])
   const original = useMemo(() => patient ? predictAllVisits(model, patient) : [], [model, patient])
   const predictions = useMemo(() => patient && center
     ? predictAllVisits(model, patient, patient.registros, center.delta) : original, [model, patient, center, original])

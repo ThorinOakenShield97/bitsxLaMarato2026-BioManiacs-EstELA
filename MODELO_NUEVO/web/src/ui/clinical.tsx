@@ -1,118 +1,153 @@
-import { useEffect, useState } from 'react'
-import { useForm, useWatch, type FieldPath } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { initial, validation, type FormData } from '@/domain/clinical'
-
+import { useEffect, useState, type FormEvent } from 'react'
+import { empty, validation, type FormData } from '@/domain/clinical'
 import type { Session } from '@/state/session'
-import { text, scale } from '@/i18n/localized'
+import { text } from '@/i18n/localized'
 import { Button } from './button'
-import { Derived, Link } from './common'
 
-function Editor({ s, rows, index, close }: {
-  s: Session; rows: FormData[]; index: number; close: () => void
-}) {
-  const { model } = s
-  const { register, handleSubmit, control, trigger, getFieldState, formState } = useForm<FormData>({
-    defaultValues: initial(rows, index), resolver: zodResolver(validation(model, rows, index)),
-  })
-  const mode = useWatch({ control, name: 'mode' })
-  const messages = text.errors
-  const submitted = formState.isSubmitted
-  useEffect(() => {
-    if (submitted) void trigger()
-  }, [messages, submitted, trigger])
-  const field = (key: FieldPath<FormData>, title: string, options?: string[][], type = 'number') => {
-    const error = getFieldState(key, formState).error
-    const props = { ...register(key), 'aria-invalid': !!error, 'aria-describedby': error ? key + '-error' : undefined }
-    return <label className="field" key={key}>{title}
-      {options ? <select {...props}><option value="">{text.form.select}</option>
-        {options.map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select>
-        : <input {...props} type={type} step={type === 'number' ? 'any' : undefined}/>}
-      {error && <span className="error" id={key + '-error'}>{String(error.message)}</span>}
-    </label>
-  }
-  function save(data: FormData) {
-    const next = [...rows]
-    next[index] = data
-    s.update(next, index)
-    close()
-  }
-  return <form className="stack" autoComplete="off" noValidate onSubmit={handleSubmit(save)}>
-    <section className="card">
-      <h2>{rows[index] ? text.form.editing : text.form.new}</h2>
-      {field('date', text.form.date, undefined, 'date')}
-      {index === 0 && <fieldset><legend>{text.form.first}</legend><div className="fields">
-        {field('age', text.form.age)}
-        {field('sex', text.form.sex, [['mujer', text.form.mujer], ['hombre',text.form.hombre]])}
-        {field('onset', text.form.onset, [['bulbar', text.form.bulbar],['no_bulbar',text.form.no_bulbar],['desconocido', text.form.desconocido]])}
-        {field('start', text.form.start, undefined, 'date')}
-      </div></fieldset>}
-    </section>
-    <fieldset className="card">
-      <legend>{text.form.mode}</legend>
-      <div className="row">{(['items','scores'] as const).map(key =>
-        <label className="tick" key={key}><input type="radio" value={key} {...register('mode')}/>{text.form[key]}</label>)}</div>
-      {mode === 'items' ? <>
-        <p className="muted">{scale.aviso}</p>
-        <div className="columns">{scale.items.map(item => field('items.' + item.codigo as FieldPath<FormData>,
-          item.titulo, item.opciones.map(o => [String(o.valor), o.valor + ' · ' + o.texto])))}</div>
-      </> : <div className="fields">{field('bulbar', text.form.bulbar)}{field('respiratoria', text.form.respiratoria)}{field('total', text.form.total)}</div>}
-    </fieldset>
-    <section className="card">
-      <h2>{text.form.measure}</h2><p className="muted">{text.form.optional}</p>
-      <div className="columns">
-        {field('vc', text.form.vc)}{field('type', text.form.type, model.parametros.capacidad_vital.preferencia_tipo.map(t => [t,t]))}
-        {field('weight', text.form.weight)}{field('unit', text.form.unit, Object.keys(model.parametros.peso.factor_a_kg).map(u => [u,u]))}
-      </div>
-      <fieldset><legend>{text.form.events}</legend>
-        {(['gastrostomia','vni','autoinforme'] as const).map(key =>
-          <label key={key} className="tick"><input type="checkbox" {...register(key)}/>{text.form[key]}</label>)}
-      </fieldset>
-    </section>
-    {Object.keys(formState.errors).length > 0 && <p className="error" role="alert">{text.form.invalid}</p>}
-    <div className="row"><Button type="submit">{text.form.save}</Button>
-      {!!rows.length && <Button type="button" variant="ghost" onClick={close}>{text.form.cancel}</Button>}
-    </div>
-  </form>
-}
+type TextField = Exclude<keyof FormData, 'vni' | 'autoinforme'>
+type IssueMap = Record<string, string>
+
+const profileFields = ['age', 'sex', 'onset', 'months_start'] as const
 
 export function Clinical({ s }: { s: Session }) {
-  const [edit, setEdit] = useState<number | null>(null)
-  const [pending, setPending] = useState<FormData[]>()
-  function begin(i: number) {
-    setEdit(i)
-    document.querySelector('main')?.scrollTo?.(0,0)
+  const [rows, setRows] = useState<FormData[]>(() =>
+    s.rows.length ? s.rows.map(row => ({ ...row })) : [{ ...empty }])
+  const [issues, setIssues] = useState<IssueMap>({})
+  const [formError, setFormError] = useState('')
+  const { model } = s
+
+  useEffect(() => {
+    setRows(s.rows.length ? s.rows.map(row => ({ ...row })) : [{ ...empty }])
+  }, [s.rows])
+
+  function updateField(index: number, name: keyof FormData, value: string | boolean) {
+    setRows(previous => {
+      const next = previous.map(row => ({ ...row }))
+      next[index] = { ...next[index], [name]: value }
+      if (index === 0 && profileFields.includes(name as typeof profileFields[number])) {
+        for (let i = 1; i < next.length; i++) next[i] = { ...next[i], [name]: value }
+      }
+      return next
+    })
+    setFormError('')
   }
-  if (s.demo) return <div className="card"><p>{text.form.demo}</p><Button onClick={() => s.choose()}>{text.form.back}</Button></div>
-  if (!s.rows.length || edit != null) return <Editor s={s} rows={pending ?? s.rows} index={edit ?? 0} close={() => {
-    setPending(undefined)
-    setEdit(null)
-    document.querySelector('main')?.scrollTo?.(0,0)
-  }}/>
-  function remove(i: number) {
-    if (!confirm(text.form.remove)) return
-    const rows = s.rows.filter((_, n) => n !== i)
-    if (!i && rows.length) {
-      const { sex, onset, start } = s.rows[0]
-      rows[0] = { ...rows[0], age: '', sex, onset, start }
-      setPending(rows)
-      begin(0)
+
+  function addVisit() {
+    const first = rows[0]
+    setRows([...rows, {
+      ...empty, age: first.age, sex: first.sex, onset: first.onset, months_start: first.months_start,
+    }])
+  }
+
+  function removeVisit(index: number) {
+    if (rows.length <= 1) return
+    if (!window.confirm(text.form.remove)) return
+    const next = rows.filter((_, i) => i !== index)
+    if (index === 0) {
+      next[0] = { ...next[0], age: '', months_start: '' }
+    }
+    setRows(next)
+    setIssues({})
+  }
+
+  function field(index: number, name: TextField, label: string, options?: string[][],
+    type = 'number', note?: string, min?: number, max?: number, step?: string) {
+    const issue = issues[`${index}.${name}`]
+    const value = rows[index][name] as string
+    const describedBy = issue ? `visit-${index}-${name}-error` : undefined
+    return <label className="field" key={name}>{label}
+      {options ? <select value={value} aria-invalid={Boolean(issue)} aria-describedby={describedBy}
+        onChange={event => updateField(index, name, event.target.value)}>
+        {options.map(([option, title]) => <option key={option} value={option}>{title}</option>)}
+      </select> : <input type={type} value={value} min={min} max={max} step={step ?? (type === 'number' ? 'any' : undefined)}
+        aria-invalid={Boolean(issue)} aria-describedby={describedBy}
+        onChange={event => updateField(index, name, event.target.value)}/>}
+      {note && <small className="field-note">{note}</small>}
+      {issue && <small className="error" id={describedBy}>{issue}</small>}
+    </label>
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const nextIssues: IssueMap = {}
+    rows.forEach((row, index) => {
+      const parsed = validation(model, rows, index).safeParse(row)
+      if (!parsed.success) parsed.error.issues.forEach(issue => {
+        const path = issue.path.join('.')
+        if (path) nextIssues[`${index}.${path}`] = issue.message
+      })
+    })
+    setIssues(nextIssues)
+    if (Object.keys(nextIssues).length) {
+      setFormError(text.form.invalid)
+      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
       return
     }
-    s.update(rows, i)
+    setFormError('')
+    s.update(rows, rows.length - 1)
+    window.location.hash = 'familia'
   }
-  return <>
-    <section className="card">
-      <div className="between"><h2>{text.form.history}</h2>
-        <Button onClick={() => begin(s.rows.length)}>{text.form.add}</Button></div>
-      {s.names.map((name, i) => <div className="between" key={name}>
-        <Button variant={s.index === i ? 'default' : 'ghost'} onClick={() => s.select(i)}>{name}</Button>
-        <div className="row"><Button variant="ghost" onClick={() => begin(i)}>{text.form.edit}</Button>
-          <Button variant="ghost" onClick={() => remove(i)}>{text.form.delete}</Button></div>
-      </div>)}
-      <Button variant="ghost" onClick={() => { if (confirm(text.form.confirm)) s.update([],0) }}>{text.form.clear}</Button>
-    </section>
-    <Derived v={s.current}/>
-    <div className="row"><Link page="calidad"/><Link page="prediccion"/></div>
-  </>
+
+  if (s.demo) return <div className="card"><p>{text.form.demo}</p>
+    <Button onClick={() => s.choose()}>{text.form.back}</Button></div>
+
+  const q3Hint = text.form.q3Criteria.replace('{{value}}', String(model.parametros.aplicabilidad.gastrostomia_q3_max))
+  const r3Hint = text.form.r3Criteria.replace('{{value}}', String(model.parametros.aplicabilidad.vni_r3_max))
+  const q3Options = [['no_consta', text.form.noConsta], ...[0, 1, 2, 3, 4].map(n => [String(n), String(n)])]
+  const q5bOptions = [['no_consta', text.form.noConsta], ['no', text.form.no], ['si', text.form.si]]
+
+  return <form className="stack clinical-editor" autoComplete="off" noValidate onSubmit={submit}>
+    <fieldset className="card profile-card">
+      <legend>{text.form.context}</legend>
+      <div className="fields clinical-profile-grid">
+        {field(0, 'age', text.form.age, undefined, 'number', undefined, 18, 100, '1')}
+        {field(0, 'sex', text.form.sex, [['', text.form.select], ['mujer', text.form.mujer], ['hombre', text.form.hombre]])}
+        {field(0, 'onset', text.form.onset, [['bulbar', text.form.bulbarOnset], ['no_bulbar', text.form.no_bulbar], ['desconocido', text.form.desconocido]])}
+        {field(0, 'months_start', text.form.monthsStart, undefined, 'number', text.form.durationOptional, 0, 240, '0.1')}
+      </div>
+    </fieldset>
+
+    <div className="section-heading visit-heading">
+      <div><p className="eyebrow">{text.form.measure}</p><h2>{text.form.history}</h2></div>
+      <Button type="button" variant="ghost" className="add-visit-button" onClick={addVisit}>
+        <span aria-hidden="true">＋</span>{text.form.add}
+      </Button>
+    </div>
+    <div className="form-guidance"><span aria-hidden="true">↳</span><p>{text.form.visitHint}</p></div>
+
+    <div className="visit-list">
+      {rows.map((row, index) => <section className="card clinical-visit-card" key={index}>
+        <div className="visit-card-head"><h2>{text.general.visit} {index + 1}</h2>
+          <Button type="button" variant="ghost" className="remove-visit-button"
+            disabled={rows.length === 1} onClick={() => removeVisit(index)}>{text.form.removeVisit}</Button>
+        </div>
+        <div className="fields clinical-entry-grid">
+          {field(index, 'date', text.form.date, undefined, 'date')}
+          {field(index, 'total', text.form.total, undefined, 'number', undefined, 0, 48, '1')}
+          {field(index, 'bulbar', text.form.bulbar, undefined, 'number', undefined, 0, 12, '1')}
+          {field(index, 'respiratoria', text.form.respiratoria, undefined, 'number', undefined, 0, 12, '1')}
+          {field(index, 'vc', text.form.vc, undefined, 'number', text.form.vcHint, 10, 200, 'any')}
+          {field(index, 'type', text.form.type, [['FVC', 'FVC'], ['SVC', 'SVC']])}
+          {field(index, 'weight', text.form.weight, undefined, 'number', undefined, 1, 300, 'any')}
+          {field(index, 'unit', text.form.unit, Object.keys(model.parametros.peso.factor_a_kg).map(unit => [unit, unit]))}
+          {field(index, 'q3', text.form.q3, q3Options, 'number', q3Hint)}
+          {field(index, 'q5b', text.form.q5b, q5bOptions)}
+          {field(index, 'r3', text.form.r3, q3Options, 'number', r3Hint)}
+          <fieldset className="visit-flags">
+            <legend>{text.form.events}</legend>
+            <label className="tick"><input type="checkbox" checked={row.vni}
+              onChange={event => updateField(index, 'vni', event.target.checked)}/>{text.form.vni}</label>
+            <label className="tick"><input type="checkbox" checked={row.autoinforme}
+              onChange={event => updateField(index, 'autoinforme', event.target.checked)}/>{text.form.autoinforme}</label>
+          </fieldset>
+        </div>
+      </section>)}
+    </div>
+
+    {formError && <p className="form-error" role="alert">{formError}</p>}
+    <div className="form-footer">
+      <p className="privacy-foot"><span aria-hidden="true">◉</span><span>{text.general.privacy}</span></p>
+      <Button type="submit" className="calculate-button">{text.form.calculate}<span aria-hidden="true">→</span></Button>
+    </div>
+  </form>
 }
