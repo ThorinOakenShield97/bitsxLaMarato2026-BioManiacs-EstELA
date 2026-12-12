@@ -1,0 +1,45 @@
+desenlace_vs_sin_evento,variable,unidad,OR,IC95_inf,IC95_sup,p
+gastrostomia,vc_ausente,,0.7848,0.6747,0.9128,0.001667
+gastrostomia,peso_pct_cambio_ausente,,1.004,0.8646,1.165,0.9607
+gastrostomia,dfs_ausente,,1.009,0.7258,1.403,0.9576
+gastrostomia,pend_bulbar_ausente,,0.8966,0.8273,0.9716,0.007766
+gastrostomia,pend_vc_ausente,,1.221,1.102,1.353,0.0001361
+gastrostomia,edad_ausente,,1.012,0.8088,1.267,0.9137
+gastrostomia,bulbar,por 1 punto más (0-12),0.7158,0.6967,0.7354,8.483e-130
+gastrostomia,vc,por 10 % más del previsto,0.8485,0.8156,0.8828,4.514e-16
+gastrostomia,peso_pct_cambio,por 5 % de pérdida de peso,1.321,1.246,1.399,4.444e-21
+gastrostomia,dfs,"por 0,5 puntos/mes más",1.294,1.215,1.379,1.124e-15
+gastrostomia,pend_bulbar,por 1 punto/mes más,1.01,0.9028,1.13,0.8589
+gastrostomia,pend_vc,por 1 %/mes más,0.9863,0.9733,0.9994,0.04035
+gastrostomia,edad,por 10 años más,1.166,1.101,1.235,1.492e-07
+gastrostomia,meses_desde_inicio,por 12 meses más desde el inicio de síntomas,0.8713,0.8113,0.9358,0.0001549
+gastrostomia,sexo_mujer,mujer vs hombre,1.044,0.9203,1.184,0.5031
+gastrostomia,vc_SVC,capacidad vital con SVC vs FVC,0.8013,0.6637,0.9675,0.02124
+gastrostomia,inicio_bulbar,inicio bulbar vs no bulbar,1.327,1.129,1.561,0.0006074
+gastrostomia,inicio_desconocido,inicio desconocido vs no bulbar,1.13,0.8481,1.506,0.4039
+gastrostomia,escala_original,ALSFRS original (sin ítems R) vs ALSFRS-R; también = VNI basal no observada,0.5086,0.4345,0.5953,3.902e-17
+gastrostomia,vni_basal,VNI en la primera visita (0 si no observada),1.015,0.7564,1.363,0.9185
+gastrostomia,s,,1.473,1.43,1.518,3.147e-141
+gastrostomia,s2,,0.9809,0.9786,0.9832,3.431e-58
+muerte,vc_ausente,,0.8636,0.6618,1.127,0.28
+muerte,peso_pct_cambio_ausente,,1.665,1.335,2.077,6.098e-06
+muerte,dfs_ausente,,0.5549,0.3171,0.9712,0.03918
+muerte,pend_bulbar_ausente,,0.7665,0.6658,0.8824,0.0002146
+muerte,pend_vc_ausente,,1.457,1.195,1.777,0.0001995
+muerte,edad_ausente,,0.6634,0.4312,1.021,0.06181
+muerte,bulbar,por 1 punto más (0-12),0.9637,0.9169,1.013,0.1465
+muerte,vc,por 10 % más del previsto,0.7015,0.6568,0.7493,5.348e-26
+muerte,peso_pct_cambio,por 5 % de pérdida de peso,1.503,1.386,1.63,6.277e-23
+muerte,dfs,"por 0,5 puntos/mes más",1.525,1.396,1.667,8.532e-21
+muerte,pend_bulbar,por 1 punto/mes más,0.7506,0.6392,0.8813,0.0004631
+muerte,pend_vc,por 1 %/mes más,0.9937,0.9699,1.018,0.6081
+muerte,edad,por 10 años más,1.785,1.625,1.962,2.057e-33
+muerte,meses_desde_inicio,por 12 meses más desde el inicio de síntomas,1.056,0.9356,1.192,0.3773
+muerte,sexo_mujer,mujer vs hombre,0.862,0.698,1.064,0.1676
+muerte,vc_SVC,capacidad vital con SVC vs FVC,0.7205,0.5114,1.015,0.06098
+muerte,inicio_bulbar,inicio bulbar vs no bulbar,0.4736,0.3268,0.6864,7.907e-05
+muerte,inicio_desconocido,inicio desconocido vs no bulbar,0.7351,0.4305,1.255,0.2598
+muerte,escala_original,ALSFRS original (sin ítems R) vs ALSFRS-R; también = VNI basal no observada,1.103,0.8436,1.443,0.4726
+muerte,vni_basal,VNI en la primera visita (0 si no observada),0.4843,0.2352,0.9971,0.04909
+muerte,s,,1.128,1.079,1.179,1.268e-07
+muerte,s2,,0.9981,0.9946,1.002,0.2845

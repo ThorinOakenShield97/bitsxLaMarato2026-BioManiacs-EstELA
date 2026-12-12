@@ -1,0 +1,16 @@
+{
+  "pacientes_alsfrs": 9751,
+  "sin_alsfrs_r": 3607,
+  "con_alsfrs_r": 6144,
+  "excluidos_una_visita": 327,
+  "excluidos_evento_primera_visita": 665,
+  "muestra_principal": 5152,
+  "primer_evento": {
+    "censurado": 3129,
+    "solo_vni": 1132,
+    "solo_gastrostomia": 589,
+    "ambos": 157,
+    "muerte": 145
+  },
+  "landmarks": 37190
+}

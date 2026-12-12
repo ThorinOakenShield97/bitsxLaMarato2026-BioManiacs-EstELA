@@ -1,0 +1,1077 @@
+{
+  "modelo": "Super-landmarking en tiempo discreto: regresión logística multinomial (riesgos competitivos), covariables congeladas en la visita t0",
+  "metodo_ajuste": "statsmodels MNLogit (EE agrupados por paciente)",
+  "landmark": "primera",
+  "etiqueta": "alsfrs",
+  "n_pacientes_csv": 600,
+  "metodo_aalen_johansen": "lifelines (igual que la evaluación interna)",
+  "excluidos": {
+    "menos_de_2_visitas": "<20",
+    "no_aplica_en_la_primera_visita": 0
+  },
+  "n_landmarks": 585,
+  "supresion": "cifras con < 20 personas, casos o controles suprimidas",
+  "metricas": [
+    {
+      "H": 6,
+      "causa": "solo_gastrostomia",
+      "n": 585,
+      "predicho_medio": 0.037855240896890595,
+      "observado_aalen_johansen": 0.013758233118564587,
+      "observado_menos_predicho_pp": -2.409700777832601,
+      "casos": "<20",
+      "controles": 447,
+      "AUC": null,
+      "nota": "suprimido: < 20 casos o controles",
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.009926977801450163,
+          "observado": 0.019999999999999997
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.014371850266383636,
+          "observado": 0.0
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.017997985767816742,
+          "observado": 0.0
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.022207648011908963,
+          "observado": 0.020909757887013946
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.02629365204368275,
+          "observado": 0.0
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.032234285178864445,
+          "observado": 0.0
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.039624652765784266,
+          "observado": 0.018931710615280605
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.04925796492647978,
+          "observado": 0.019230769230769225
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.06247217348525041,
+          "observado": 0.017241379310344827
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.1038539374538905,
+          "observado": 0.03904257128280707
+        }
+      ]
+    },
+    {
+      "H": 6,
+      "causa": "solo_vni",
+      "n": 585,
+      "predicho_medio": 0.13260239837199206,
+      "observado_aalen_johansen": 0.05842672010052889,
+      "observado_menos_predicho_pp": -7.417567827146317,
+      "casos": 30,
+      "controles": 424,
+      "AUC": 0.7414308176100629,
+      "AUC_IC95": [
+        0.6340750130570256,
+        0.8204328921843195
+      ],
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.0428827351632307,
+          "observado": 0.019230769230769225
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.0622189419398659,
+          "observado": 0.0
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.07676192193737946,
+          "observado": 0.04255319148936171
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.09089709537719887,
+          "observado": 0.018867924528301886
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.10690834813144776,
+          "observado": 0.035153797865662265
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.12354193513134885,
+          "observado": 0.034482758620689655
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.14464613932606896,
+          "observado": 0.0396391339214114
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.17093469708151696,
+          "observado": 0.10821382007822682
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.21159773992168052,
+          "observado": 0.10919540229885064
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.295124088351474,
+          "observado": 0.17288135593220333
+        }
+      ]
+    },
+    {
+      "H": 6,
+      "causa": "ambos",
+      "n": 585,
+      "predicho_medio": 0.012226480226018067,
+      "observado_aalen_johansen": 0.003923776378866199,
+      "observado_menos_predicho_pp": -0.8302703847151868,
+      "casos": "<20",
+      "controles": 452,
+      "AUC": null,
+      "nota": "suprimido: < 20 casos o controles",
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.0029237321833343335,
+          "observado": 0.0
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.004269773218476716,
+          "observado": 0.0
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.005522179913841306,
+          "observado": 0.0
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.006767646236854967,
+          "observado": 0.0
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.008484428756047456,
+          "observado": 0.0
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.010205343717524216,
+          "observado": 0.0
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.012441905698237183,
+          "observado": 0.0
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.015629379382719844,
+          "observado": 0.0
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.020812751877969722,
+          "observado": 0.0
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.035095203980581254,
+          "observado": 0.03758290346352247
+        }
+      ]
+    },
+    {
+      "H": 6,
+      "causa": "muerte",
+      "n": 585,
+      "predicho_medio": 0.009688375579626332,
+      "observado_aalen_johansen": 0.008642535886625904,
+      "observado_menos_predicho_pp": -0.10458396930004277,
+      "casos": "<20",
+      "controles": 449,
+      "AUC": null,
+      "nota": "suprimido: < 20 casos o controles",
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.0008407437576477875,
+          "observado": 0.01927550681289464
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.001632514521755573,
+          "observado": 0.0
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.00249069803096185,
+          "observado": 0.0
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.003502994976599779,
+          "observado": 0.0
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.00465485287392896,
+          "observado": 0.019275506812894645
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.006136476303518122,
+          "observado": 0.018899204244031832
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.008365035006770665,
+          "observado": 0.0
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.011894814813102658,
+          "observado": 0.0
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.018795286724367248,
+          "observado": 0.0
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.03840068505260863,
+          "observado": 0.02231337901190047
+        }
+      ]
+    },
+    {
+      "H": 6,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "n": 585,
+      "predicho_medio": 0.1448288785980101,
+      "observado_aalen_johansen": 0.0623504964793951,
+      "observado_menos_predicho_pp": -8.2478382118615,
+      "casos": 32,
+      "controles": 422,
+      "AUC": 0.754739336492891,
+      "AUC_IC95": [
+        0.6785321777613867,
+        0.8466566524408505
+      ],
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.0471449927506775,
+          "observado": 0.019230769230769225
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.06746417473627693,
+          "observado": 0.0
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.08380689150727434,
+          "observado": 0.043478260869565216
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.09945374431542965,
+          "observado": 0.034482758620689655
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.11692994110856439,
+          "observado": 0.01694915254237288
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.13454703551735692,
+          "observado": 0.034482758620689655
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.1579777560455418,
+          "observado": 0.057353976073187915
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.18574497433619436,
+          "observado": 0.09948320413436693
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.23091341999755696,
+          "observado": 0.12022792022792024
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.32373317325204365,
+          "observado": 0.21406321575813103
+        }
+      ]
+    },
+    {
+      "H": 12,
+      "causa": "solo_gastrostomia",
+      "n": 585,
+      "predicho_medio": 0.09275007253264854,
+      "observado_aalen_johansen": 0.08498868205722236,
+      "observado_menos_predicho_pp": -0.7761390475426178,
+      "casos": 42,
+      "controles": 336,
+      "AUC": 0.7053571428571429,
+      "AUC_IC95": [
+        0.6183089801145357,
+        0.7966908332131925
+      ],
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.026327628899274553,
+          "observado": 0.02
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.037713827138779354,
+          "observado": 0.023534557805042277
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.047170326577525123,
+          "observado": 0.04626121635094714
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.05783484226731762,
+          "observado": 0.09411421911421909
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.06867842555962508,
+          "observado": 0.04970952727440724
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.08212814263404697,
+          "observado": 0.0
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.10068498764832651,
+          "observado": 0.06974065438331291
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.12103929542759956,
+          "observado": 0.15820297364152724
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.15227539165619952,
+          "observado": 0.11070656071398169
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.2330866173259508,
+          "observado": 0.3121423172301173
+        }
+      ]
+    },
+    {
+      "H": 12,
+      "causa": "solo_vni",
+      "n": 585,
+      "predicho_medio": 0.2804526168242088,
+      "observado_aalen_johansen": 0.2575793347381988,
+      "observado_menos_predicho_pp": -2.2873282086010027,
+      "casos": 121,
+      "controles": 257,
+      "AUC": 0.6167797536739879,
+      "AUC_IC95": [
+        0.5607768931791262,
+        0.6832719350486971
+      ],
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.10456300050138821,
+          "observado": 0.17341273845942776
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.14913801206898755,
+          "observado": 0.1461507618283882
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.18081773867648973,
+          "observado": 0.2714580900344789
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.21110177166612312,
+          "observado": 0.3401818707686219
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.24286198908729886,
+          "observado": 0.30768415084090533
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.2775596374112915,
+          "observado": 0.0621064467766117
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.3151134900689637,
+          "observado": 0.31718724114264096
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.3638519904928842,
+          "observado": 0.32491276171485545
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.42629918913339315,
+          "observado": 0.31646534282716204
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.5328286544950597,
+          "observado": 0.4537332608588228
+        }
+      ]
+    },
+    {
+      "H": 12,
+      "causa": "ambos",
+      "n": 585,
+      "predicho_medio": 0.02825975614016914,
+      "observado_aalen_johansen": 0.011466130497887307,
+      "observado_menos_predicho_pp": -1.679362564228183,
+      "casos": "<20",
+      "controles": 373,
+      "AUC": null,
+      "nota": "suprimido: < 20 casos o controles",
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.008037538985820172,
+          "observado": 0.0
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.011481085490947026,
+          "observado": 0.0
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.014576979747176791,
+          "observado": 0.02656720446742361
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.017576279842538928,
+          "observado": 0.0
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.021453812161352614,
+          "observado": 0.0
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.025479714081718473,
+          "observado": 0.0
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.030357899368108666,
+          "observado": 0.0
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.03707990630955004,
+          "observado": 0.02693108573545505
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.04658253989011466,
+          "observado": 0.022677091686714786
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.06980534345610273,
+          "observado": 0.04025423728813557
+        }
+      ]
+    },
+    {
+      "H": 12,
+      "causa": "muerte",
+      "n": 585,
+      "predicho_medio": 0.026056272313618126,
+      "observado_aalen_johansen": 0.021663718356050125,
+      "observado_menos_predicho_pp": -0.4392553957568001,
+      "casos": "<20",
+      "controles": 369,
+      "AUC": null,
+      "nota": "suprimido: < 20 casos o controles",
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.002790612078741796,
+          "observado": 0.04436426171221783
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.005344855549822103,
+          "observado": 0.0
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.007925941400213712,
+          "observado": 0.02489593842299443
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.010889367922722801,
+          "observado": 0.08255696713046987
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.014515237242145016,
+          "observado": 0.023694046066927408
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.018369416505656773,
+          "observado": 0.01926977687626776
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.02461627482859912,
+          "observado": 0.0
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.03433496737748899,
+          "observado": 0.0
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.051139463383482096,
+          "observado": 0.0
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.09029892611209174,
+          "observado": 0.022885516935282534
+        }
+      ]
+    },
+    {
+      "H": 12,
+      "causa": "respiracion_antes_o_a_la_vez",
+      "n": 585,
+      "predicho_medio": 0.3087123729643779,
+      "observado_aalen_johansen": 0.26904546523608613,
+      "observado_menos_predicho_pp": -3.966690772829179,
+      "casos": 126,
+      "controles": 252,
+      "AUC": 0.6280549256739733,
+      "AUC_IC95": [
+        0.5779834245728367,
+        0.6820821665689655
+      ],
+      "calibracion": [
+        {
+          "grupo": 1,
+          "n": 59,
+          "predicho": 0.1164776430879148,
+          "observado": 0.16862809555117245
+        },
+        {
+          "grupo": 2,
+          "n": 58,
+          "predicho": 0.16364704647622777,
+          "observado": 0.1387868836144699
+        },
+        {
+          "grupo": 3,
+          "n": 59,
+          "predicho": 0.1998978675976467,
+          "observado": 0.2967575187969926
+        },
+        {
+          "grupo": 4,
+          "n": 58,
+          "predicho": 0.23385346034522184,
+          "observado": 0.31025348139952613
+        },
+        {
+          "grupo": 5,
+          "n": 59,
+          "predicho": 0.2688646147786934,
+          "observado": 0.2676713117391082
+        },
+        {
+          "grupo": 6,
+          "n": 58,
+          "predicho": 0.30395330045976415,
+          "observado": 0.15404847465402557
+        },
+        {
+          "grupo": 7,
+          "n": 58,
+          "predicho": 0.3478823297553577,
+          "observado": 0.2225536945812809
+        },
+        {
+          "grupo": 8,
+          "n": 59,
+          "predicho": 0.39952782164250383,
+          "observado": 0.39492289864180874
+        },
+        {
+          "grupo": 9,
+          "n": 58,
+          "predicho": 0.46905375756730194,
+          "observado": 0.27311473792665036
+        },
+        {
+          "grupo": 10,
+          "n": 59,
+          "predicho": 0.5835392443701303,
+          "observado": 0.5213190108038457
+        }
+      ]
+    }
+  ],
+  "recalibracion": {
+    "delta_intercepto": {
+      "solo_gastrostomia": -0.12012153615392447,
+      "solo_vni": -0.11731851918869342,
+      "ambos": 0.0,
+      "muerte": 0.0
+    },
+    "como_aplicarlo": "sumar delta_intercepto[k] al coeficiente 'const' de la categoría k (modelo_coeficientes.json -> coeficientes[k]['const'])",
+    "causas_recalibradas": [
+      "solo_gastrostomia",
+      "solo_vni"
+    ],
+    "iteraciones": 17,
+    "horizonte_ajuste_meses": 12,
+    "nota": "δ iguala la incidencia predicha media y la observada (Aalen-Johansen) a 12 meses; causas con < 20 casos no se recalibran (δ = 0). 'en_muestra' es optimista; 'validacion_cruzada_2_mitades' estima δ en una mitad de pacientes y evalúa en la otra.",
+    "delta_por_mitad": [
+      {
+        "solo_gastrostomia": 0.0,
+        "solo_vni": -0.0759654921244657,
+        "ambos": 0.0,
+        "muerte": 0.0
+      },
+      {
+        "solo_gastrostomia": 0.13069714821316167,
+        "solo_vni": -0.027641764085289285,
+        "ambos": 0.0,
+        "muerte": 0.0
+      }
+    ],
+    "antes": [
+      {
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.037855240896890595,
+        "observado": 0.013758233118564587,
+        "predicho_menos_observado_pp": 2.409700777832601,
+        "error_calibracion_grupos_pp": 2.6303098377239564,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "solo_vni",
+        "predicho": 0.13260239837199206,
+        "observado": 0.05842672010052889,
+        "predicho_menos_observado_pp": 7.417567827146317,
+        "error_calibracion_grupos_pp": 7.452954883957349,
+        "AUC": 0.7414308176100629
+      },
+      {
+        "H": 6,
+        "causa": "ambos",
+        "predicho": 0.012226480226018067,
+        "observado": 0.003923776378866199,
+        "predicho_menos_observado_pp": 0.8302703847151868,
+        "error_calibracion_grupos_pp": 0.8954484046794697,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "muerte",
+        "predicho": 0.009688375579626332,
+        "observado": 0.008642535886625904,
+        "predicho_menos_observado_pp": 0.10458396930004277,
+        "error_calibracion_grupos_pp": 1.085867950489922,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.1448288785980101,
+        "observado": 0.0623504964793951,
+        "predicho_menos_observado_pp": 8.2478382118615,
+        "error_calibracion_grupos_pp": 8.079640874892238,
+        "AUC": 0.754739336492891
+      },
+      {
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.09275007253264854,
+        "observado": 0.08498868205722236,
+        "predicho_menos_observado_pp": 0.7761390475426178,
+        "error_calibracion_grupos_pp": 3.475249685510815,
+        "AUC": 0.7053571428571429
+      },
+      {
+        "H": 12,
+        "causa": "solo_vni",
+        "predicho": 0.2804526168242088,
+        "observado": 0.2575793347381988,
+        "predicho_menos_observado_pp": 2.2873282086010027,
+        "error_calibracion_grupos_pp": 8.017750108415871,
+        "AUC": 0.6167797536739879
+      },
+      {
+        "H": 12,
+        "causa": "ambos",
+        "predicho": 0.02825975614016914,
+        "observado": 0.011466130497887307,
+        "predicho_menos_observado_pp": 1.679362564228183,
+        "error_calibracion_grupos_pp": 1.899819295961947,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "muerte",
+        "predicho": 0.026056272313618126,
+        "observado": 0.021663718356050125,
+        "predicho_menos_observado_pp": 0.4392553957568001,
+        "error_calibracion_grupos_pp": 3.2313938537559874,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.3087123729643779,
+        "observado": 0.26904546523608613,
+        "predicho_menos_observado_pp": 3.966690772829179,
+        "error_calibracion_grupos_pp": 7.894612278056975,
+        "AUC": 0.6280549256739733
+      }
+    ],
+    "despues_en_muestra": [
+      {
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.034086692305483245,
+        "observado": 0.013758233118564587,
+        "predicho_menos_observado_pp": 2.0328459186918657,
+        "error_calibracion_grupos_pp": 2.26310660142102,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "solo_vni",
+        "predicho": 0.11977697446949162,
+        "observado": 0.05842672010052889,
+        "predicho_menos_observado_pp": 6.135025436896273,
+        "error_calibracion_grupos_pp": 6.110277797247347,
+        "AUC": 0.7413522012578616
+      },
+      {
+        "H": 6,
+        "causa": "ambos",
+        "predicho": 0.012455364639784174,
+        "observado": 0.003923776378866199,
+        "predicho_menos_observado_pp": 0.8531588260917975,
+        "error_calibracion_grupos_pp": 0.897212522356513,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "muerte",
+        "predicho": 0.00986453184630877,
+        "observado": 0.008642535886625904,
+        "predicho_menos_observado_pp": 0.12219959596828661,
+        "error_calibracion_grupos_pp": 1.1020080067535691,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.13223233910927581,
+        "observado": 0.0623504964793951,
+        "predicho_menos_observado_pp": 6.988184262988072,
+        "error_calibracion_grupos_pp": 6.78947451707225,
+        "AUC": 0.754220971563981
+      },
+      {
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.08498868205825567,
+        "observado": 0.08498868205722236,
+        "predicho_menos_observado_pp": 1.0333123245942488e-10,
+        "error_calibracion_grupos_pp": 2.96436791318092,
+        "AUC": 0.7040107709750567
+      },
+      {
+        "H": 12,
+        "causa": "solo_vni",
+        "predicho": 0.25757933474128825,
+        "observado": 0.2575793347381988,
+        "predicho_menos_observado_pp": 3.0894731217756544e-10,
+        "error_calibracion_grupos_pp": 8.05696841187265,
+        "AUC": 0.6162330771457054
+      },
+      {
+        "H": 12,
+        "causa": "ambos",
+        "predicho": 0.029302991692920232,
+        "observado": 0.011466130497887307,
+        "predicho_menos_observado_pp": 1.7836861195032923,
+        "error_calibracion_grupos_pp": 1.9868137606894412,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "muerte",
+        "predicho": 0.027160195414966084,
+        "observado": 0.021663718356050125,
+        "predicho_menos_observado_pp": 0.5496477058915958,
+        "error_calibracion_grupos_pp": 3.296079594809205,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.28688232643420847,
+        "observado": 0.26904546523608613,
+        "predicho_menos_observado_pp": 1.7836861198122334,
+        "error_calibracion_grupos_pp": 7.04899889874773,
+        "AUC": 0.626259763164525
+      }
+    ],
+    "despues_validacion_cruzada_2_mitades": [
+      {
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.040616431699636815,
+        "observado": 0.013758233118564587,
+        "predicho_menos_observado_pp": 2.685819858107223,
+        "error_calibracion_grupos_pp": 2.8473533070133468,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "solo_vni",
+        "predicho": 0.1264378641967951,
+        "observado": 0.05842672010052889,
+        "predicho_menos_observado_pp": 6.80111440962662,
+        "error_calibracion_grupos_pp": 6.739404877492417,
+        "AUC": 0.742059748427673
+      },
+      {
+        "H": 6,
+        "causa": "ambos",
+        "predicho": 0.01227257732944536,
+        "observado": 0.003923776378866199,
+        "predicho_menos_observado_pp": 0.834880095057916,
+        "error_calibracion_grupos_pp": 0.8961492871167525,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "muerte",
+        "predicho": 0.009732833927556911,
+        "observado": 0.008642535886625904,
+        "predicho_menos_observado_pp": 0.10902980409310067,
+        "error_calibracion_grupos_pp": 1.0899565854681672,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.1387104415262404,
+        "observado": 0.0623504964793951,
+        "predicho_menos_observado_pp": 7.635994504684531,
+        "error_calibracion_grupos_pp": 7.574385430571093,
+        "AUC": 0.7553317535545023
+      },
+      {
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.09959584884534062,
+        "observado": 0.08498868205722236,
+        "predicho_menos_observado_pp": 1.4607166788118255,
+        "error_calibracion_grupos_pp": 3.7857012038889915,
+        "AUC": 0.697562358276644
+      },
+      {
+        "H": 12,
+        "causa": "solo_vni",
+        "predicho": 0.26832169060799865,
+        "observado": 0.2575793347381988,
+        "predicho_menos_observado_pp": 1.074235586979988,
+        "error_calibracion_grupos_pp": 7.633000771468455,
+        "AUC": 0.6159758176029843
+      },
+      {
+        "H": 12,
+        "causa": "ambos",
+        "predicho": 0.028436211386075792,
+        "observado": 0.011466130497887307,
+        "predicho_menos_observado_pp": 1.6970080888188486,
+        "error_calibracion_grupos_pp": 1.9174837077242046,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "muerte",
+        "predicho": 0.026299822738778275,
+        "observado": 0.021663718356050125,
+        "predicho_menos_observado_pp": 0.463610438272815,
+        "error_calibracion_grupos_pp": 3.277755890079496,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.2967579019940745,
+        "observado": 0.26904546523608613,
+        "predicho_menos_observado_pp": 2.771243675798835,
+        "error_calibracion_grupos_pp": 7.5116568044713645,
+        "AUC": 0.6273620559334845
+      }
+    ]
+  }
+}

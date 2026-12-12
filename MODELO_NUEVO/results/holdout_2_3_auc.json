@@ -1,0 +1,152 @@
+{
+  "metodo": "holdout aleatorio por paciente; ajuste 2/3, validación 1/3",
+  "semilla": 42,
+  "n_pacientes": 5152,
+  "n_train": 3434,
+  "n_test": 1718,
+  "forma_horizonte": "cuadratico",
+  "landmark_evaluado": "primera visita de cada paciente del conjunto de validación",
+  "definicion_auc": "ROC AUC acumulativa a H meses; casos = evento objetivo antes o en H; controles = otro evento competitivo antes/en H o seguimiento sin evento hasta H; censurados antes de H excluidos",
+  "resultados": [
+    {
+      "horizonte_meses": 6,
+      "desenlace": "solo_gastrostomia",
+      "n_test": 1718,
+      "n_evaluables": 1455,
+      "casos": 103,
+      "controles": 1352,
+      "auc": 0.845995863732981,
+      "ic95_bootstrap_paciente": [
+        0.7982482151866148,
+        0.8850384177044691
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "solo_vni",
+      "n_test": 1718,
+      "n_evaluables": 1455,
+      "casos": 179,
+      "controles": 1276,
+      "auc": 0.7007780073904135,
+      "ic95_bootstrap_paciente": [
+        0.6584637108987976,
+        0.7420877357645207
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "ambos",
+      "n_test": 1718,
+      "n_evaluables": 1455,
+      "casos": 16,
+      "controles": 1439,
+      "auc": 0.7821403752605977,
+      "ic95_bootstrap_paciente": [
+        0.6638737041140139,
+        0.8737041288693538
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "muerte",
+      "n_test": 1718,
+      "n_evaluables": 1455,
+      "casos": 19,
+      "controles": 1436,
+      "auc": 0.7249303621169916,
+      "ic95_bootstrap_paciente": [
+        0.6184974162668059,
+        0.8241797441170432
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "respiracion_antes_o_a_la_vez",
+      "n_test": 1718,
+      "n_evaluables": 1455,
+      "casos": 195,
+      "controles": 1260,
+      "auc": 0.7049837199837199,
+      "ic95_bootstrap_paciente": [
+        0.6635696318342982,
+        0.7430812451301889
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "solo_gastrostomia",
+      "n_test": 1718,
+      "n_evaluables": 1079,
+      "casos": 178,
+      "controles": 901,
+      "auc": 0.8432578034393745,
+      "ic95_bootstrap_paciente": [
+        0.8119803687512205,
+        0.8726831211772195
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "solo_vni",
+      "n_test": 1718,
+      "n_evaluables": 1079,
+      "casos": 318,
+      "controles": 761,
+      "auc": 0.7086339556525261,
+      "ic95_bootstrap_paciente": [
+        0.6752000678577726,
+        0.7407689004839645
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "ambos",
+      "n_test": 1718,
+      "n_evaluables": 1079,
+      "casos": 36,
+      "controles": 1043,
+      "auc": 0.6792638755726004,
+      "ic95_bootstrap_paciente": [
+        0.6006090264756511,
+        0.7569423193642638
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "muerte",
+      "n_test": 1718,
+      "n_evaluables": 1079,
+      "casos": 37,
+      "controles": 1042,
+      "auc": 0.713077761062406,
+      "ic95_bootstrap_paciente": [
+        0.6417667885216974,
+        0.7875772258892207
+      ],
+      "replicas_bootstrap_validas": 1000
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "respiracion_antes_o_a_la_vez",
+      "n_test": 1718,
+      "n_evaluables": 1079,
+      "casos": 354,
+      "controles": 725,
+      "auc": 0.7126514708747322,
+      "ic95_bootstrap_paciente": [
+        0.6801086911077648,
+        0.7450659925024785
+      ],
+      "replicas_bootstrap_validas": 1000
+    }
+  ]
+}

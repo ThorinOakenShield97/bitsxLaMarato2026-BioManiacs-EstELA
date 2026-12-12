@@ -1,0 +1,62 @@
+{
+  "descriptivo": true,
+  "nota": "Incidencia acumulada (Aalen-Johansen) desde el primer evento; no es un modelo predictivo; muerte con la decisión 7.",
+  "desde_gastrostomia": {
+    "todos": {
+      "n": 966,
+      "eventos_otro": 243,
+      "muertes": 69,
+      "otro_tratamiento_6m": 0.22543254839625015,
+      "muerte_6m": 0.07244317092924932,
+      "otro_tratamiento_12m": 0.35739466960892535,
+      "muerte_12m": 0.10113825057575393
+    },
+    "inicio_bulbar": {
+      "n": 424,
+      "eventos_otro": 113,
+      "muertes": 27,
+      "otro_tratamiento_6m": 0.25486138021645544,
+      "muerte_6m": 0.052166724716461665,
+      "otro_tratamiento_12m": 0.42646158088566255,
+      "muerte_12m": 0.10604894110571791
+    },
+    "inicio_no_bulbar": {
+      "n": 484,
+      "eventos_otro": 112,
+      "muertes": 40,
+      "otro_tratamiento_6m": 0.1860738893885506,
+      "muerte_6m": 0.0913326493533325,
+      "otro_tratamiento_12m": 0.28687793699001507,
+      "muerte_12m": 0.10412753791445671
+    }
+  },
+  "desde_vni": {
+    "todos": {
+      "n": 1429,
+      "eventos_otro": 354,
+      "muertes": 83,
+      "otro_tratamiento_6m": 0.25433370996060184,
+      "muerte_6m": 0.0645506224016045,
+      "otro_tratamiento_12m": 0.4481173275118706,
+      "muerte_12m": 0.0987457676633374
+    },
+    "inicio_bulbar": {
+      "n": 218,
+      "eventos_otro": 90,
+      "muertes": 4,
+      "otro_tratamiento_6m": 0.40088648964397994,
+      "muerte_6m": 0.0163613075612749,
+      "otro_tratamiento_12m": 0.6122388043511497,
+      "muerte_12m": 0.03590867009219978
+    },
+    "inicio_no_bulbar": {
+      "n": 1104,
+      "eventos_otro": 235,
+      "muertes": 77,
+      "otro_tratamiento_6m": 0.21380065726047032,
+      "muerte_6m": 0.07928504486395477,
+      "otro_tratamiento_12m": 0.4018725425148686,
+      "muerte_12m": 0.11980418881150554
+    }
+  }
+}
