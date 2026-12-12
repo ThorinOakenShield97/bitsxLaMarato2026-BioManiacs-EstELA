@@ -2,15 +2,14 @@ import { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContai
 import type { Session } from '@/state/session'
 import { finalMonth } from '@/content/portal'
 import { number, percent, type Valid } from '@/domain/display'
-import es from '@/i18n/es.json'
+import { text } from '@/i18n/localized'
 
-const g = es.general
 type Series = { name: string; color: number }
 type Point = { x: string; values: (number | null)[] }
 export const color = (i: number) => 'var(--series-' + i + ')'
 
-function Plot({ title, series, points, probability = false }: {
-  title: string; series: Series[]; points: Point[]; probability?: boolean
+export function Plot({ title, series, points, probability = false, axis }: {
+  title: string; series: Series[]; points: Point[]; probability?: boolean; axis?: string
 }) {
   const format = probability ? percent : number
   return <section className="card">
@@ -23,42 +22,42 @@ function Plot({ title, series, points, probability = false }: {
         <LineChart data={points} margin={{ left: 0, right: 16, bottom: 4, top: 8 }}>
           <CartesianGrid stroke="var(--color-slate-200)" vertical={false}/>
           <XAxis dataKey="x" fontSize={12} minTickGap={12}/>
-          <YAxis width={55} fontSize={12} tickFormatter={format} domain={probability ? [0,1] : [0,'auto']}/>
+          <YAxis width={55} fontSize={12} tickFormatter={format} domain={probability ? [0,1] : ['auto','auto']}/>
           <Tooltip formatter={v => format(Number(v))}/>
           {series.map((line,i) => <Line key={line.name} dataKey={'values[' + i + ']'} name={line.name}
             isAnimationActive={false} stroke={color(line.color)} strokeWidth={2.5} dot={{ r: 3 }}/>)}
         </LineChart>
       </ResponsiveContainer>
     </div>
-    <details><summary>{g.chartData}</summary><div className="scroll"><table>
-      <thead><tr><th>{title === es.pro.curves ? g.month : g.visit}</th>{series.map(l => <th key={l.name}>{l.name}</th>)}</tr></thead>
+    <details><summary>{text.general.chartData}</summary><div className="scroll"><table>
+      <thead><tr><th>{axis ?? (title === text.pro.curves ? text.general.month : text.general.visit)}</th>{series.map(l => <th key={l.name}>{l.name}</th>)}</tr></thead>
       <tbody>{points.map(p => <tr key={p.x}><th>{p.x}</th>{p.values.map((v,i) =>
-        <td key={i}>{v == null ? g.noValue : format(v)}</td>)}</tr>)}</tbody>
+        <td key={i}>{v == null ? text.general.noValue : format(v)}</td>)}</tr>)}</tbody>
     </table></div></details>
   </section>
 }
 
 function eventSeries(s: Session) {
-  return s.model.categorias.map((key,i) => ({ name: es.events[key], color: i }))
+  return s.model.categorias.map((key,i) => ({ name: text.events[key], color: i }))
 }
 export function Curves({ s, v }: { s: Session; v: Valid }) {
-  return <Plot title={es.pro.curves} series={eventSeries(s)} probability
+  return <Plot title={text.pro.curves} series={eventSeries(s)} probability
     points={s.model.horizonte.valores_s.map((month,i) => ({ x: String(month), values: [v.S[i], ...v.cif[i]] }))}/>
 }
 
 export function Evolution({ s }: { s: Session }) {
   const visits = s.predictions
   return <>
-    <p className="muted">{es.pro.sparse}</p>
-    <Plot title={es.pro.scores} series={[{ name: es.labels.bulbar, color: 1 }, { name: es.labels.respiratoria, color: 2 }]}
+    <p className="muted">{text.pro.sparse}</p>
+    <Plot title={text.pro.scores} series={[{ name: text.labels.bulbar, color: 1 }, { name: text.labels.respiratoria, color: 2 }]}
       points={visits.map(({ variables_derivadas: d }, i) => ({ x: s.names[i], values: [d.bulbar, d.respiratoria] }))}/>
-    <Plot title={es.labels.vc} series={[{ name: es.labels.vc, color: 5 }]}
+    <Plot title={text.labels.vc} series={[{ name: text.labels.vc, color: 5 }]}
       points={visits.map((v,i) => ({ x: s.names[i], values: [v.variables_derivadas.vc] }))}/>
-    {visits.some(v => v.aplica) ? <Plot title={es.pro.predictions + ' ' + finalMonth + ' ' + g.months}
-      series={[...eventSeries(s).slice(1), { name: es.events.resp, color: 5 }]} probability
+    {visits.some(v => v.aplica) ? <Plot title={text.pro.predictions + ' ' + finalMonth + ' ' + text.general.months}
+      series={[...eventSeries(s).slice(1), { name: text.events.resp, color: 5 }]} probability
       points={visits.map((v,i) => ({ x: s.names[i], values: v.aplica
         ? [...v.cif[finalMonth - 1], v.p_respiracion_antes_o_a_la_vez[finalMonth - 1]]
-        : s.model.categorias.map(() => null) }))}/> : <p className="notice">{g.unavailable}</p>}
-    {visits.map((v,i) => !v.aplica && <p className="warning" key={i}>{s.names[i]} · {g.notApplicable}</p>)}
+        : s.model.categorias.map(() => null) }))}/> : <p className="notice">{text.general.unavailable}</p>}
+    {visits.map((v,i) => !v.aplica && <p className="warning" key={i}>{s.names[i]} · {text.general.notApplicable}</p>)}
   </>
 }

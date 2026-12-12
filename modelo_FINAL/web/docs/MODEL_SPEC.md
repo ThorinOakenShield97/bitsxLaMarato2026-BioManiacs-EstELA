@@ -359,6 +359,99 @@ Valores de esta exportación:
 - sha256 de **bytes** (`modelo_web.json.sha256`): `c31b52ea38f992328112a585502c03f5dafebfe3550500192c8ff42124db9fbc`
 - sha256 de **contenido** (campo `sha256`): `6584449ecd3614dd039895c289007f9977bbe96236a1bb6e329b0dfa937270c3`
 
+## 17. Recalibración por centro (perfil de centro)
+
+**Para qué.** La validación interna-externa muestra que el **orden** de riesgo se mantiene entre
+orígenes de pacientes, pero el **nivel** (la incidencia absoluta) puede desviarse hasta ±15 puntos
+en la VNI. Un centro puede corregir el nivel con un **perfil de centro**, estimado con sus propios
+datos mediante `validacion_externa/validar.py`, que solo devuelve agregados.
+
+**Fórmula.** Para cada causa `k ∈ {solo_gastrostomia, solo_vni, ambos, muerte}` y **todos** los
+meses `s = 1…12`:
+```
+η_k(s) = Σ_j β_jk · x_j(s) + δ_k        (equivale a sumar δ_k al coeficiente 'const' de la causa k)
+```
+El resto es igual que en §8–§9 (softmax con "sin evento" como referencia y CIF). Con `δ = 0` el
+resultado es **idéntico bit a bit** al modelo sin recalibrar: es la forma de aplicarlo en el motor
+(`motor_web.predecir(x, modelo, offsets=δ)`).
+- Las contribuciones frente a la referencia (§10) y Δη entre visitas **no cambian**, porque δ se
+  cancela.
+- No se modifica `modelo_web.json`, cuyo sha256 se conserva: el perfil es un archivo aparte.
+
+**Cómo se estima δ** (en `validar.py`): iteración `δ_k ← δ_k + log(observado_k / predicho_k)` hasta
+que la incidencia acumulada predicha media a **12 meses** sea igual a la observada (Aalen-Johansen)
+en cada causa con **≥ 20 eventos**. Las demás causas se quedan con `δ_k = 0`.
+
+**Formato del perfil** (esquema JSON en `web/model/perfiles_centro/esquema_perfil_centro.json`):
+
+| Campo | Tipo | Contenido |
+|---|---|---|
+| `tipo` | `"perfil_centro"` | — |
+| `version_formato` | `"1.0"` | — |
+| `nombre`, `fecha`, `etiqueta` | texto | Centro o conjunto; fecha ISO; p. ej. "ejemplo sintético, no es un centro real" |
+| `modelo_sha256_bytes` | hex (64) | sha256 de **bytes** del modelo al que aplica; debe ser igual a `modelo_web.json.sha256` |
+| `delta` | objeto | `{solo_gastrostomia, solo_vni, ambos, muerte}` → δ_k (números) |
+| `causas_recalibradas` | lista | Causas con δ estimado (≥ 20 eventos) |
+| `n_pacientes` | entero | Pacientes del centro usados |
+| `eventos_12m` | objeto | Eventos por causa a 12 m (entero ≥ 20, o `"<20"`) |
+| `metodo` | texto | Descripción del método |
+| `calibracion` | objeto | Agregados `antes`, `despues_en_muestra` y `despues_validacion_cruzada_2_mitades` (predicho, observado, diferencia y error por grupos de riesgo, por horizonte y causa) |
+
+**Validaciones** (umbrales en `esquema_perfil_centro.json` → `x-reglas-validacion`; plantillas de
+los mensajes en es/ca en `x-mensajes-rechazo`). La web **rechaza** el perfil, mostrando el motivo, si:
+1. `modelo_sha256_bytes` ≠ `modelo_web.json.sha256`: el perfil es de otra versión del modelo.
+2. Algún `|δ_k| > 1,5`. Mensaje: un desplazamiento mayor indica una población demasiado distinta
+   de la de entrenamiento; recalibrar el intercepto no basta y habría que **reentrenar** con datos
+   de ese centro. Como referencia, el máximo en la validación interna-externa fue 1,21.
+3. Una causa con `δ_k ≠ 0` tiene menos de 20 eventos a 12 meses (`"<20"`): la estimación es inestable.
+4. `n_pacientes < 20`, o el formato no cumple el esquema.
+
+**Mensajes de rechazo: plantillas y valores aparte.** La validación devuelve, por cada motivo, un
+`codigo` (`sha256`, `delta`, `eventos`, `n`, `formato`) y sus `valores` **sin formatear**. El texto
+sale de una **plantilla** con marcadores (`x-mensajes-rechazo[codigo][es|ca]`):
+
+| Marcador | Valor | Formato (`x-formato-marcadores`) |
+|---|---|---|
+| `{causa}` | código de la causa | nombre legible de `x-nombres-causa[idioma][codigo]` |
+| `{delta}` | número | 2 decimales y signo siempre (es/ca: `+2,00`) |
+| `{delta_max}` | 1.5 | 1 decimal (`1,5`) |
+| `{eventos}` | entero o el texto `"<20"` | entero; `"<20"` tal cual |
+| `{eventos_min}`, `{n}`, `{n_min}` | enteros | entero |
+| `{detalle}` | texto | tal cual |
+
+- La web formatea los números con la configuración regional del idioma activo (es-ES o ca-ES, con
+  coma decimal), por ejemplo con `Intl.NumberFormat`.
+- Python no formatea los mensajes para la web.
+- `web/model/perfiles_centro/ejemplos_rechazo.json` tiene un caso de cada tipo con `codigo_motivo`,
+  `plantilla_es`, `plantilla_ca`, `valores` y un `texto_referencia_es/ca` (con coma decimal), que
+  sirve solo de referencia para los tests.
+
+**Qué corrige y qué no:**
+- **Corrige el nivel** (calibración global). En la validación interna-externa, con validación
+  cruzada, la diferencia media entre predicho y observado a 12 meses bajó de 9,5 a 0,4 puntos en
+  VNI y de 3,5 a 1,4 en gastrostomía.
+- **No corrige la pendiente**, es decir, si el modelo separa demasiado o demasiado poco a los
+  pacientes de riesgo alto y bajo: el error por grupos de riesgo de VNI solo bajó de 11,1 a 5,2
+  puntos.
+- **Apenas cambia la discriminación** (AUC ±0,02).
+- **No corrige** que la relación entre las variables y el riesgo sea distinta en el centro: eso
+  exigiría reentrenar.
+
+**Archivos para la web:**
+- `web/model/perfiles_centro/`:
+  - `esquema_perfil_centro.json`;
+  - `ejemplo_sintetico.json` (perfil de ejemplo, **sintético, no es un centro real**; δ:
+    gastrostomía -0.120, VNI -0.117, ambos y muerte 0);
+  - `ejemplos_rechazo.json`.
+- `web/model/golden_recalibracion/`: 12 pacientes sintéticos (los mismos de `golden/`) × 3 perfiles
+  (δ = 0; δ de los grupos `solo_SVC·mensual` y `otros` de la validación interna-externa), con todos
+  los intermedios. Con δ = 0 coinciden bit a bit con `golden/`. Tolerancia 1e-9.
+- Se generan con `src/export_recalibracion.py`, que no toca `modelo_web.json` ni `golden/` y
+  comprueba que no cambian.
+
+**En la interfaz:** indicar siempre que la predicción está **recalibrada para el centro X** (con su
+nombre y fecha) y permitir volver al modelo sin recalibrar.
+
 ---
 
 ## Cambios respecto al borrador (v1.0)
@@ -383,6 +476,7 @@ Valores de esta exportación:
 | 11 | 6 avisos | 8 avisos con condiciones exactas (`inicio_no_plausible` y `peso_salto_descartado` son nuevos); textos es/ca en el JSON |
 | 15 | Fuente de verdad `app/motor.py` | Fuente de verdad: **01/03**; referencia web: `src/motor_web.py` |
 | 16.1 | Un solo sha256 de contenido | Dos hashes: **de bytes** (`modelo_web.json.sha256`, el que verifica la web) y de contenido (campo interno, canonicalización documentada) |
+| 17 | — | Sección nueva: recalibración por centro (perfil con δ por causa, validaciones, golden de recalibración) |
 | 16 | Umbrales solo en texto | Bloque `parametros` con campos numéricos explícitos (única fuente de números) y comprobación automática |
 
 **Limitación conocida del plan B (app Streamlit, `modelo_FINAL/app/`).** La app no aplica varias

@@ -791,6 +791,12 @@ S(H) + Σ CIF = 1, sha256 de `modelo_web.json`, y ausencia de identificadores o 
 | `resultados/*.json` | Agregados para el panel científico: flujo, rendimiento (AUC con IC y calibración por deciles a 6/12 m), subgrupos (n >= 20), Lizio (AUC, Brier, deciles), ablación, ventana de muerte, utilidad (beneficio neto por umbral y "por cada 100"), voz (resumen), evento siguiente y validación interna-externa (`pendiente`). Nunca un valor por paciente. |
 | `demo/pacientes_demo.json` | Pacientes inventados con historia verosímil, resultado esperado y guion de demostración. |
 | `textos/` | ALSFRS-R simplificado (es, ca) con su aviso; avisos y limitaciones (es, ca). **El catalán está pendiente de revisión.** |
+| `golden_recalibracion/` | Pacientes sintéticos (los de `golden/`) × perfiles de δ (MODEL_SPEC §17), con todos los intermedios. Los genera `src/export_recalibracion.py`. |
+| `perfiles_centro/` | Esquema del perfil de centro, perfil de ejemplo (**sintético, no es un centro real**) y ejemplos de rechazo con sus mensajes. |
+
+> **No volver a ejecutar `export_web.py` sin necesidad:** escribe la fecha del día en `modelo_web.json`, así que en otro día
+> cambia su sha256 (y el de bytes) aunque el modelo sea el mismo, e invalida los perfiles de centro ya emitidos. Para
+> regenerar solo la recalibración, usar `src/export_recalibracion.py` (no toca `modelo_web.json` ni `golden/`).
 
 Formato de entrada de un paciente (golden y demo): `edad`, `sexo` (`mujer`/`hombre`/null), `inicio`
 (`bulbar`/`no_bulbar`/`desconocido`), `meses_inicio_primera` (o null) y `registros`: lista con `dia`

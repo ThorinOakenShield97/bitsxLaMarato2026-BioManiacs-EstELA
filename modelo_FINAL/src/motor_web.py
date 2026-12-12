@@ -294,14 +294,19 @@ def derivar(paciente):
 # --------------------------------------------------------------------------- #
 # Predicción con todos los intermedios
 # --------------------------------------------------------------------------- #
-def predecir(x, modelo):
-    """Intermedios completos para una visita que aplica."""
+def predecir(x, modelo, offsets=None):
+    """Intermedios completos para una visita que aplica.
+    offsets (opcional): perfil de centro, {categoría: δ_k}; δ_k se suma a η_k en todos los meses
+    (equivale a β0_k + δ_k). Con offsets=None el cálculo es exactamente el de siempre."""
     beta = motor._beta(modelo)
+    delta = None if offsets is None else np.array([float(offsets.get(c, 0.0)) for c in CATEGORIAS[1:]])
     disenos, etas, ps, S, cif = [], [], [], [], []
     acum, s_prev = np.zeros(len(CATEGORIAS)), 1.0
     for s in range(1, HMAX + 1):
         X = motor.vector_diseno(x, modelo, s)
         eta = X @ beta
+        if delta is not None:
+            eta = eta + delta
         e = np.exp(np.concatenate([[0.0], eta]) - max(0.0, eta.max()))
         p = e / e.sum()
         acum[1:] += s_prev * p[1:]
@@ -312,7 +317,9 @@ def predecir(x, modelo):
     i_vni, i_ambos = CATEGORIAS.index("solo_vni") - 1, CATEGORIAS.index("ambos") - 1
     return {"diseno_por_mes": disenos, "eta_por_mes": etas, "p_por_mes": ps, "S": S,
             "cif": cif.tolist(), "p_respiracion_antes_o_a_la_vez": (cif[:, i_vni] + cif[:, i_ambos]).tolist(),
-            "contribuciones": {c: motor.contribuciones(x, modelo, c) for c in CATEGORIAS[1:]}}
+            "contribuciones": {c: motor.contribuciones(x, modelo, c) for c in CATEGORIAS[1:]},
+            # Las contribuciones frente a la referencia y Δη entre visitas no dependen de δ (se cancela)
+            **({} if delta is None else {"offsets": dict(zip(CATEGORIAS[1:], delta.tolist()))})}
 
 
 def fuera_de_rango(x, modelo):

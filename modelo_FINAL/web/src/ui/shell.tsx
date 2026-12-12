@@ -1,8 +1,9 @@
+import i18n from '@/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { Activity, Menu } from 'lucide-react'
 import type { Session } from '@/state/session'
 import { Banner, Screen } from './portal'
-import es from '@/i18n/es.json'
+import { text } from '@/i18n/localized'
 import { Button } from '@/ui/button'
 import { currentPage, pages, type Page } from '@/features/pages'
 
@@ -10,12 +11,14 @@ export function Shell({ s }: { s: Session }) {
   const [page, setPage] = useState(currentPage)
   const [open, setOpen] = useState(false)
   const main = useRef<HTMLElement>(null)
-  const title = es.pages[page]
+  const title = text.pages[page]
+  const language = i18n.language
 
   useEffect(() => {
     main.current?.scrollTo?.(0,0)
+    document.documentElement.lang = language
     document.title = `${title} · ELA · bitsxLaMarató`
-  }, [title])
+  }, [title, language])
 
   useEffect(() => {
     function navigate() {
@@ -34,7 +37,7 @@ export function Shell({ s }: { s: Session }) {
           setOpen(false)
           requestAnimationFrame(() => main.current?.focus())
         }}>
-          {es.skip}
+          {text.skip}
         </Button>
         <div className="flex items-center gap-2 text-xl font-bold text-primary">
           <Activity aria-hidden /> ELA
@@ -42,21 +45,27 @@ export function Shell({ s }: { s: Session }) {
         </div>
         <Button variant="ghost" className="md:hidden" aria-expanded={open} aria-controls="sections"
           onClick={() => setOpen(!open)}>
-          <Menu size={18} aria-hidden />{es.nav}
+          <Menu size={18} aria-hidden />{text.nav}
         </Button>
-        <span className="badge">{s.demo ? es.general.synthetic : es.general.model + ' ' + s.model.version}</span>
+        <span className="badge hidden sm:inline">{s.demo ? text.general.synthetic : text.general.model + ' ' + s.model.version}</span>
+        <div className="flex" role="group" aria-label={text.language}>
+          {(["es","ca"] as const).map(lang => <Button key={lang} lang={lang} aria-label={text.languages[lang]}
+            aria-pressed={i18n.language === lang} variant={i18n.language === lang ? "default" : "ghost"}
+            onClick={() => void i18n.changeLanguage(lang)}>{lang.toUpperCase()}</Button>)}
+        </div>
       </header>
       <div className="grid min-h-0 md:grid-cols-[17rem_minmax(0,1fr)]">
-        <nav id="sections" aria-label={es.nav}
+        <nav id="sections" aria-label={text.nav}
           className={`${open ? 'block' : 'hidden'} overflow-y-auto border-r border-border bg-white p-4 md:block`}>
           {(Object.keys(pages) as Page[]).map(key => {
+            if (key === 'decision' && !s.research) return null
             const Icon = pages[key]
             return (
               <Button key={key} asChild variant={page === key ? 'default' : 'ghost'}
                 className="mb-1 flex justify-start">
                 <a href={`#${key}`} aria-current={page === key ? 'page' : undefined}
                   onClick={() => setOpen(false)}>
-                  <Icon aria-hidden size={19} />{es.pages[key]}
+                  <Icon aria-hidden size={19} />{text.pages[key]}
                 </a>
               </Button>
             )
@@ -65,14 +74,15 @@ export function Shell({ s }: { s: Session }) {
         <main ref={main} tabIndex={-1} className={`${open ? 'hidden' : ''} min-w-0 overflow-auto p-4 focus-visible:-outline-offset-4 md:block md:p-8`}>
           <div className="stack mx-auto max-w-5xl">
             <h1>{title}</h1>
+            {i18n.language === "ca" && <p className="warning">{text.review}</p>}
             <Banner s={s}/>
             <Screen page={page} s={s}/>
           </div>
         </main>
       </div>
       <footer className="max-h-[35dvh] overflow-auto border-t border-border bg-white px-5 py-3 text-center text-sm text-slate-700">
-        {es.footer}
-        <p className="mt-1 break-all text-xs">{es.general.model} {s.model.version} · SHA-256 {s.model.sha256}</p>
+        {text.footer}
+        <p className="mt-1 break-all text-xs">{text.general.model} {s.model.version} · SHA-256 {s.model.sha256}</p>
       </footer>
     </div>
   )

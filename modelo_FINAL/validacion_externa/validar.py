@@ -27,6 +27,8 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 sys.path.insert(0, str(RAIZ / "src"))
 import motor_web as mw  # noqa: E402
+import perfil_centro as pc  # noqa: E402
+WEB_MODELO = RAIZ / "web/model/modelo_web.json"
 
 N_MIN = 20
 HORIZONTES = (6, 12)
@@ -318,6 +320,26 @@ def bloque_recalibracion(L, modelo):
     }
 
 
+def perfil_desde(L, rc, modelo, a):
+    """Perfil de centro (MODEL_SPEC §17) con el δ estimado en todos los pacientes del centro."""
+    if not WEB_MODELO.exists():
+        print("AVISO: no se encuentra web/model/modelo_web.json: no se escribe perfil_centro.json")
+        return None
+    web = json.loads(WEB_MODELO.read_text(encoding="utf-8"))
+    for c in CATS:                      # el perfil solo vale para ESTOS coeficientes
+        for v in modelo["variables"]:
+            assert abs(web["coeficientes"][c][v] - modelo["coeficientes"][c][v]) < 1e-12, \
+                "los coeficientes usados no son los de modelo_web.json"
+    sha = (WEB_MODELO.parent / "modelo_web.json.sha256").read_text(encoding="ascii").split()[0]
+    T, E = np.array([x["s"] for x in L]), np.array([x["cod"] for x in L])
+    eventos = {c: int(((E == k + 1) & (T <= H_RECAL)).sum()) for k, c in enumerate(CATS)}
+    n_pac = len({x["pid"] for x in L})
+    return pc.crear_perfil(a.nombre_centro, rc["delta_intercepto"], rc["causas_recalibradas"], n_pac,
+                           eventos, {k: rc[k] for k in ("antes", "despues_en_muestra",
+                                                         "despues_validacion_cruzada_2_mitades")},
+                           sha, a.etiqueta_perfil)
+
+
 # --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description="Validación externa federada (solo métricas agregadas).")
@@ -328,6 +350,9 @@ def main():
                     help="cómo se definen gastrostomía y VNI (alsfrs = como el entrenamiento)")
     ap.add_argument("--modelo", default=str(RAIZ / "results/modelo_coeficientes.json"))
     ap.add_argument("--sin-recalibrar", action="store_true", help="no estimar la recalibración del intercepto")
+    ap.add_argument("--nombre-centro", default="centro sin nombre")
+    ap.add_argument("--etiqueta-perfil", default="datos reales del centro (agregados)",
+                    help="texto descriptivo del perfil (p. ej. 'ejemplo sintético, no es un centro real')")
     a = ap.parse_args()
     modelo = json.load(open(a.modelo, encoding="utf-8"))
     pacientes = leer_pacientes(a.csv)
@@ -356,8 +381,10 @@ def main():
            "excluidos": {k: (v if v >= N_MIN or v == 0 else "<20") for k, v in excl.items()},
            "n_landmarks": len(L), "supresion": f"cifras con < {N_MIN} personas, casos o controles suprimidas",
            "metricas": metricas(L)}
+    perfil = None
     if not a.sin_recalibrar:
         res["recalibracion"] = bloque_recalibracion(L, modelo)
+        perfil = perfil_desde(L, res["recalibracion"], modelo, a)
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
     (out / "metricas_agregadas.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     nombres = {"solo_gastrostomia": "solo gastrostomía", "solo_vni": "solo VNI", "ambos": "ambos",
@@ -383,6 +410,11 @@ def main():
                        f"{a1['predicho_menos_observado_pp']:+.1f} pp | {a2['predicho_menos_observado_pp']:+.1f} pp | "
                        f"{'—' if e0 is None else f'{e0:.1f}'} / {'—' if e2 is None else f'{e2:.1f}'} pp |")
     (out / "metricas_agregadas.md").write_text("\n".join(lin) + "\n", encoding="utf-8")
+    if not a.sin_recalibrar and perfil is not None:
+        (out / "perfil_centro.json").write_text(json.dumps(perfil, indent=2, ensure_ascii=False), encoding="utf-8")
+        ok, motivos = pc.validar_perfil(perfil, perfil["modelo_sha256_bytes"])
+        print(f"perfil_centro.json: {'ACEPTADO' if ok else 'RECHAZADO'}"
+              + ("" if ok else ": " + " ".join(pc.texto(m_) for m_ in motivos)))
     print("\n".join(lin))
     print(f"\nGuardado en {out}/ (metricas_agregadas.json y .md). Solo agregados.")
 

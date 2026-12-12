@@ -372,4 +372,17 @@ Carpeta modelo_FINAL/ (README con el orden de ejecución; detalle en modelo_FINA
   agregados. En la validación interna-externa (VC): |pred − obs| VNI 12 m 9,5 -> 0,4 pp (peor
   grupo 14,3 -> 0,8), gastrostomía 3,5 -> 1,4; error por grupos de VNI 11,1 -> 5,2 pp; AUC cambia
   <= 0,02. Recomendación: en ASSESS/IDIBELL, informar el modelo tal cual y la versión recalibrada.
+- Recalibración por centro en la web (MODEL_SPEC §17): perfil de centro (JSON, esquema en
+  web/model/perfiles_centro/esquema_perfil_centro.json) con δ_k por causa sumado a η_k en todos los
+  meses (= β0_k + δ_k), sha256 de bytes del modelo, n, eventos a 12 m y calibración antes/después
+  (agregada). Lo escribe validacion_externa/validar.py (perfil_centro.json). Rechazo con motivo si:
+  sha256 distinto; |δ_k| > 1,5 (población demasiado distinta: recalibrar no basta, habría que
+  reentrenar); δ_k != 0 con < 20 eventos; n < 20. motor_web.predecir acepta offsets (None o δ = 0
+  -> bit a bit igual que antes). golden_recalibracion/ (12 pacientes × 3 perfiles) y
+  perfiles_centro/ (ejemplo SINTÉTICO + ejemplos de rechazo) los genera src/export_recalibracion.py,
+  sin tocar modelo_web.json ni golden/. Corrige el nivel, no la pendiente.
+- MEJORA PENDIENTE: export_web.py escribe la fecha del día en modelo_web.json -> regenerarlo otro
+  día cambia el sha256 e invalida los perfiles de centro. Tomar la fecha de los metadatos del ajuste
+  (p. ej. fecha de modelo_coeficientes.json) en vez de la fecha actual. Mientras, no volver a
+  ejecutar export_web.py sin necesidad.
 

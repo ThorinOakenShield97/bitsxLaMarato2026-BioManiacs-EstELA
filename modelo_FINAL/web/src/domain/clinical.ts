@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { Item, Model, Patient, Visit } from '@/engine'
-import { scale } from '@/content/portal'
-import es from '@/i18n/es.json'
+
+import { text, scale } from '@/i18n/localized'
 
 const fields = z.object({
   date: z.string(), age: z.string(), sex: z.string(), onset: z.string(), start: z.string(),
@@ -24,7 +24,7 @@ export function initial(rows: FormData[], index: number) {
 const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86400000
 export function validation(model: Model, rows: FormData[], index: number) {
   const { alsfrs: a, capacidad_vital: vc, peso } = model.parametros
-  const msg = es.errors
+  const msg = text.errors
   return fields.superRefine((f, ctx) => {
     const fail = (key: string, message = msg.required) =>
       ctx.addIssue({ code: 'custom', path: key.split('.'), message })

@@ -1,0 +1,304 @@
+{
+  "tipo": "perfil_centro",
+  "version_formato": "1.0",
+  "nombre": "Ejemplo sintético",
+  "fecha": "2026-12-12",
+  "etiqueta": "ejemplo sintético, no es un centro real",
+  "modelo_sha256_bytes": "c31b52ea38f992328112a585502c03f5dafebfe3550500192c8ff42124db9fbc",
+  "delta": {
+    "solo_gastrostomia": -0.12012153615392447,
+    "solo_vni": -0.11731851918869342,
+    "ambos": 0.0,
+    "muerte": 0.0
+  },
+  "causas_recalibradas": [
+    "solo_gastrostomia",
+    "solo_vni"
+  ],
+  "n_pacientes": 585,
+  "eventos_12m": {
+    "solo_gastrostomia": 42,
+    "solo_vni": 121,
+    "ambos": "<20",
+    "muerte": "<20"
+  },
+  "metodo": "Intercepto por causa: δ_k iguala la incidencia acumulada predicha media y la observada (Aalen-Johansen) a 12 meses en los datos del centro; causas con < 20 eventos, δ = 0. Se aplica sumando δ_k a η_k en todos los meses.",
+  "calibracion": {
+    "antes": [
+      {
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.037855240896890595,
+        "observado": 0.013758233118564587,
+        "predicho_menos_observado_pp": 2.409700777832601,
+        "error_calibracion_grupos_pp": 2.6303098377239564,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "solo_vni",
+        "predicho": 0.13260239837199206,
+        "observado": 0.05842672010052889,
+        "predicho_menos_observado_pp": 7.417567827146317,
+        "error_calibracion_grupos_pp": 7.452954883957349,
+        "AUC": 0.7414308176100629
+      },
+      {
+        "H": 6,
+        "causa": "ambos",
+        "predicho": 0.012226480226018067,
+        "observado": 0.003923776378866199,
+        "predicho_menos_observado_pp": 0.8302703847151868,
+        "error_calibracion_grupos_pp": 0.8954484046794697,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "muerte",
+        "predicho": 0.009688375579626332,
+        "observado": 0.008642535886625904,
+        "predicho_menos_observado_pp": 0.10458396930004277,
+        "error_calibracion_grupos_pp": 1.085867950489922,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.1448288785980101,
+        "observado": 0.0623504964793951,
+        "predicho_menos_observado_pp": 8.2478382118615,
+        "error_calibracion_grupos_pp": 8.079640874892238,
+        "AUC": 0.754739336492891
+      },
+      {
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.09275007253264854,
+        "observado": 0.08498868205722236,
+        "predicho_menos_observado_pp": 0.7761390475426178,
+        "error_calibracion_grupos_pp": 3.475249685510815,
+        "AUC": 0.7053571428571429
+      },
+      {
+        "H": 12,
+        "causa": "solo_vni",
+        "predicho": 0.2804526168242088,
+        "observado": 0.2575793347381988,
+        "predicho_menos_observado_pp": 2.2873282086010027,
+        "error_calibracion_grupos_pp": 8.017750108415871,
+        "AUC": 0.6167797536739879
+      },
+      {
+        "H": 12,
+        "causa": "ambos",
+        "predicho": 0.02825975614016914,
+        "observado": 0.011466130497887307,
+        "predicho_menos_observado_pp": 1.679362564228183,
+        "error_calibracion_grupos_pp": 1.899819295961947,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "muerte",
+        "predicho": 0.026056272313618126,
+        "observado": 0.021663718356050125,
+        "predicho_menos_observado_pp": 0.4392553957568001,
+        "error_calibracion_grupos_pp": 3.2313938537559874,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.3087123729643779,
+        "observado": 0.26904546523608613,
+        "predicho_menos_observado_pp": 3.966690772829179,
+        "error_calibracion_grupos_pp": 7.894612278056975,
+        "AUC": 0.6280549256739733
+      }
+    ],
+    "despues_en_muestra": [
+      {
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.034086692305483245,
+        "observado": 0.013758233118564587,
+        "predicho_menos_observado_pp": 2.0328459186918657,
+        "error_calibracion_grupos_pp": 2.26310660142102,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "solo_vni",
+        "predicho": 0.11977697446949162,
+        "observado": 0.05842672010052889,
+        "predicho_menos_observado_pp": 6.135025436896273,
+        "error_calibracion_grupos_pp": 6.110277797247347,
+        "AUC": 0.7413522012578616
+      },
+      {
+        "H": 6,
+        "causa": "ambos",
+        "predicho": 0.012455364639784174,
+        "observado": 0.003923776378866199,
+        "predicho_menos_observado_pp": 0.8531588260917975,
+        "error_calibracion_grupos_pp": 0.897212522356513,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "muerte",
+        "predicho": 0.00986453184630877,
+        "observado": 0.008642535886625904,
+        "predicho_menos_observado_pp": 0.12219959596828661,
+        "error_calibracion_grupos_pp": 1.1020080067535691,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.13223233910927581,
+        "observado": 0.0623504964793951,
+        "predicho_menos_observado_pp": 6.988184262988072,
+        "error_calibracion_grupos_pp": 6.78947451707225,
+        "AUC": 0.754220971563981
+      },
+      {
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.08498868205825567,
+        "observado": 0.08498868205722236,
+        "predicho_menos_observado_pp": 1.0333123245942488e-10,
+        "error_calibracion_grupos_pp": 2.96436791318092,
+        "AUC": 0.7040107709750567
+      },
+      {
+        "H": 12,
+        "causa": "solo_vni",
+        "predicho": 0.25757933474128825,
+        "observado": 0.2575793347381988,
+        "predicho_menos_observado_pp": 3.0894731217756544e-10,
+        "error_calibracion_grupos_pp": 8.05696841187265,
+        "AUC": 0.6162330771457054
+      },
+      {
+        "H": 12,
+        "causa": "ambos",
+        "predicho": 0.029302991692920232,
+        "observado": 0.011466130497887307,
+        "predicho_menos_observado_pp": 1.7836861195032923,
+        "error_calibracion_grupos_pp": 1.9868137606894412,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "muerte",
+        "predicho": 0.027160195414966084,
+        "observado": 0.021663718356050125,
+        "predicho_menos_observado_pp": 0.5496477058915958,
+        "error_calibracion_grupos_pp": 3.296079594809205,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.28688232643420847,
+        "observado": 0.26904546523608613,
+        "predicho_menos_observado_pp": 1.7836861198122334,
+        "error_calibracion_grupos_pp": 7.04899889874773,
+        "AUC": 0.626259763164525
+      }
+    ],
+    "despues_validacion_cruzada_2_mitades": [
+      {
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.040616431699636815,
+        "observado": 0.013758233118564587,
+        "predicho_menos_observado_pp": 2.685819858107223,
+        "error_calibracion_grupos_pp": 2.8473533070133468,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "solo_vni",
+        "predicho": 0.1264378641967951,
+        "observado": 0.05842672010052889,
+        "predicho_menos_observado_pp": 6.80111440962662,
+        "error_calibracion_grupos_pp": 6.739404877492417,
+        "AUC": 0.742059748427673
+      },
+      {
+        "H": 6,
+        "causa": "ambos",
+        "predicho": 0.01227257732944536,
+        "observado": 0.003923776378866199,
+        "predicho_menos_observado_pp": 0.834880095057916,
+        "error_calibracion_grupos_pp": 0.8961492871167525,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "muerte",
+        "predicho": 0.009732833927556911,
+        "observado": 0.008642535886625904,
+        "predicho_menos_observado_pp": 0.10902980409310067,
+        "error_calibracion_grupos_pp": 1.0899565854681672,
+        "AUC": null
+      },
+      {
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.1387104415262404,
+        "observado": 0.0623504964793951,
+        "predicho_menos_observado_pp": 7.635994504684531,
+        "error_calibracion_grupos_pp": 7.574385430571093,
+        "AUC": 0.7553317535545023
+      },
+      {
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "predicho": 0.09959584884534062,
+        "observado": 0.08498868205722236,
+        "predicho_menos_observado_pp": 1.4607166788118255,
+        "error_calibracion_grupos_pp": 3.7857012038889915,
+        "AUC": 0.697562358276644
+      },
+      {
+        "H": 12,
+        "causa": "solo_vni",
+        "predicho": 0.26832169060799865,
+        "observado": 0.2575793347381988,
+        "predicho_menos_observado_pp": 1.074235586979988,
+        "error_calibracion_grupos_pp": 7.633000771468455,
+        "AUC": 0.6159758176029843
+      },
+      {
+        "H": 12,
+        "causa": "ambos",
+        "predicho": 0.028436211386075792,
+        "observado": 0.011466130497887307,
+        "predicho_menos_observado_pp": 1.6970080888188486,
+        "error_calibracion_grupos_pp": 1.9174837077242046,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "muerte",
+        "predicho": 0.026299822738778275,
+        "observado": 0.021663718356050125,
+        "predicho_menos_observado_pp": 0.463610438272815,
+        "error_calibracion_grupos_pp": 3.277755890079496,
+        "AUC": null
+      },
+      {
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "predicho": 0.2967579019940745,
+        "observado": 0.26904546523608613,
+        "predicho_menos_observado_pp": 2.771243675798835,
+        "error_calibracion_grupos_pp": 7.5116568044713645,
+        "AUC": 0.6273620559334845
+      }
+    ]
+  }
+}

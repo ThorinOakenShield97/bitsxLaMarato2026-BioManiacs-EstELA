@@ -69,3 +69,21 @@
   .choice[aria-pressed=true] { @apply border-primary bg-accent text-primary; }
   .chart { @apply h-72 min-w-0; }
 }
+.section-tab { @apply cursor-pointer rounded-lg border border-border bg-white px-3 py-2 text-sm font-medium min-h-11; }
+.section-tab[aria-pressed=true] { @apply bg-primary text-white; }
+.scroll th { white-space: nowrap; }
+@page { size: A4; margin: 15mm; }
+@media print {
+  body:has(.report) { background: white; color: black; print-color-adjust: exact; }
+  body:has(.report) :is(header,nav,footer,button,main h1,main .notice:not(.report *)) { display: none; }
+  body:has(.report) :is(.grid,main,.stack,.scroll) { display: block; height: auto; overflow: visible; padding: 0; }
+  .report, .report .family { font-size: 10pt; line-height: 1.35; }
+  .report :is(h2,h3) { break-after: avoid; margin: 8pt 0; }
+  .report :is(.card,tr,p) { break-inside: avoid; }
+  .report .card { padding: 8pt; margin: 8pt 0; }
+  .report .card > * { margin-block: 4pt; }
+  .report .fields { grid-template-columns: repeat(3,1fr); gap: 5pt; }
+  .report .columns { grid-template-columns: 2fr 3fr; }
+  .report .pictogram { max-width: 46mm; }
+  .report :is(th,td) { padding: 3pt; }
+}

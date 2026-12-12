@@ -2,9 +2,6 @@ import demo from '../../model/demo/pacientes_demo.json'
 import utility from '../../model/resultados/utilidad.json'
 import { salidas } from '../../model/modelo_web.json'
 import type { Patient } from '@/engine'
-export { default as scale } from '../../model/textos/alsfrs_r_es.json'
-export { avisos } from '../../model/textos/avisos_es.json'
-export { limitaciones } from '../../model/textos/limitaciones_es.json'
 
 export type Demo = Patient & typeof demo.pacientes[number]
 export const demos = demo.orden_sugerido.map(id => {
