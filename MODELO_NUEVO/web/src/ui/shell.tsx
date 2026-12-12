@@ -1,100 +1,126 @@
-import { CenterPicker } from './center'
-import i18n from '@/i18n'
 import { useEffect, useRef, useState } from 'react'
-import { Activity, Menu } from 'lucide-react'
+import { Plus } from 'lucide-react'
+import i18n from '@/i18n'
 import type { Session } from '@/state/session'
 import { Banner, Screen } from './portal'
+import { CenterPicker } from './center'
 import { text } from '@/i18n/localized'
-import { Button } from '@/ui/button'
 import { currentPage, pages, type Page } from '@/features/pages'
 
+const corePages: Page[] = ['formulario', 'familia', 'prediccion']
+
+function requestedPage(): Page {
+  const page = currentPage()
+  return page === 'inicio' ? 'formulario' : page
+}
+
 export function Shell({ s }: { s: Session }) {
-  const [page, setPage] = useState(currentPage)
-  const [open, setOpen] = useState(false)
-  const menu = useRef<HTMLButtonElement>(null)
+  const [page, setPage] = useState(requestedPage)
   const main = useRef<HTMLElement>(null)
   const title = text.pages[page]
-  const language = i18n.language
+  const language = i18n.language.startsWith('ca') ? 'ca' : 'es'
+  const resultsAvailable = Boolean(s.current?.aplica)
+  const activeStep = page === 'familia' ? 1 : page === 'formulario' ? 0 : 2
 
   useEffect(() => {
-    main.current?.scrollTo?.(0,0)
+    main.current?.scrollTo?.(0, 0)
     document.documentElement.lang = language
     document.title = `${title} · ELA · bitsxLaMarató`
   }, [title, language])
 
   useEffect(() => {
     function navigate() {
-      setPage(currentPage())
-      setOpen(false)
+      setPage(requestedPage())
       requestAnimationFrame(() => main.current?.focus())
     }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
 
-  useEffect(() => {
-    if (open) document.querySelector<HTMLElement>('#sections a[aria-current]')?.focus()
-  }, [open])
+  function go(next: Page) {
+    if (next === page) {
+      requestAnimationFrame(() => main.current?.focus())
+      return
+    }
+    window.location.hash = next
+  }
 
-  return (
-    <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto]">
-      <header className="flex items-center justify-between gap-2 border-b border-border bg-white px-4 py-3 md:px-7">
-        <Button className="sr-only focus:not-sr-only focus:absolute focus:z-10" onClick={() => {
-          setOpen(false)
-          requestAnimationFrame(() => main.current?.focus())
-        }}>
-          {text.skip}
-        </Button>
-        <div className="flex items-center gap-2 text-xl font-bold text-primary">
-          <Activity aria-hidden /> ELA
-          <span className="hidden text-sm font-medium text-slate-600 sm:inline">bitsxLaMarató</span>
-        </div>
-        <Button variant="ghost" ref={menu} className="md:hidden" aria-expanded={open} aria-controls="sections"
-          onClick={() => setOpen(!open)}>
-          <Menu size={18} aria-hidden />{text.nav}
-        </Button>
-        <CenterPicker s={s}/>
-        <div className="flex" role="group" aria-label={text.language}>
-          {(["es","ca"] as const).map(lang => <Button key={lang} lang={lang} aria-label={lang.toUpperCase() + ' · ' + text.languages[lang]}
-            aria-pressed={i18n.language === lang} variant={i18n.language === lang ? "default" : "ghost"}
-            onClick={() => void i18n.changeLanguage(lang)}>{lang.toUpperCase()}</Button>)}
-        </div>
-      </header>
-      <div className="grid min-h-0 md:grid-cols-[17rem_minmax(0,1fr)]">
-        <nav onKeyDown={e => {
-          if (open && e.key === 'Escape') { setOpen(false); menu.current?.focus() }
-        }} id="sections"  aria-label={text.nav}
-          className={`${open ? 'block' : 'hidden'} overflow-y-auto border-r border-border bg-white p-4 md:block`}>
-          {(Object.keys(pages) as Page[]).map(key => {
-            if (key === 'decision' && !s.research) return null
-            const Icon = pages[key]
-            return (
-              <Button key={key} asChild variant={page === key ? 'default' : 'ghost'}
-                className="mb-1 flex justify-start">
-                <a href={`#${key}`} aria-current={page === key ? 'page' : undefined}
-                  onClick={() => {
-                    setOpen(false)
-                    if (page === key) requestAnimationFrame(() => main.current?.focus())
-                  }}>
-                  <Icon aria-hidden size={19} />{text.pages[key]}
-                </a>
-              </Button>
-            )
-          })}
-        </nav>
-        <main ref={main} tabIndex={-1} className={`${open ? 'hidden' : ''} min-w-0 overflow-auto p-4 focus-visible:-outline-offset-4 md:block md:p-8`}>
-          <div className="stack mx-auto max-w-5xl">
-            <h1>{title}</h1>
-            {i18n.language === "ca" && <p className="warning">{text.review}</p>}
-            <Banner s={s}/>
-            <Screen page={page} s={s}/>
-          </div>
-        </main>
+  return <div className="portal-app">
+    <div className="prototype-banner"><span className="status-dot" aria-hidden="true"/>{text.general.prototype}</div>
+    <header className="topbar">
+      <a className="sr-only focus:not-sr-only focus:absolute focus:z-10" href="#page-title">{text.skip}</a>
+      <a className="brand" href="#formulario" aria-label={text.general.brandSubtitle}>
+        <span className="brand-mark" aria-hidden="true"><Plus size={22}/></span>
+        <span><strong>ELA</strong><small>{text.general.brandSubtitle}</small></span>
+      </a>
+      <div className="top-actions">
+        <span className="privacy-label"><span aria-hidden="true">●</span>{text.general.localCalculation}</span>
+        <label className="language-picker">
+          <span className="sr-only">{text.language}</span>
+          <select aria-label={text.language} value={language}
+            onChange={event => void i18n.changeLanguage(event.target.value)}>
+            <option value="es">Castellano</option><option value="ca">Català</option>
+          </select>
+        </label>
       </div>
-      <footer className="max-h-[35dvh] overflow-auto border-t border-border bg-white px-5 py-3 text-center text-sm text-slate-700">
-        {text.footer}
-        <p className="mt-1 break-all text-xs">{text.general.model} {s.model.version} · SHA-256 {s.model.sha256}</p>
-      </footer>
-    </div>
-  )
+    </header>
+
+    <main ref={main} tabIndex={-1} className="portal-main">
+      <div className="portal-shell">
+        <section className="portal-intro">
+          <div className="intro-copy">
+            <p className="eyebrow">{text.general.heroEyebrow}</p>
+            <h1>{text.general.heroTitle}</h1>
+            <p className="lead">{text.general.heroLead}</p>
+          </div>
+          <aside className="scope-note">
+            <span className="note-icon" aria-hidden="true">i</span>
+            <p>{text.general.scope}</p>
+          </aside>
+        </section>
+
+        <nav className="step-nav" aria-label={text.general.stepsLabel}>
+          {corePages.map((key, index) => <button key={key} type="button"
+            className={`step${activeStep === index ? ' active' : ''}`}
+            aria-current={activeStep === index ? 'step' : undefined}
+            disabled={index > 0 && !resultsAvailable}
+            onClick={() => go(key)}>
+            <span>{index + 1}</span><span>{text.general.steps[index]}</span>
+          </button>)}
+        </nav>
+
+        <section className="portal-page" aria-labelledby="page-title">
+          <div className="section-heading">
+            <div><p className="eyebrow">{text.general.stepLabels[activeStep]}</p>
+              <h2 id="page-title">{page === 'formulario' ? text.general.visitDataTitle : title}</h2></div>
+            {page === 'formulario' && <p className="section-explainer">{text.general.formHint}</p>}
+          </div>
+          <Banner s={s}/>
+          {language === 'ca' && <p className="warning">{text.review}</p>}
+          <Screen page={page} s={s}/>
+        </section>
+
+        <footer className="site-footer">
+          <span>{text.footer}</span>
+          <div className="footer-links">
+            <details className="portal-tools">
+              <summary>{text.general.moreTools}</summary>
+              <CenterPicker s={s}/>
+              <nav aria-label={text.nav} className="portal-tools-links">
+                {(Object.keys(pages) as Page[]).filter(key => !corePages.includes(key)).map(key => {
+                  if (key === 'decision' && !s.research) return null
+                  const Icon = pages[key]
+                  return <a key={key} href={`#${key}`} aria-current={page === key ? 'page' : undefined}>
+                    <Icon size={17} aria-hidden="true"/>{text.pages[key]}
+                  </a>
+                })}
+              </nav>
+              <small className="model-stamp">{text.general.model} {s.model.version} · SHA-256 {s.model.sha256}</small>
+            </details>
+            <a href="#cientifico">{text.general.methodContext}</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
 }

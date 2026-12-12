@@ -1,13 +1,13 @@
 # AGENTS.md — Instrucciones permanentes para el portal web (Codex)
 
-Ámbito: carpeta `modelo_FINAL/web/`. Proyecto del reto 1 de bitsxLaMarató 2026 (IDIBELL):
+Ámbito: carpeta `MODELO_NUEVO/web/`. Proyecto del reto 1 de bitsxLaMarató 2026 (IDIBELL):
 predicción de gastrostomía, VNI y muerte como riesgos competitivos en ELA.
 
 ## Lee antes de hacer nada
-1. `modelo_FINAL/web/docs/MODEL_SPEC.md` — matemática exacta del modelo (fuente de verdad del motor).
-2. `modelo_FINAL/web/docs/PORTAL_WEB_SPEC.md` — especificación funcional y técnica.
-3. `modelo_FINAL/web/docs/ROADMAP.md` — fases, prioridades y criterios de aceptación.
-4. `modelo_FINAL/web/model/README.md` — qué contiene cada archivo exportado desde Python.
+1. `MODELO_NUEVO/web/docs/MODEL_SPEC.md` — matemática exacta del modelo (fuente de verdad del motor).
+2. `MODELO_NUEVO/web/docs/PORTAL_WEB_SPEC.md` — especificación funcional y técnica.
+3. `MODELO_NUEVO/web/docs/ROADMAP.md` — fases, prioridades y criterios de aceptación.
+4. `MODELO_NUEVO/web/model/README.md` — qué contiene cada archivo exportado desde Python.
 5. `AGENT_CONTEXT.md` (raíz) — contexto científico y decisiones del equipo.
 
 ## Reglas absolutas
@@ -17,10 +17,10 @@ predicción de gastrostomía, VNI y muerte como riesgos competitivos en ELA.
 2. **No inventes** fórmulas, coeficientes, variables, umbrales ni predicciones. Todo número del
    modelo sale de `model/modelo_web.json`; todo resultado científico, de `model/resultados/`.
    Ningún coeficiente escrito a mano en el código.
-3. **`modelo_FINAL/web/model/` es de solo lectura.** Lo genera `modelo_FINAL/src/export_web.py`.
+3. **`MODELO_NUEVO/web/model/` es de solo lectura.** Lo genera `MODELO_NUEVO/src/export_web.py`.
    Si falta algo, para y pídelo; no lo calcules tú.
-4. **No toques nada fuera de `modelo_FINAL/web/`**: ni Python, ni `modelo_FINAL/app/` (Streamlit,
-   plan B), ni las carpetas de otros modelos, ni `Datasets/`.
+4. **No toques nada fuera de `MODELO_NUEVO/`**: ni `modelo_FINAL/`, ni `modelo_THORIN_CODEX/`,
+   ni `modelo_DAVID_CLAUDE_OPUS/`, ni `modelo_zhip/`, ni `XGBoost_7v_model/`, ni `Datasets/`.
 5. **Privacidad:** sin servidor, sin base de datos, sin cuentas, sin analítica, sin llamadas de
    red en tiempo de ejecución, sin fuentes ni CDN externos. Los datos clínicos solo viven en la
    memoria de la sesión; nada en `localStorage`/`IndexedDB` salvo exportación explícita a archivo
@@ -33,6 +33,21 @@ predicción de gastrostomía, VNI y muerte como riesgos competitivos en ELA.
 8. **El motor no depende de la interfaz.** `src/engine/` es TypeScript puro (sin React, sin DOM,
    sin estado global). La interfaz solo usa la API pública del motor. Debe poder rehacerse la
    interfaz entera sin tocar el motor.
+
+## Diseño visual de referencia permanente
+- La referencia es `../../modelo_THORIN_CODEX/app/web/`, solo en modo lectura. Mantén su lenguaje
+  visual: franja superior de prototipo, cabecera blanca con marca y selector de idioma, titular
+  explicativo con nota de alcance, navegación horizontal de tres pasos, fondo gris claro, tarjetas
+  blancas y formularios amplios de cuatro columnas en escritorio.
+- Las mejoras futuras deben conservar esa identidad visual y su flujo sencillo para paciente,
+  familia y profesional. Se puede mejorar jerarquía, accesibilidad y adaptación móvil sin volver a
+  una navegación lateral como diseño principal.
+- Mantén la entrada clínica resumida como en la captura: edad, sexo, inicio y meses desde el inicio
+  en el contexto; por visita, fecha, ALSFRS-R total, subescalas bulbar y respiratoria, capacidad
+  vital, peso y los indicadores Q3/Q5b/R3, VNI y autoinforme. No muestres por defecto los 12 ítems
+  individuales del ALSFRS-R ni pidas variables que el modelo no necesita.
+- Esta referencia es visual: conserva la arquitectura React, el motor y los coeficientes propios de
+  `MODELO_NUEVO`. No copies el modelo ni alteres la carpeta `modelo_THORIN_CODEX/`.
 
 ## Arquitectura (resumen)
 - `src/engine/` — motor puro: derivación de variables, diseño, predictor lineal, softmax, CIF,
