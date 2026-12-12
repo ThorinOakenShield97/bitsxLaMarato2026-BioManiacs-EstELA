@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173b56" />
+    <meta name="description" content="Prototipo de visita compartida para revisar estimaciones de evolución nutricional y respiratoria en ELA." />
+    <title>Visita compartida · ELA</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="prototype-banner"><span class="status-dot"></span><span data-i18n="prototype">Prototipo de investigación · no usar para decisiones clínicas</span></div>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span><strong>ELA</strong><small>visita compartida</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="privacy-label"><span aria-hidden="true">●</span><span data-i18n="local">Cálculo en este dispositivo</span></span>
+        <label class="language-picker"><span class="sr-only" data-i18n="language">Idioma</span>
+          <select id="language" aria-label="Idioma">
+            <option value="es">Castellano</option>
+            <option value="ca">Català</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main id="inicio" class="shell">
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow" data-i18n="eyebrow">Una herramienta para conversar</p>
+          <h1 data-i18n="title">Respiración y nutrición, en la misma visita.</h1>
+          <p class="lead" data-i18n="lead">Revisad juntos cómo podrían evolucionar algunos eventos en los próximos meses. La estimación acompaña la conversación; no decide tratamientos.</p>
+        </div>
+        <aside class="intro-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p data-i18n="scope">El modelo se entrenó con PRO-ACT. Predice tratamientos registrados en esa cohorte, no cuándo son clínicamente necesarios.</p>
+        </aside>
+      </section>
+
+      <nav class="step-nav" aria-label="Secciones del portal">
+        <button class="step active" data-panel="prepare" aria-current="step"><span>1</span><span data-i18n="stepPrepare">Preparar visita</span></button>
+        <button class="step" data-panel="shared" disabled><span>2</span><span data-i18n="stepShared">Verlo juntos</span></button>
+        <button class="step" data-panel="clinical" disabled><span>3</span><span data-i18n="stepClinical">Detalle profesional</span></button>
+      </nav>
+
+      <section id="panel-prepare" class="panel active" aria-labelledby="prepare-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow" data-i18n="clinicianStep">Paso 1 · profesional</p><h2 id="prepare-heading" data-i18n="prepareTitle">Datos de la visita</h2></div>
+          <p class="section-explainer" data-i18n="prepareHint">Introduce datos disponibles en la historia clínica. No hace falta escribir el nombre de la persona.</p>
+        </div>
+
+        <form id="visit-form" novalidate>
+          <fieldset class="card profile-card">
+            <legend data-i18n="contextTitle">Contexto clínico</legend>
+            <div class="field-grid profile-grid">
+              <label><span data-i18n="age">Edad en la visita actual</span><span class="input-unit"><input id="age" type="number" min="18" max="100" step="1" inputmode="numeric" autocomplete="off"><span data-i18n="years">años</span></span></label>
+              <label><span data-i18n="sex">Sexo</span><select id="sex"><option value="" data-i18n="notRecorded">No consta</option><option value="woman" data-i18n="woman">Mujer</option><option value="man" data-i18n="man">Hombre</option></select></label>
+              <label><span data-i18n="onset">Inicio de síntomas</span><select id="onset"><option value="unknown" data-i18n="unknown">Desconocido</option><option value="limb" data-i18n="limb">Extremidades</option><option value="bulbar" data-i18n="bulbarOnset">Bulbar</option></select></label>
+              <label><span data-i18n="duration">Meses desde el inicio hasta la primera visita</span><span class="input-unit"><input id="onset-months" type="number" min="0" max="240" step="0.1" inputmode="decimal" autocomplete="off"><span data-i18n="months">meses</span></span><small class="field-note" data-i18n="durationOptional">Opcional; si no consta, el modelo aplica su imputación prevista y no se calcula ΔFS.</small></label>
+            </div>
+          </fieldset>
+
+          <div class="section-heading visit-heading">
+            <div><p class="eyebrow" data-i18n="measurements">Mediciones</p><h2 data-i18n="visitHistory">Visitas disponibles</h2></div>
+            <button type="button" class="button secondary" id="add-visit"><span aria-hidden="true">＋</span><span data-i18n="addVisit">Añadir visita</span></button>
+          </div>
+          <div class="form-guidance"><span aria-hidden="true">↳</span><p data-i18n="visitHint">Añade las visitas anteriores si están disponibles. El portal calcula la evolución a partir de sus fechas; los valores derivados se podrán revisar antes del resultado.</p></div>
+          <div id="visits" class="visit-list"></div>
+
+          <div id="form-error" class="form-error" role="alert" hidden></div>
+          <div class="form-footer">
+            <p class="privacy-foot"><span aria-hidden="true">◉</span><span data-i18n="privacy">Los datos viven solo en esta pestaña. No se guardan en una cuenta ni se envían a un servidor.</span></p>
+            <button type="submit" class="button primary"><span data-i18n="calculate">Calcular estimación</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="panel-shared" class="panel" aria-labelledby="shared-heading" hidden>
+        <div class="section-heading result-heading">
+          <div><p class="eyebrow" data-i18n="sharedStep">Vista compartida</p><h2 id="shared-heading" data-i18n="sharedTitle">Una estimación para revisar juntos</h2></div>
+          <button type="button" class="button secondary" data-go="prepare"><span aria-hidden="true">←</span><span data-i18n="editVisit">Revisar datos</span></button>
+        </div>
+        <div id="applicability" class="notice" role="status" hidden></div>
+        <div id="missing-data-note" class="notice" role="status" hidden></div>
+        <div id="shared-content" hidden>
+          <div class="result-hero card">
+            <div class="hero-copy"><span class="result-kicker" data-i18n="mainQuestion">RESPIRACIÓN ANTES O A LA VEZ QUE NUTRICIÓN</span><h3><span data-i18n="inNext">Estimación en los próximos</span> <span id="primary-horizon">6 meses</span></h3><p data-i18n="resultMeaning">Probabilidad estimada de que se registre VNI antes o en el mismo intervalo que gastrostomía.</p></div>
+            <div class="hero-value"><strong id="primary-risk">—</strong><span data-i18n="estimated">estimación del modelo</span></div>
+          </div>
+          <div class="horizon-grid" id="horizons" aria-label="Estimaciones por horizonte"></div>
+
+          <div class="card outcome-card">
+            <div class="card-heading"><div><p class="eyebrow" data-i18n="scenarios">Posibles escenarios</p><h3 data-i18n="scenariosTitle">Qué representa cada estimación</h3></div>
+              <label class="toggle-line"><input id="show-death" type="checkbox"><span data-i18n="showDeath">Mostrar el desglose de mortalidad</span></label>
+            </div>
+            <p class="small-note" data-i18n="deathPreference">Deja esta opción desactivada si la persona prefiere no ver ese desglose; se puede hablar de esta preferencia antes de compartir el resultado.</p>
+            <div id="outcomes" class="outcome-list"></div>
+            <p id="death-note" class="small-note" data-i18n="deathHidden">La mortalidad forma parte del cálculo. Su cifra no se muestra en esta vista; por eso los resultados visibles no suman toda la distribución.</p>
+          </div>
+
+          <div class="explain-grid">
+            <article class="card explain-card"><span class="explain-icon" aria-hidden="true">↗</span><h3 data-i18n="howRead">Cómo leer estos resultados</h3><p data-i18n="howReadText">Son probabilidades estimadas por un modelo entrenado con datos de PRO-ACT. No son una certeza para una persona concreta.</p></article>
+            <article class="card explain-card"><span class="explain-icon" aria-hidden="true">◎</span><h3 data-i18n="whatItIsNot">Qué no significa</h3><p data-i18n="notNeed">El modelo refleja tratamientos registrados; no determina cuándo son necesarios ni recomienda iniciarlos.</p></article>
+          </div>
+
+          <div class="card conversation-card"><div><p class="eyebrow" data-i18n="talk">Para conversar</p><h3 data-i18n="talkTitle">Preguntas que pueden ayudar en la visita</h3></div><ul><li data-i18n="q1">¿Qué cambios en respiración, deglución o peso queremos revisar?</li><li data-i18n="q2">¿Qué preferencias o preocupaciones quiere compartir la persona?</li><li data-i18n="q3">¿Cuándo tendría sentido volver a hablar de estas opciones?</li></ul></div>
+
+          <div class="print-summary card" id="print-summary"></div>
+          <div class="result-actions"><button id="print-button" type="button" class="button secondary"><span aria-hidden="true">⎙</span><span data-i18n="print">Imprimir resumen</span></button><button type="button" class="button primary" data-go="clinical"><span data-i18n="openClinical">Abrir detalle profesional</span><span aria-hidden="true">→</span></button></div>
+          <p class="data-limit" data-i18n="limit">La discriminación respiratoria interna es moderada y el modelo aún necesita validación externa. Interpreta el resultado junto con la valoración clínica.</p>
+        </div>
+      </section>
+
+      <section id="panel-clinical" class="panel" aria-labelledby="clinical-heading" hidden>
+        <div class="section-heading result-heading"><div><p class="eyebrow" data-i18n="clinicianDetail">Detalle profesional</p><h2 id="clinical-heading" data-i18n="clinicalTitle">Entradas y cálculo</h2></div><button type="button" class="button secondary" data-go="shared"><span aria-hidden="true">←</span><span data-i18n="backShared">Volver a la vista compartida</span></button></div>
+        <div id="clinical-content" class="clinical-grid"></div>
+        <div class="card methodological"><p class="eyebrow" data-i18n="method">Método y límites</p><h3 data-i18n="methodTitle">Modelo de riesgos competitivos</h3><p data-i18n="methodText">En cada mes, el modelo estima cinco categorías: seguir sin evento, gastrostomía primero, VNI primero, ambos en el mismo intervalo y muerte antes de esos tratamientos. Los riesgos acumulados se obtienen combinando las probabilidades mensuales.</p><p data-i18n="methodLimit">Las etiquetas proceden de PRO-ACT y dependen de la forma en que los eventos se midieron y registraron en esa cohorte.</p></div>
+      </section>
+
+      <footer class="site-footer"><span data-i18n="footer">Prototipo de investigación del modelo Codex · PRO-ACT</span><a href="../../../AGENT_CONTEXT.md" target="_blank" rel="noreferrer" data-i18n="projectContext">Contexto metodológico</a></footer>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
