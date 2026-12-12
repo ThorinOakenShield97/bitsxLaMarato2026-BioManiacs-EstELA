@@ -202,7 +202,8 @@ function detailsList(items) {
 }
 
 function renderClinical(result) {
-  const { values, derived, current, visits } = result;
+  const { values, derived } = result;
+  const { current, visits } = derived;
   const inputItems = [
     [t('age'), displayValue(values.edad, 0)], [t('sex'), values.sexo_mujer === null ? t('notRecorded') : values.sexo_mujer ? t('sexWoman') : t('sexMan')],
     [t('onset'), onsetName(values.inicio_bulbar)], [t('bulbar'), displayValue(values.bulbar, 0)],
