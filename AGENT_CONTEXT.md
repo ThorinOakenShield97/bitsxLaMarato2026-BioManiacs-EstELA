@@ -110,3 +110,20 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
 - data/processed/: intermedios (no se sube). results/: figuras y tablas agregadas.
 - app/: aplicación. docs/: documentación y bibliografía resumida.
  
+## Decisiones tomadas en la preparación de datos
+(src/01_preparar_datos.py; detalle en docs/flujo_pacientes.md y docs/validacion_etiqueta_gastrostomia.md)
+1. Pendientes de bulbar y de capacidad vital: regresión lineal (puntos/mes) con las medidas de
+   los últimos 6 meses hasta la visita actual (incluida); mínimo 2 medidas y >= 30 días entre la
+   primera y la última; si no, NaN con su indicador (pend_*_ausente).
+2. Capacidad vital fuera de 10–200 % → NaN (por ensayo, antes de tomar el máximo; 388 valores
+   descartados). IMC fuera de 12–60 → NaN (57 visitas).
+3. "Limb and Bulbar" cuenta como inicio bulbar.
+4. Muestra de sensibilidad (solo gastrostomía, todos los pacientes): solo se excluye a quien
+   tiene gastrostomía en la primera visita (no VNI); vni_basal (0/1) como variable
+   (0 también si la primera visita no tiene ALSFRS-R y no se puede observar).
+5. ALSFRS_R_Total: si falta y están los 12 ítems, se calcula (columna alsfrs_r_total_calculado).
+- Validación de la etiqueta de gastrostomía contra "Gastrostomy tube insertion" (219 pacientes
+  validables): la regla del ALSFRS detecta el 84,5 % (94,2 % entre quienes tienen alguna visita
+  ALSFRS posterior a la inserción); retraso mediano de 20 días respecto al evento adverso
+  (P25 8, P75 42); 16 se detectan antes y 169 después. La etiqueta llega algo tarde pero es
+  sensible: el evento se sitúa entre dos visitas (censura por intervalos).
