@@ -1,179 +1,269 @@
 /**
- * Predictor web for the team-final model. Port of the feature design and CIF
- * recurrence used by modelo_FINAL/app/motor.py. This prototype still needs a
- * numerical parity review against reference outputs before clinical/demo use.
+ * Port local de las reglas de modelo_FINAL/web/src/engine.
+ * Mantener la especificación y el artefacto web del equipo como fuente de verdad.
  */
-export const CATEGORIES = [
-  'sin_evento', 'solo_gastrostomia', 'solo_vni', 'ambos', 'muerte',
-];
+const DAY_MS = 86_400_000;
+const number = (value) => value === '' || value === null || value === undefined
+  || !Number.isFinite(Number(value)) ? null : Number(value);
+const mean = (values) => {
+  const valid = values.filter((value) => value !== null && value !== undefined);
+  return valid.length ? valid.reduce((sum, value) => sum + value, 0) / valid.length : null;
+};
+const completeSum = (values) => values.some((value) => value === null || value === undefined)
+  ? null : values.reduce((sum, value) => sum + value, 0);
+const byDay = (records) => {
+  const days = new Map();
+  records.forEach((record) => days.set(record.day, [...(days.get(record.day) ?? []), record]));
+  return [...days.entries()].sort(([a], [b]) => a - b);
+};
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-const asNumber = (value) => (value === '' || value === null || value === undefined
-  || !Number.isFinite(Number(value)) ? null : Number(value));
-
-function dayAt(date) {
-  return Date.parse(`${date}T12:00:00Z`) / DAY_MS;
+function parseRecords(formValues) {
+  if (!Array.isArray(formValues?.visits) || !formValues.visits.length) {
+    throw new Error('Añade al menos un registro con fecha.');
+  }
+  return formValues.visits.map((visit) => {
+    const day = Date.parse(`${visit.date}T12:00:00Z`) / DAY_MS;
+    if (!visit.date || !Number.isFinite(day)) throw new Error('Añade una fecha válida a cada registro.');
+    const q3 = number(visit.q3);
+    const r3 = number(visit.r3);
+    return {
+      ...visit,
+      day,
+      total: number(visit.total),
+      bulbar: number(visit.bulbar),
+      respiratory: number(visit.respiratory),
+      vc: number(visit.vc),
+      weight: number(visit.weight),
+      q3,
+      q12: r3,
+      gastrostomia: visit.q5b === true,
+      vni: visit.vni === true,
+      autoinforme: visit.autoinforme === true,
+    };
+  }).sort((a, b) => a.day - b.day);
 }
 
-function latestMeasure(visits, key, date, lookbackDays) {
-  const lower = date - lookbackDays;
-  const candidates = visits.filter((visit) => visit.day >= lower && visit.day <= date
-    && visit[key] !== null).sort((a, b) => b.day - a.day);
-  return candidates[0] ?? null;
+function aggregate(model, records) {
+  const p = model.parametros;
+  const clinical = records.filter((r) => r.total !== null || r.bulbar !== null
+    || r.respiratory !== null || r.q3 !== null || r.q12 !== null);
+  return byDay(clinical).map(([day, group]) => {
+    const evtGastro = group.some((r) => (r.q3 !== null && r.q3 <= p.aplicabilidad.gastrostomia_q3_max)
+      || (p.aplicabilidad.gastrostomia_si_casilla && r.gastrostomia));
+    const evtVni = group.some((r) => (r.q12 !== null && r.q12 <= p.aplicabilidad.vni_r3_max)
+      || (p.aplicabilidad.vni_si_casilla && r.vni));
+    const givenTotal = mean(group.map((r) => r.total));
+    const total = givenTotal !== null && givenTotal >= p.alsfrs.total_min
+      && givenTotal <= p.alsfrs.total_max ? givenTotal : null;
+    return {
+      day, total,
+      bulbar: mean(group.map((r) => r.bulbar)),
+      respiratory: mean(group.map((r) => r.respiratory)),
+      evtGastro, evtVni,
+      autoinforme: group.some((r) => r.autoinforme),
+    };
+  });
 }
 
-function slope(visits, key, date, daysPerMonth) {
-  const points = visits.filter((visit) => visit.day >= date - 6 * daysPerMonth
-    && visit.day <= date && visit[key] !== null).sort((a, b) => a.day - b.day);
-  if (points.length < 2 || points.at(-1).day - points[0].day < 30) return null;
-  const xs = points.map((point) => point.day / daysPerMonth);
-  const ys = points.map((point) => point[key]);
-  const meanX = xs.reduce((sum, item) => sum + item, 0) / xs.length;
-  const meanY = ys.reduce((sum, item) => sum + item, 0) / ys.length;
-  const numerator = xs.reduce((sum, x, index) => sum + (x - meanX) * (ys[index] - meanY), 0);
-  const denominator = xs.reduce((sum, x) => sum + (x - meanX) ** 2, 0);
+function capacitySeries(model, records) {
+  const p = model.parametros.capacidad_vital;
+  const byType = { FVC: [], SVC: [] };
+  const daily = [];
+  for (const [day, group] of byDay(records)) {
+    let preferred = null;
+    for (const type of p.preferencia_tipo) {
+      const values = group.filter((r) => r.vcType === type).map((r) => r.vc)
+        .filter((value) => value !== null && value >= p.intento_min_pct && value <= p.intento_max_pct);
+      if (!values.length) continue;
+      const point = { day, value: Math.max(...values) };
+      byType[type].push(point);
+      preferred ??= point;
+    }
+    if (preferred) daily.push(preferred);
+  }
+  return { byType, daily };
+}
+
+function weightSeries(model, records) {
+  const p = model.parametros.peso;
+  const weights = records.filter((r) => r.weight !== null && r.weight > p.minimo_exclusivo)
+    .map((r) => {
+      const key = String(r.weightUnit ?? '').trim().toLowerCase();
+      return { day: r.day, weight: r.weight, unit: p.unidades[key] ?? null };
+    });
+  const counts = { kg: 0, lb: 0 };
+  weights.forEach((w) => { if (w.unit) counts[w.unit] += 1; });
+  const fallback = counts.kg === counts.lb
+    ? (counts.kg ? p.desempate_unidad : p.unidad_si_ninguna)
+    : (counts.kg > counts.lb ? 'kg' : 'lb');
+  const accepted = [];
+  const rejected = [];
+  for (const [day, group] of byDay(weights)) {
+    const value = mean(group.map((w) => w.weight * p.factor_a_kg[w.unit ?? fallback]));
+    const previous = accepted.at(-1);
+    if (previous && Math.abs(value / previous.value - 1) > p.salto_max_relativo) rejected.push(day);
+    else accepted.push({ day, value });
+  }
+  return { accepted, rejected };
+}
+
+function latest(series, day, window) {
+  for (let i = series.length - 1; i >= 0; i -= 1) {
+    if (series[i].day <= day) return day - series[i].day <= window ? series[i].value : null;
+  }
+  return null;
+}
+
+function slope(model, series, day) {
+  const p = model.parametros;
+  const rules = p.pendientes;
+  const points = series.filter((point) => point.day >= day - rules.ventana_dias && point.day <= day);
+  if (points.length < rules.minimo_medidas
+    || points.at(-1).day - points[0].day < rules.minimo_dias_entre_extremos) return null;
+  const xs = points.map((point) => point.day / p.tiempo.dias_por_mes);
+  const ys = points.map((point) => point.value);
+  const mx = mean(xs); const my = mean(ys);
+  const numerator = xs.reduce((sum, x, i) => sum + (x - mx) * (ys[i] - my), 0);
+  const denominator = xs.reduce((sum, x) => sum + (x - mx) ** 2, 0);
   return denominator ? numerator / denominator : null;
 }
 
 export function deriveVisitInputs(formValues, model) {
-  if (!Array.isArray(formValues?.visits) || formValues.visits.length === 0
-      || formValues.visits.some((visit) => !visit || typeof visit.date !== 'string' || !visit.date)) {
-    throw new Error('Añade al menos una visita completa con fecha.');
-  }
-  const parsed = formValues.visits.map((visit) => ({
-    ...visit,
-    day: dayAt(visit.date),
-    bulbar: asNumber(visit.bulbar),
-    respiratory: asNumber(visit.respiratory),
-    total: asNumber(visit.total),
-    vc: asNumber(visit.vc),
-    weight: asNumber(visit.weight),
-    q3: asNumber(visit.q3),
-    r3: asNumber(visit.r3),
-  })).sort((a, b) => a.day - b.day);
-
-  const current = parsed.at(-1);
-  if (!current) throw new Error('Añade al menos una visita con fecha.');
-  const daysPerMonth = model.dias_por_mes ?? 30.44;
-  const firstDay = parsed[0].day;
-  const monthFromFirst = (current.day - firstDay) / daysPerMonth;
-  const monthsSinceOnset = asNumber(formValues.onsetMonths);
-  const onsetAtCurrent = monthsSinceOnset === null ? null : monthsSinceOnset + monthFromFirst;
-
-  const vcMeasure = latestMeasure(parsed, 'vc', current.day, 90);
-  const weightMeasure = latestMeasure(parsed, 'weight', current.day, 60);
-  const firstWeight = parsed.find((visit) => visit.weight !== null)?.weight ?? null;
-  const pesoPct = (weightMeasure && firstWeight !== null && firstWeight !== 0)
-    ? (weightMeasure.weight / firstWeight - 1) * 100 : null;
-  const dfs = (current.total !== null && onsetAtCurrent !== null && onsetAtCurrent > 0)
-    ? (48 - current.total) / onsetAtCurrent : null;
-
-  const values = {
-    bulbar: current.bulbar,
-    respiratoria: current.respiratory,
-    vc: vcMeasure?.vc ?? null,
-    vc_tipo: vcMeasure?.vcType ?? null,
-    peso_pct_cambio: pesoPct,
-    dfs,
-    pend_bulbar: slope(parsed, 'bulbar', current.day, daysPerMonth),
-    pend_vc: slope(parsed, 'vc', current.day, daysPerMonth),
-    edad: asNumber(formValues.age),
-    meses_desde_inicio: onsetAtCurrent,
-    sexo_mujer: formValues.sex === '' ? null : Number(formValues.sex === 'woman'),
-    inicio_bulbar: formValues.onset || 'unknown',
-  };
-
-  const eventVisit = parsed.find((visit) => visit.q3 !== null && visit.q3 <= 1
-    || visit.q5b === true || visit.r3 !== null && visit.r3 <= 3);
-  const r3Missing = current.r3 === null;
+  const rawRecords = parseRecords(formValues);
+  const p = model.parametros;
+  const firstClinicalDay = aggregate(model, rawRecords)[0]?.day;
+  if (firstClinicalDay === undefined) throw new Error('Añade ALSFRS-R total o subescalas en al menos una fecha.');
+  // El motor de referencia define el primer día ALSFRS-R como t0 = 0.
+  const records = rawRecords.map((record) => ({ ...record, day: record.day - firstClinicalDay }));
+  const days = aggregate(model, records);
+  const capacities = capacitySeries(model, records);
+  const weights = weightSeries(model, records);
+  const bulbarPoints = days.flatMap((v) => v.bulbar === null ? [] : [{ day: v.day, value: v.bulbar }]);
+  const onsetMonths = number(formValues.onsetMonths);
+  const onsetDay = onsetMonths === null ? null : -onsetMonths * p.tiempo.dias_por_mes;
+  const onsetPlausible = onsetDay !== null && onsetDay >= p.inicio_sintomas.dia_inicio_min
+    && onsetDay <= p.inicio_sintomas.dia_inicio_max;
+  let previousEvent = false;
+  const assessments = days.map((visit, index) => {
+    const applies = !visit.evtGastro && !visit.evtVni && !previousEvent;
+    const eventReason = visit.evtGastro ? 'gastrostomia' : visit.evtVni ? 'vni' : 'evento_en_visita_anterior';
+    previousEvent ||= !applies;
+    const months = onsetPlausible ? (visit.day - onsetDay) / p.tiempo.dias_por_mes : null;
+    const vcPoint = p.capacidad_vital.preferencia_tipo.map((type) => ({
+      type, value: latest(capacities.byType[type], visit.day, p.capacidad_vital.ventana_dias),
+    })).find((point) => point.value !== null);
+    const weight = latest(weights.accepted, visit.day, p.peso.ventana_dias);
+    const values = {
+      bulbar: visit.bulbar,
+      respiratoria: visit.respiratory,
+      vc: vcPoint?.value ?? null,
+      vc_tipo: vcPoint?.type ?? null,
+      peso_pct_cambio: weight === null || !weights.accepted.length ? null
+        : (weight / weights.accepted[0].value - 1) * p.peso.factor_porcentaje,
+      dfs: months !== null && months > p.dfs.meses_min_exclusivo && visit.total !== null
+        ? (p.dfs.puntuacion_max - visit.total) / months : null,
+      pend_bulbar: slope(model, bulbarPoints, visit.day),
+      pend_vc: slope(model, capacities.daily, visit.day),
+      edad: number(formValues.age),
+      meses_desde_inicio: months,
+      sexo_mujer: formValues.sex === '' ? null : Number(formValues.sex === 'woman'),
+      inicio_bulbar: formValues.onset === 'limb' ? 'limb' : formValues.onset === 'bulbar' ? 'bulbar' : 'unknown',
+    };
+    const warnings = [];
+    if (!applies) warnings.push({ codigo: 'no_aplica', detalle: eventReason });
+    if (visit.autoinforme) warnings.push({ codigo: 'autoinforme' });
+    if (onsetDay !== null && !onsetPlausible) warnings.push({ codigo: 'inicio_no_plausible' });
+    if (values.dfs === null) warnings.push({ codigo: 'sin_dfs' });
+    if (!vcPoint && capacities.daily.some((point) => point.day <= visit.day)) warnings.push({ codigo: 'dato_antiguo', variable: 'vc' });
+    if (weight === null && weights.accepted.some((point) => point.day <= visit.day)) warnings.push({ codigo: 'dato_antiguo', variable: 'peso' });
+    if (weights.rejected.some((day) => day <= visit.day)) warnings.push({ codigo: 'peso_salto_descartado' });
+    for (const variable of ['pend_bulbar', 'pend_vc']) {
+      if (values[variable] === null) warnings.push({ codigo: 'pendiente_no_calculable', variable });
+    }
+    if (applies) {
+      for (const variable of model.variables.filter((item) => item.tipo === 'continua')) {
+        const value = values[variable.nombre];
+        if (value !== null && (value < variable.p1 || value > variable.p99)) {
+          warnings.push({ codigo: 'fuera_rango', variable: variable.nombre, valor: value, p1: variable.p1, p99: variable.p99 });
+        }
+      }
+    }
+    return { day: visit.day, date: new Date((visit.day + firstClinicalDay) * DAY_MS).toISOString().slice(0, 10), index,
+      visit, values, applies, warnings, eventReason };
+  });
+  const current = assessments.at(-1);
   return {
-    values,
-    current,
-    eventVisit,
-    r3Missing,
+    values: current.values,
+    current: current.visit,
+    eventVisit: assessments.find((assessment) => !assessment.applies),
+    r3Missing: current.visit.respiratory === null,
+    assessments,
     derived: {
-      visitMonth: monthFromFirst,
-      onsetMonthsAtVisit: onsetAtCurrent,
-      weightPctChange: pesoPct,
-      dfs,
-      bulbarSlope: values.pend_bulbar,
-      vitalCapacitySlope: values.pend_vc,
-      vitalCapacity: values.vc,
-      vitalCapacityType: values.vc_tipo,
+      visitMonth: (current.day - days[0].day) / p.tiempo.dias_por_mes,
+      onsetMonthsAtVisit: current.values.meses_desde_inicio,
+      weightPctChange: current.values.peso_pct_cambio,
+      dfs: current.values.dfs,
+      bulbarSlope: current.values.pend_bulbar,
+      vitalCapacitySlope: current.values.pend_vc,
+      vitalCapacity: current.values.vc,
+      vitalCapacityType: current.values.vc_tipo,
+      current: { ...current.visit, date: current.date },
+      visits: assessments,
+      warnings: current.warnings,
+      applies: current.applies,
     },
-    visits: parsed,
+    visits: assessments,
   };
 }
 
-function makeFeatures(model, values, month) {
-  const medians = model.medianas_imputacion;
-  const features = {
-    const: 1,
-    vc_ausente: Number(values.vc === null),
-    peso_pct_cambio_ausente: Number(values.peso_pct_cambio === null),
-    dfs_ausente: Number(values.dfs === null),
-    pend_bulbar_ausente: Number(values.pend_bulbar === null),
-    pend_vc_ausente: Number(values.pend_vc === null),
-    edad_ausente: Number(values.edad === null),
-    bulbar: values.bulbar ?? medians.bulbar,
-    respiratoria: values.respiratoria ?? medians.respiratoria,
-    vc: values.vc ?? medians.vc,
-    peso_pct_cambio: values.peso_pct_cambio ?? medians.peso_pct_cambio,
-    dfs: values.dfs ?? medians.dfs,
-    pend_bulbar: values.pend_bulbar ?? medians.pend_bulbar,
-    pend_vc: values.pend_vc ?? medians.pend_vc,
-    edad: values.edad ?? medians.edad,
-    meses_desde_inicio: values.meses_desde_inicio ?? medians.meses_desde_inicio,
-    sexo_mujer: values.sexo_mujer ?? model.moda_sexo_mujer ?? 0,
-    vc_SVC: Number(values.vc_tipo === 'SVC'),
-    inicio_bulbar: Number(values.inicio_bulbar === 'bulbar'),
-    inicio_desconocido: Number(values.inicio_bulbar === 'unknown'),
-    s: month,
-    s2: month * month,
-  };
-  const allowedMissing = new Set(model.indicadores_ausente ?? []);
-  for (const name of Object.keys(features)) {
-    if (name.endsWith('_ausente') && !allowedMissing.has(name)) delete features[name];
+function featureValues(model, values, month) {
+  const features = {};
+  for (const variable of model.variables) {
+    const name = variable.nombre;
+    if (variable.tipo === 'intercepto') features[name] = variable.valor;
+    else if (variable.tipo === 'indicador') features[name] = Number(values[variable.de] === null);
+    else if (variable.tipo === 'continua') features[name] = values[name] ?? variable.mediana_imputacion;
+    else if (name === 'sexo_mujer') features[name] = values.sexo_mujer ?? 0;
+    else if (name === 'vc_SVC') features[name] = Number(values.vc_tipo === 'SVC');
+    else if (name === 'inicio_bulbar') features[name] = Number(values.inicio_bulbar === 'bulbar');
+    else if (name === 'inicio_desconocido') features[name] = Number(values.inicio_bulbar === 'unknown');
+    else if (variable.tipo === 'horizonte') features[name] = name === 's2' ? month * month : month;
   }
+  const allowedMissing = new Set(model.indicadores_ausente);
+  Object.keys(features).filter((name) => name.endsWith('_ausente') && !allowedMissing.has(name))
+    .forEach((name) => delete features[name]);
   return features;
 }
 
 export function predictCif(model, values) {
   let survival = 1;
-  const cif = [0, 0, 0, 0, 0];
-  const byHorizon = {};
-  const coefficients = model.coeficientes;
-  const explicitReference = Object.hasOwn(coefficients, 'sin_evento');
-
-  for (let month = 1; month <= model.horizonte_max_meses; month += 1) {
-    const features = makeFeatures(model, values, month);
-    const logits = CATEGORIES.map((category) => {
-      const beta = coefficients[category];
-      if (!beta && category === 'sin_evento' && !explicitReference) return 0;
-      if (!beta) return 0;
-      return Object.entries(features).reduce((sum, [name, value]) => (
-        sum + Number(beta[name] ?? 0) * value
-      ), 0);
+  const cif = Object.fromEntries(model.categorias.filter((category) => category !== 'sin_evento')
+    .map((category) => [category, 0]));
+  const result = {};
+  for (const month of model.horizonte.valores_s) {
+    const features = featureValues(model, values, month);
+    const logits = model.categorias.filter((category) => category !== 'sin_evento').map((category) =>
+      Object.entries(features).reduce((sum, [name, value]) => sum + (model.coeficientes[category]?.[name] ?? 0) * value, 0));
+    const maxLogit = Math.max(0, ...logits);
+    const expLogits = logits.map((value) => Math.exp(value - maxLogit));
+    const expReference = Math.exp(-maxLogit);
+    const denominator = expReference + expLogits.reduce((sum, value) => sum + value, 0);
+    const pReference = expReference / denominator;
+    const probs = expLogits.map((value) => value / denominator);
+    model.categorias.filter((category) => category !== 'sin_evento').forEach((category, i) => {
+      cif[category] += survival * probs[i];
     });
-    const maxLogit = Math.max(...logits);
-    const expLogits = logits.map((logit) => Math.exp(logit - maxLogit));
-    const total = expLogits.reduce((sum, value) => sum + value, 0);
-    const probabilities = expLogits.map((value) => value / total);
-    for (let category = 1; category < CATEGORIES.length; category += 1) {
-      cif[category] += survival * probabilities[category];
-    }
-    survival *= probabilities[0];
-
-    if ([3, 6, 12].includes(month)) {
-      byHorizon[month] = {
-        solo_gastrostomia: cif[1],
-        solo_vni: cif[2],
-        ambos: cif[3],
-        muerte: cif[4],
-        respiracion_antes_o_a_la_vez: cif[2] + cif[3],
+    survival *= pReference;
+    if (model.salidas.cif_horizontes_mostrados.includes(month)) {
+      result[month] = {
+        solo_gastrostomia: cif.solo_gastrostomia,
+        solo_vni: cif.solo_vni,
+        ambos: cif.ambos,
+        muerte: cif.muerte,
+        respiracion_antes_o_a_la_vez: cif.solo_vni + cif.ambos,
         sin_evento: survival,
       };
     }
   }
-  return byHorizon;
+  return result;
 }

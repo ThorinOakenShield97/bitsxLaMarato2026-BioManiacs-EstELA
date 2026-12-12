@@ -1,6 +1,6 @@
 import { deriveVisitInputs, predictCif } from './engine.js';
 
-const MODEL_URL = '../../results/modelo_final_coeficientes.json';
+const MODEL_URL = '../../results/modelo_web.json';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -28,20 +28,36 @@ Object.assign(words.es, {
   dateRequired: 'Añade una fecha válida a cada visita. No puede haber fechas repetidas ni posteriores a hoy.',
   durationRange: 'Si indicas la duración, debe ser mayor que cero.',
   vcHelp: 'En la visita, usa el mayor porcentaje previsto de los ensayos FVC; si no hay FVC, el valor SVC.',
+  weightUnit: 'Unidad del peso',
+  lb: 'lb',
+  recordedTreatments: 'Tratamientos y origen del dato',
+  vni: 'VNI ya registrada en esta fecha',
+  autoinforme: 'Dato comunicado por la persona',
   durationOptional: 'Opcional; si no consta, el modelo aplica su imputación prevista y no se calcula ΔFS.',
   deathPreference: 'Deja esta opción desactivada si la persona prefiere no ver ese desglose; se puede hablar de esta preferencia antes de compartir el resultado.',
   missingDfs: 'No hay información suficiente para calcular ΔFS. El modelo utilizará la imputación prevista; interpreta con cautela los riesgos respiratorios.',
   missingInputs: 'Hay datos ausentes. El detalle profesional muestra qué valores se imputaron con las medianas de entrenamiento.',
+  ageRange: 'Indica la edad (18–100 años) y selecciona sexo para este cálculo.',
+  eligible: 'No se detectaron criterios operativos de gastrostomía o VNI en esta visita ni en las anteriores.',
+  modelLoadError: 'No se pudo cargar el modelo local o su checksum no coincide. Abre la aplicación desde el servidor local indicado en el README.',
 });
 Object.assign(words.ca, {
   footer: 'Prototip de recerca del model final de l’equip · PRO-ACT',
   dateRequired: 'Afegeix una data vàlida a cada visita. No hi pot haver dates repetides ni posteriors a avui.',
   durationRange: 'Si indiques la durada, ha de ser superior a zero.',
   vcHelp: 'A la visita, utilitza el percentatge predit més alt dels assajos FVC; si no hi ha FVC, el valor SVC.',
+  weightUnit: 'Unitat del pes',
+  lb: 'lb',
+  recordedTreatments: 'Tractaments i origen de la dada',
+  vni: 'VNI ja registrada en aquesta data',
+  autoinforme: 'Dada comunicada per la persona',
   durationOptional: 'Opcional; si no consta, el model aplica la imputació prevista i no es calcula ΔFS.',
   deathPreference: 'Deixa aquesta opció desactivada si la persona prefereix no veure aquest desglossament; es pot parlar d’aquesta preferència abans de compartir el resultat.',
   missingDfs: 'No hi ha prou informació per calcular ΔFS. El model utilitzarà la imputació prevista; interpreta amb cautela els riscos respiratoris.',
   missingInputs: 'Hi ha dades absents. El detall professional mostra quins valors s’han imputat amb les medianes d’entrenament.',
+  ageRange: 'Indica l’edat (18–100 anys) i selecciona el sexe per a aquest càlcul.',
+  eligible: 'No s’han detectat criteris operatius de gastrostomia o VNI en aquesta visita ni en les anteriors.',
+  modelLoadError: 'No s’ha pogut carregar el model local o no coincideix el checksum. Obre l’aplicació des del servidor local indicat al README.',
 });
 
 let language = 'es';
@@ -73,10 +89,12 @@ function visitTemplate(index) {
       ${numberField('respiratory', 'respiratory', 4, 12, 1)}
       ${numberField('vc', 'vc', 10, 200, 0.1, 'vcHelp')}
       <label><span data-i18n="vcType">${t('vcType')}</span><select data-field="vcType" aria-label="${t('vcType')}"><option value="FVC">${t('fvc')}</option><option value="SVC">${t('svc')}</option></select></label>
-      ${numberField('weight', 'weight', 20, 250, 0.1)}
+      ${numberField('weight', 'weight', 1, 500, 0.1)}
+      <label><span data-i18n="weightUnit">${t('weightUnit')}</span><select data-field="weightUnit" aria-label="${t('weightUnit')}"><option value="kg">${t('kg')}</option><option value="lb">${t('lb')}</option></select></label>
       <label><span data-i18n="q3">${t('q3')}</span><select data-field="q3" aria-label="${t('q3')}"><option value="">${t('noData')}</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="0">0</option></select><small class="field-note" data-i18n="q3Help">${t('q3Help')}</small></label>
       <label><span data-i18n="q5b">${t('q5b')}</span><select data-field="q5b" aria-label="${t('q5b')}"><option value="unknown">${t('q5bUnknown')}</option><option value="no">${t('q5bNo')}</option><option value="yes">${t('q5bYes')}</option></select></label>
       <label><span data-i18n="r3">${t('r3')}</span><select data-field="r3" aria-label="${t('r3')}"><option value="">${t('noData')}</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="0">0</option></select><small class="field-note" data-i18n="r3Help">${t('r3Help')}</small></label>
+      <fieldset class="visit-flags"><legend data-i18n="recordedTreatments">${t('recordedTreatments')}</legend><label class="toggle-line"><input data-field="vni" type="checkbox"><span data-i18n="vni">${t('vni')}</span></label><label class="toggle-line"><input data-field="autoinforme" type="checkbox"><span data-i18n="autoinforme">${t('autoinforme')}</span></label></fieldset>
     </div>
   </article>`;
 }
@@ -113,7 +131,10 @@ function collectForm() {
     const val = (key) => $(`[data-field="${key}"]`, card)?.value ?? '';
     return {
       date: val('date'), total: val('total'), bulbar: val('bulbar'), respiratory: val('respiratory'),
-      vc: val('vc'), vcType: val('vcType'), weight: val('weight'), q3: val('q3'), r3: val('r3'), q5b: val('q5b') === 'yes',
+      vc: val('vc'), vcType: val('vcType'), weight: val('weight'), weightUnit: val('weightUnit'),
+      q3: val('q3'), r3: val('r3'), q5b: val('q5b') === 'yes',
+      vni: $('[data-field="vni"]', card)?.checked ?? false,
+      autoinforme: $('[data-field="autoinforme"]', card)?.checked ?? false,
     };
   });
   return {
@@ -126,11 +147,11 @@ function validate(values) {
   if (!Array.isArray(values?.visits) || values.visits.length === 0
       || values.visits.some((visit) => !visit || typeof visit.date !== 'string')) return t('dateRequired');
   const dates = values.visits.map((visit) => visit.date);
-  if (!dates.length || dates.some((date) => !date) || new Set(dates).size !== dates.length) return t('dateRequired');
+  if (!dates.length || dates.some((date) => !date || Number.isNaN(Date.parse(`${date}T12:00:00Z`)))) return t('dateRequired');
   const today = new Date().toISOString().slice(0, 10);
   if (dates.some((date) => date > today)) return t('dateRequired');
   const age = Number(values.age);
-  if (values.age !== '' && (age < 18 || age > 100)) return t('ageRange');
+  if (values.age === '' || !Number.isFinite(age) || age < 18 || age > 100 || values.sex === '') return t('ageRange');
   const duration = Number(values.onsetMonths);
   if (values.onsetMonths !== '' && (!Number.isFinite(duration) || duration <= 0)) return t('durationRange');
   return null;
@@ -172,9 +193,8 @@ function calculate() {
   const issue = validate(values);
   if (issue) throw new Error(issue);
   const derived = deriveVisitInputs(values, model);
-  if (derived.r3Missing) return { applicabilityKey: 'needR3', applicabilityError: t('needR3'), derived };
-  if (derived.eventVisit) return { applicabilityKey: 'eventAlready', applicabilityError: t('eventAlready'), derived };
-  if (derived.values.bulbar === null || derived.values.respiratoria === null) return { applicabilityKey: 'needFunction', applicabilityError: t('needFunction'), derived };
+  if (!derived.derived.applies) return { applicabilityKey: 'eventAlready', applicabilityError: t('eventAlready'), derived };
+  if (derived.values.respiratoria === null) return { applicabilityKey: 'needFunction', applicabilityError: t('needFunction'), derived };
   return { values: derived.values, derived, risks: predictCif(model, derived.values), formValues: values };
 }
 
@@ -222,11 +242,26 @@ function renderClinical(result) {
     [t('observedVisits'), `${visits.length}`],
   ];
   const onsetMonths = Number($('#onset-months').value);
+  const warningTexts = describeWarnings(derived.warnings);
   $('#clinical-content').innerHTML = `
     <article class="card clinical-card"><h3>${t('inputsUsed')}</h3>${detailsList(inputItems)}</article>
     <article class="card clinical-card"><h3>${t('derivedTitle')}</h3>${detailsList(derivedItems)}</article>
-    <article class="card clinical-card"><h3>${t('applicability')}</h3><p>${t('eligible')}</p><p class="small-note">Q3, Q5b y R3 son criterios operativos de eventos en PRO-ACT, no recomendaciones clínicas.</p></article>
-    <article class="card clinical-card"><h3>${t('modelMethod')}</h3>${detailsList([[t('modelMethod'), model.metodo_ajuste], [t('modelRef'), 'modelo_coeficientes.json'], [t('duration'), `${displayValue(onsetMonths)} ${t('months')}`]])}</article>`;
+    <article class="card clinical-card"><h3>${t('applicability')}</h3><p>${t('eligible')}</p><p class="small-note">Q3, Q5b, R3 y las casillas de tratamiento son criterios operativos de eventos en PRO-ACT, no recomendaciones clínicas.</p>${warningTexts.length ? `<ul>${warningTexts.map((warning) => `<li>${warning}</li>`).join('')}</ul>` : ''}</article>
+    <article class="card clinical-card"><h3>${t('modelMethod')}</h3>${detailsList([[t('modelMethod'), model.metodo_ajuste], [t('modelRef'), 'modelo_web.json · SHA-256 verificado'], [t('duration'), `${displayValue(onsetMonths)} ${t('months')}`]])}</article>`;
+}
+
+function describeWarnings(warnings = []) {
+  return warnings.map((warning) => {
+    const source = model.avisos.find((item) => item.codigo === warning.codigo);
+    if (source?.texto?.[language]) return source.texto[language];
+    if (warning.codigo === 'dato_antiguo') return language === 'ca'
+      ? 'La darrera mesura de capacitat vital o pes és massa antiga per utilitzar-la.'
+      : 'La última medición de capacidad vital o peso es demasiado antigua para utilizarla.';
+    if (warning.codigo === 'pendiente_no_calculable') return language === 'ca'
+      ? 'No hi ha prou mesures recents per calcular una pendent.'
+      : 'No hay suficientes medidas recientes para calcular una pendiente.';
+    return warning.codigo;
+  });
 }
 
 function renderPrint(result) {
@@ -259,6 +294,11 @@ function renderResult(result) {
   missingNote.textContent = result.values.dfs === null ? t('missingDfs') : t('missingInputs');
   missingNote.hidden = !anyMissing;
   content.hidden = false;
+  const warnings = describeWarnings(result.derived.warnings);
+  if (warnings.length) {
+    missingNote.textContent = warnings.join(' ');
+    missingNote.hidden = false;
+  }
   $('#primary-risk').textContent = formatPercent(result.risks[6].respiracion_antes_o_a_la_vez);
   $('#primary-horizon').textContent = t('months6');
   renderHorizons(result.risks);
@@ -300,9 +340,18 @@ async function start() {
   wireEvents();
   addVisit();
   try {
-    const response = await fetch(MODEL_URL, { cache: 'no-store' });
-    if (!response.ok) throw new Error('model load failed');
-    model = await response.json();
+    const [response, checksumResponse] = await Promise.all([
+      fetch(MODEL_URL, { cache: 'no-store' }),
+      fetch(`${MODEL_URL}.sha256`, { cache: 'no-store' }),
+    ]);
+    if (!response.ok || !checksumResponse.ok) throw new Error('model load failed');
+    const bytes = await response.arrayBuffer();
+    const checksumText = await checksumResponse.text();
+    const expected = checksumText.trim().split(/\s+/)[0].toLowerCase();
+    const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+      .map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    if (digest !== expected) throw new Error('model checksum mismatch');
+    model = JSON.parse(new TextDecoder().decode(bytes));
   } catch {
     $('#form-error').textContent = t('modelLoadError');
     $('#form-error').hidden = false;

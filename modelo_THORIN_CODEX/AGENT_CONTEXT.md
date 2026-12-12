@@ -1,5 +1,18 @@
 # Contexto y ruta de trabajo: validación externa y VOC-ALS
 
+## Portal web Codex: estado y límites de implementación
+
+La interfaz del portal está en `app/web/` y la hoja de ruta de producto está en
+[`docs/ruta_implementacion_portal_web.md`](docs/ruta_implementacion_portal_web.md). El prototipo
+funciona como web estática en castellano/catalán. El siguiente hito es verificar el port JavaScript
+del motor con las referencias sintéticas de `modelo_FINAL/web/`; hasta entonces debe conservar el
+aviso de prototipo y no presentarse como herramienta clínica validada.
+
+Para el portal, `modelo_FINAL/web/model/modelo_web.json`, su checksum, la especificación y el motor
+son referencias de solo lectura. El JSON y checksum se pueden copiar a `modelo_THORIN_CODEX/results/`
+para alimentar nuestra app; no se edita `modelo_FINAL/` ni las carpetas de los compañeros. No
+copiar datos por paciente, audios ni referencias con información identificable.
+
 Este archivo guía el trabajo futuro **solo dentro de `modelo_THORIN_CODEX/`**. Los modelos de
 David y Zhip son referencias en modo lectura; no editar sus archivos ni sus artefactos. No copiar
 datos clínicos, audios, tablas por participante, residuos ni modelos derivados a Git. Mantener como

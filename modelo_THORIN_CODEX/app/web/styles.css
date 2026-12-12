@@ -80,6 +80,9 @@ input::placeholder { color: #9ba8ae; }
 .visit-card-head h3 { margin: 0; font-size: .98rem; }
 .visit-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 15px 14px; }
 .visit-grid .wide { grid-column: span 2; }
+.visit-flags { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; grid-column: span 2; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.visit-flags legend { padding: 0 5px; color: #516873; font-size: .73rem; font-weight: 650; }
+.visit-flags .toggle-line { flex-direction: row; align-items: center; gap: 9px; margin: 0; }
 .check-field { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px !important; min-height: 43px; padding: 9px 11px; border: 1px solid #d6e0e4; border-radius: 8px; background: #fbfcfc; }
 .check-field input { width: 18px; height: 18px; accent-color: var(--green); }
 .field-note { display: block; margin-top: 5px; color: #89979e; font-size: .69rem; font-weight: 400; }

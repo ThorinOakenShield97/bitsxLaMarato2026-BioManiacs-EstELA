@@ -55,8 +55,8 @@
           <fieldset class="card profile-card">
             <legend data-i18n="contextTitle">Contexto clínico</legend>
             <div class="field-grid profile-grid">
-              <label><span data-i18n="age">Edad en la visita actual</span><span class="input-unit"><input id="age" type="number" min="18" max="100" step="1" inputmode="numeric" autocomplete="off"><span data-i18n="years">años</span></span></label>
-              <label><span data-i18n="sex">Sexo</span><select id="sex"><option value="" data-i18n="notRecorded">No consta</option><option value="woman" data-i18n="woman">Mujer</option><option value="man" data-i18n="man">Hombre</option></select></label>
+              <label><span data-i18n="age">Edad en la visita actual</span><span class="input-unit"><input id="age" type="number" min="18" max="100" step="1" inputmode="numeric" autocomplete="off" required><span data-i18n="years">años</span></span></label>
+              <label><span data-i18n="sex">Sexo</span><select id="sex" required><option value="" data-i18n="notRecorded">Selecciona una opción</option><option value="woman" data-i18n="woman">Mujer</option><option value="man" data-i18n="man">Hombre</option></select></label>
               <label><span data-i18n="onset">Inicio de síntomas</span><select id="onset"><option value="unknown" data-i18n="unknown">Desconocido</option><option value="limb" data-i18n="limb">Extremidades</option><option value="bulbar" data-i18n="bulbarOnset">Bulbar</option></select></label>
               <label><span data-i18n="duration">Meses desde el inicio hasta la primera visita</span><span class="input-unit"><input id="onset-months" type="number" min="0" max="240" step="0.1" inputmode="decimal" autocomplete="off"><span data-i18n="months">meses</span></span><small class="field-note" data-i18n="durationOptional">Opcional; si no consta, el modelo aplica su imputación prevista y no se calcula ΔFS.</small></label>
             </div>
