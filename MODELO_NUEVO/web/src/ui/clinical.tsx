@@ -122,10 +122,6 @@ export function Clinical({ s }: { s: Session }) {
           {field(index, 'total', text.form.total, undefined, 'number', undefined, 0, 48, '1')}
           {field(index, 'bulbar', text.form.bulbar, undefined, 'number', undefined, 0, 12, '1')}
           {field(index, 'respiratoria', text.form.respiratoria, undefined, 'number', undefined, 0, 12, '1')}
-          {field(index, 'vc', text.form.vc, undefined, 'number', text.form.vcHint, 10, 200, 'any')}
-          {field(index, 'type', text.form.type, [['FVC', 'FVC'], ['SVC', 'SVC']])}
-          {field(index, 'weight', text.form.weight, undefined, 'number', undefined, 1, 300, 'any')}
-          {field(index, 'unit', text.form.unit, Object.keys(model.parametros.peso.factor_a_kg).map(unit => [unit, unit]))}
           {field(index, 'q3', text.form.q3, q3Options, 'number', q3Hint)}
           {field(index, 'q5b', text.form.q5b, q5bOptions)}
           {field(index, 'r3', text.form.r3, q3Options, 'number', r3Hint)}
@@ -137,6 +133,16 @@ export function Clinical({ s }: { s: Session }) {
               onChange={event => updateField(index, 'autoinforme', event.target.checked)}/>{text.form.autoinforme}</label>
           </fieldset>
         </div>
+        <details className="optional-measures">
+          <summary>{text.form.optionalTitle}</summary>
+          <p>{text.form.optional}</p>
+          <div className="fields optional-measure-grid">
+            {field(index, 'vc', text.form.vc, undefined, 'number', text.form.vcHint, 10, 200, 'any')}
+            {field(index, 'type', text.form.type, [['FVC', 'FVC'], ['SVC', 'SVC']])}
+            {field(index, 'weight', text.form.weight, undefined, 'number', undefined, 1, 300, 'any')}
+            {field(index, 'unit', text.form.unit, Object.keys(model.parametros.peso.factor_a_kg).map(unit => [unit, unit]))}
+          </div>
+        </details>
       </section>)}
     </div>
 

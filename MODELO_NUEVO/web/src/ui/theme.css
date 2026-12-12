@@ -188,7 +188,11 @@ body { background: var(--portal-wash); color: #233642; }
 .portal-page .remove-visit-button:disabled { opacity: .48; }
 .portal-page .visit-flags { display: flex; grid-column: span 2; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 0; padding: 8px 12px 10px; border: 1px solid var(--portal-line); border-radius: 12px; }
 .portal-page .visit-flags legend { padding: 0 5px; color: #516873; font-size: .76rem; font-weight: 650; }
-.portal-page .visit-flags .tick { display: flex; min-height: 40px; align-items: center; gap: 8px; margin: 0; font-size: .8rem; }
+.portal-page .visit-flags .tick { display: flex; min-height: 44px; align-items: center; gap: 8px; margin: 0; font-size: .8rem; }
+.portal-page .optional-measures { grid-column: 1 / -1; margin-top: 2px; padding: 8px 13px 13px; border: 1px solid var(--portal-line); border-radius: 12px; background: #fbfcfc; }
+.portal-page .optional-measures summary { color: var(--portal-ink); }
+.portal-page .optional-measures > p { margin: 0 0 12px; color: #607989; font-size: .82rem; line-height: 1.5; }
+.portal-page .optional-measure-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .portal-page .field-note { display: block; margin-top: 4px; color: #89979e; font-size: .7rem; font-weight: 400; line-height: 1.4; }
 .portal-page .form-error { margin: 0; padding: 13px 15px; border: 1px solid #ead2ca; border-radius: 9px; background: #fff6f2; color: #863f2f; font-size: .84rem; line-height: 1.5; }
 .portal-page .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 4px; padding: 18px 0 0; border-top: 1px solid #e7edef; }
@@ -287,8 +291,8 @@ body { background: var(--portal-wash); color: #233642; }
 :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; box-shadow: 0 0 0 2px white; }
 main:focus-visible, .scroll:focus-visible { outline-offset: -3px; }
 :where(input,button,select,a,summary) { scroll-margin-block: 5rem; }
-.tick input { min-width: 44px; min-height: 44px; }
-.tick { cursor: pointer; min-width: 44px; }
+.tick input { width: 20px; height: 20px; min-width: 20px; min-height: 20px; flex: 0 0 20px; margin: 0; cursor: pointer; }
+.tick { min-height: 44px; cursor: pointer; min-width: 44px; }
 input[type=file]::file-selector-button { cursor: pointer; min-height: 44px; padding-inline: 8px; background: var(--color-teal-50); }
 
 /* Contener el desplazamiento horizontal dentro de cada tabla. */
