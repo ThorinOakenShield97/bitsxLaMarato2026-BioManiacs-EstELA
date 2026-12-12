@@ -342,3 +342,27 @@ Carpeta modelo_FINAL/ (README con el orden de ejecución; detalle en modelo_FINA
   el campo interno "sha256" es de contenido canónico (Python) y no es reproducible con
   JSON.stringify. web/model/.gitattributes (* -text) evita cambios de fin de línea.
 
+## Validación
+(Resultados de la fase final; complementa la sección "Validación" de arriba.)
+- Interna-externa en PRO-ACT (modelo_FINAL/src/12_validacion_interna_externa.py;
+  results/validacion_interna_externa.md/.json): grupos con regla fijada antes de ver resultados =
+  formulario de capacidad vital (solo FVC / solo SVC / ambos / ninguno) × calendario (mensual si la
+  mediana entre visitas <= 45 días); grupos con < 300 pacientes o < 20 eventos a 12 m -> "otros"
+  (5 grupos: 316-2.633 pacientes). Secundario: versión del ALSFRS (solo R / R y original). Dejar un
+  grupo fuera, reentrenar con el resto, evaluar en la primera visita.
+  AUC a 12 m: gastrostomía 0.80-0.81, combinado 0.80, I² 0 %; solo VNI 0.68-0.74, combinado 0.70, I² 18 %;
+  respiración antes o a la vez 0.66-0.75, combinado 0.70, I² 51 %.
+  Conclusión: el ORDEN de riesgo es transportable; la CALIBRACIÓN no (predicho − observado de VNI
+  a 12 m entre −14 y +12 puntos según el grupo) -> en un centro nuevo recalibrar al menos el
+  intercepto de cada causa. Al excluir el grupo solo SVC (o solo R) MNLogit no converge y se usa
+  el respaldo L2 (útil).
+- Validación externa federada (modelo_FINAL/validacion_externa/): validar.py lee un CSV largo
+  (README en es/en), aplica motor_web.py y devuelve solo agregados (AUC, calibración, incidencia
+  predicha/observada), suprimiendo n < 20. Etiqueta principal = regla del ALSFRS-R (como el
+  entrenamiento); alternativa = fechas de dispositivos. Aalen-Johansen con lifelines si está
+  instalado (igual que la evaluación interna). Datos sintéticos de prueba (crear_sintetico.py).
+  Equivalencias con ASSESS ALL ALS según DD_ALLALS_AS_2026_04_22.csv (no copiado al repo); las
+  fechas se convierten a días desde la primera ftdat; excluir controles (dsicf = 3). Pendiente de
+  confirmar con IDIBELL: código de prtrt para "ventilation" (vacío en el diccionario).
+- web/model/resultados/validacion_interna_externa.json ya contiene los resultados (sin "pendiente").
+

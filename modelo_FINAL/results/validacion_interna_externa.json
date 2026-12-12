@@ -1,0 +1,1089 @@
+{
+  "regla": {
+    "principal": "formulario de capacidad vital (solo_FVC/solo_SVC/ambos/sin_CV) × calendario (mensual si mediana entre visitas <= 45 días); grupos con < 300 pacientes o < 20 eventos a 12 m de alguna causa -> 'otros'",
+    "secundario": "versión del ALSFRS: solo_R / R_y_original",
+    "fijada_antes_de_resultados": true
+  },
+  "grupos_crudos": {
+    "solo_SVC·mensual": 2633,
+    "solo_FVC·mensual": 1013,
+    "solo_FVC·espaciado": 872,
+    "ambos·espaciado": 318,
+    "ambos·mensual": 158,
+    "sin_CV·mensual": 118,
+    "solo_SVC·espaciado": 34
+  },
+  "principal": {
+    "grupos": {
+      "ambos·espaciado": 318,
+      "otros": 316,
+      "solo_FVC·espaciado": 872,
+      "solo_FVC·mensual": 1013,
+      "solo_SVC·mensual": 2633
+    },
+    "resultados": [
+      {
+        "grupo": "ambos·espaciado",
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "n": 318,
+        "casos": 16,
+        "controles": 288,
+        "AUC": 0.7473958333333334,
+        "AUC_IC95": [
+          0.5885042094748858,
+          0.8712362637362635
+        ],
+        "logit_AUC": 1.0847712372562386,
+        "ee_logit_AUC": 0.3753584897027907,
+        "predicho": 0.07716010321071394,
+        "observado": 0.048198250109317074,
+        "error_calibracion_deciles": 0.048641389602961396,
+        "pred_menos_obs_pp": 2.8961853101396864,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "ambos·espaciado",
+        "H": 6,
+        "causa": "solo_vni",
+        "n": 318,
+        "casos": 23,
+        "controles": 281,
+        "AUC": 0.714219402754139,
+        "AUC_IC95": [
+          0.5883678279186092,
+          0.8275521840669967
+        ],
+        "logit_AUC": 0.9159658279886956,
+        "ee_logit_AUC": 0.3082560963658419,
+        "predicho": 0.14171268660229555,
+        "observado": 0.06466307861430887,
+        "error_calibracion_deciles": 0.07369415388513842,
+        "pred_menos_obs_pp": 7.704960798798669,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "ambos·espaciado",
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 318,
+        "casos": 27,
+        "controles": 277,
+        "AUC": 0.7214868297900788,
+        "AUC_IC95": [
+          0.597543941473763,
+          0.816297628493602
+        ],
+        "logit_AUC": 0.9518487760666743,
+        "ee_logit_AUC": 0.29041656431231694,
+        "predicho": 0.1581997102791548,
+        "observado": 0.07738513532842119,
+        "error_calibracion_deciles": 0.09033782380207292,
+        "pred_menos_obs_pp": 8.081457495073362,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "ambos·espaciado",
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "n": 318,
+        "casos": 39,
+        "controles": 215,
+        "AUC": 0.8010733452593918,
+        "AUC_IC95": [
+          0.7167561943476577,
+          0.8722668674402191
+        ],
+        "logit_AUC": 1.3930163223481726,
+        "ee_logit_AUC": 0.25930407539586137,
+        "predicho": 0.15911136825277422,
+        "observado": 0.1388317795684141,
+        "error_calibracion_deciles": 0.050068646826487005,
+        "pred_menos_obs_pp": 2.027958868436011,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "ambos·espaciado",
+        "H": 12,
+        "causa": "solo_vni",
+        "n": 318,
+        "casos": 54,
+        "controles": 200,
+        "AUC": 0.6807407407407408,
+        "AUC_IC95": [
+          0.6091001370308435,
+          0.7511752016547808
+        ],
+        "logit_AUC": 0.7571780322519392,
+        "ee_logit_AUC": 0.18517636520485062,
+        "predicho": 0.28388432511520817,
+        "observado": 0.1891075199828764,
+        "error_calibracion_deciles": 0.09734006338463778,
+        "pred_menos_obs_pp": 9.477680513233178,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "ambos·espaciado",
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 318,
+        "casos": 62,
+        "controles": 192,
+        "AUC": 0.6645665322580646,
+        "AUC_IC95": [
+          0.5828363224694478,
+          0.7368535223367697
+        ],
+        "logit_AUC": 0.6837113679581756,
+        "ee_logit_AUC": 0.17232973171805938,
+        "predicho": 0.3174497494010139,
+        "observado": 0.21727198266349712,
+        "error_calibracion_deciles": 0.09538869949296717,
+        "pred_menos_obs_pp": 10.017776673751676,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "otros",
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "n": 316,
+        "casos": 23,
+        "controles": 248,
+        "AUC": 0.8151297335203367,
+        "AUC_IC95": [
+          0.7085645839270449,
+          0.896285228325891
+        ],
+        "logit_AUC": 1.4836929659994231,
+        "ee_logit_AUC": 0.31280344690590467,
+        "predicho": 0.05866486522396407,
+        "observado": 0.07383668195652093,
+        "error_calibracion_deciles": 0.03606547229663397,
+        "pred_menos_obs_pp": -1.517181673255686,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "otros",
+        "H": 6,
+        "causa": "solo_vni",
+        "n": 316,
+        "casos": 46,
+        "controles": 225,
+        "AUC": 0.6710628019323672,
+        "AUC_IC95": [
+          0.5733345068907378,
+          0.7671206477907487
+        ],
+        "logit_AUC": 0.712995881914423,
+        "ee_logit_AUC": 0.22766298208105085,
+        "predicho": 0.08452012841873596,
+        "observado": 0.1330363831372205,
+        "error_calibracion_deciles": 0.07360438840061816,
+        "pred_menos_obs_pp": -4.851625471848453,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "otros",
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 316,
+        "casos": 53,
+        "controles": 218,
+        "AUC": 0.6599013328717329,
+        "AUC_IC95": [
+          0.5642917021264278,
+          0.7372729310055788
+        ],
+        "logit_AUC": 0.6628545552488381,
+        "ee_logit_AUC": 0.18927123377635593,
+        "predicho": 0.09462907154888717,
+        "observado": 0.15873785795422157,
+        "error_calibracion_deciles": 0.06430170713972154,
+        "pred_menos_obs_pp": -6.410878640533441,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "otros",
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "n": 316,
+        "casos": 33,
+        "controles": 115,
+        "AUC": 0.7993412384716733,
+        "AUC_IC95": [
+          0.6959415409482759,
+          0.8765890235003478
+        ],
+        "logit_AUC": 1.3821821750471361,
+        "ee_logit_AUC": 0.2825405511003347,
+        "predicho": 0.1302506423133959,
+        "observado": 0.16580812067529058,
+        "error_calibracion_deciles": 0.07156078275780328,
+        "pred_menos_obs_pp": -3.5557478361894685,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "otros",
+        "H": 12,
+        "causa": "solo_vni",
+        "n": 316,
+        "casos": 65,
+        "controles": 83,
+        "AUC": 0.7443002780352179,
+        "AUC_IC95": [
+          0.6677409180857262,
+          0.8181588257551231
+        ],
+        "logit_AUC": 1.0684407579711768,
+        "ee_logit_AUC": 0.21899867674117637,
+        "predicho": 0.1806680298955812,
+        "observado": 0.3238238782351335,
+        "error_calibracion_deciles": 0.20838413374088377,
+        "pred_menos_obs_pp": -14.315584833955228,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "otros",
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 316,
+        "casos": 74,
+        "controles": 74,
+        "AUC": 0.7049853907962015,
+        "AUC_IC95": [
+          0.6031832630839481,
+          0.787550219138057
+        ],
+        "logit_AUC": 0.8711522024843169,
+        "ee_logit_AUC": 0.21550896673060213,
+        "predicho": 0.20418851405624225,
+        "observado": 0.36268951502567537,
+        "error_calibracion_deciles": 0.19511097713735778,
+        "pred_menos_obs_pp": -15.850100096943311,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·espaciado",
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "n": 872,
+        "casos": 48,
+        "controles": 778,
+        "AUC": 0.8433215509854327,
+        "AUC_IC95": [
+          0.7820827998949863,
+          0.9056673722247404
+        ],
+        "logit_AUC": 1.6831527121082492,
+        "ee_logit_AUC": 0.25467624383859383,
+        "predicho": 0.09694566450054219,
+        "observado": 0.05097538777952616,
+        "error_calibracion_deciles": 0.04201690463986009,
+        "pred_menos_obs_pp": 4.597027672101603,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·espaciado",
+        "H": 6,
+        "causa": "solo_vni",
+        "n": 872,
+        "casos": 98,
+        "controles": 728,
+        "AUC": 0.6947605965463108,
+        "AUC_IC95": [
+          0.6477171058693175,
+          0.7546108447388566
+        ],
+        "logit_AUC": 0.8224709227541369,
+        "ee_logit_AUC": 0.13544975425678302,
+        "predicho": 0.1217204180900682,
+        "observado": 0.10700890565393727,
+        "error_calibracion_deciles": 0.019345566649537398,
+        "pred_menos_obs_pp": 1.4711512436130934,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·espaciado",
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 872,
+        "casos": 115,
+        "controles": 711,
+        "AUC": 0.7227053140096618,
+        "AUC_IC95": [
+          0.678431011922713,
+          0.773032144380363
+        ],
+        "logit_AUC": 0.9579207622148558,
+        "ee_logit_AUC": 0.11828546790885908,
+        "predicho": 0.12659621934844337,
+        "observado": 0.12626166717121712,
+        "error_calibracion_deciles": 0.012282700100844908,
+        "pred_menos_obs_pp": 0.03345521772262494,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·espaciado",
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "n": 872,
+        "casos": 105,
+        "controles": 570,
+        "AUC": 0.7993316624895572,
+        "AUC_IC95": [
+          0.7473174970853949,
+          0.8496904166996703
+        ],
+        "logit_AUC": 1.3821224735504842,
+        "ee_logit_AUC": 0.16289378506664726,
+        "predicho": 0.19538264333798333,
+        "observado": 0.12956406075140867,
+        "error_calibracion_deciles": 0.06737123016789393,
+        "pred_menos_obs_pp": 6.5818582586574665,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·espaciado",
+        "H": 12,
+        "causa": "solo_vni",
+        "n": 872,
+        "casos": 216,
+        "controles": 459,
+        "AUC": 0.7199427095941257,
+        "AUC_IC95": [
+          0.6828292511494967,
+          0.7617833677259611
+        ],
+        "logit_AUC": 0.9441774480039063,
+        "ee_logit_AUC": 0.1029012945554835,
+        "predicho": 0.2373976578203096,
+        "observado": 0.2759595653306979,
+        "error_calibracion_deciles": 0.043551561472786486,
+        "pred_menos_obs_pp": -3.8561907510388265,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·espaciado",
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 872,
+        "casos": 246,
+        "controles": 429,
+        "AUC": 0.7499668353326889,
+        "AUC_IC95": [
+          0.7096866957160214,
+          0.7875843296603114
+        ],
+        "logit_AUC": 1.0984354182631204,
+        "ee_logit_AUC": 0.10887249134105695,
+        "predicho": 0.2477672097358196,
+        "observado": 0.3109265668791086,
+        "error_calibracion_deciles": 0.08140697840501618,
+        "pred_menos_obs_pp": -6.315935714328899,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·mensual",
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "n": 1013,
+        "casos": 54,
+        "controles": 803,
+        "AUC": 0.8393754900604216,
+        "AUC_IC95": [
+          0.7659704712362302,
+          0.898473432497777
+        ],
+        "logit_AUC": 1.6535887464319927,
+        "ee_logit_AUC": 0.25273641915923073,
+        "predicho": 0.056077783655085645,
+        "observado": 0.049238168904459596,
+        "error_calibracion_deciles": 0.021207914786575004,
+        "pred_menos_obs_pp": 0.6839614750626049,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·mensual",
+        "H": 6,
+        "causa": "solo_vni",
+        "n": 1013,
+        "casos": 78,
+        "controles": 779,
+        "AUC": 0.7046180178400975,
+        "AUC_IC95": [
+          0.6267807485471599,
+          0.7784145562402348
+        ],
+        "logit_AUC": 0.8693864637912941,
+        "ee_logit_AUC": 0.17782201437621475,
+        "predicho": 0.12537506971770737,
+        "observado": 0.07114122741901382,
+        "error_calibracion_deciles": 0.04983440157000929,
+        "pred_menos_obs_pp": 5.423384229869354,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·mensual",
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 1013,
+        "casos": 88,
+        "controles": 769,
+        "AUC": 0.6920735311502542,
+        "AUC_IC95": [
+          0.6244979301793478,
+          0.7596139800815964
+        ],
+        "logit_AUC": 0.8098311918898288,
+        "ee_logit_AUC": 0.16194884634445364,
+        "predicho": 0.14158650328908484,
+        "observado": 0.08106041076180415,
+        "error_calibracion_deciles": 0.05788855353464256,
+        "pred_menos_obs_pp": 6.05260925272807,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·mensual",
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "n": 1013,
+        "casos": 106,
+        "controles": 452,
+        "AUC": 0.8101519452329271,
+        "AUC_IC95": [
+          0.756371763040223,
+          0.8578734368775154
+        ],
+        "logit_AUC": 1.4509977763134052,
+        "ee_logit_AUC": 0.15509849402874737,
+        "predicho": 0.11987710628856961,
+        "observado": 0.13327736622418107,
+        "error_calibracion_deciles": 0.03354048676527863,
+        "pred_menos_obs_pp": -1.340025993561146,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·mensual",
+        "H": 12,
+        "causa": "solo_vni",
+        "n": 1013,
+        "casos": 137,
+        "controles": 421,
+        "AUC": 0.706434107183106,
+        "AUC_IC95": [
+          0.6589613844141934,
+          0.75793985458404
+        ],
+        "logit_AUC": 0.878127810113506,
+        "ee_logit_AUC": 0.12219917108394789,
+        "predicho": 0.2561515447733919,
+        "observado": 0.1805606191313915,
+        "error_calibracion_deciles": 0.08107662968364988,
+        "pred_menos_obs_pp": 7.559092564200043,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_FVC·mensual",
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 1013,
+        "casos": 155,
+        "controles": 403,
+        "AUC": 0.6827023132954454,
+        "AUC_IC95": [
+          0.629578998768182,
+          0.7250621068571872
+        ],
+        "logit_AUC": 0.7662185048692307,
+        "ee_logit_AUC": 0.12260020081046036,
+        "predicho": 0.2911724245182338,
+        "observado": 0.20440878985399247,
+        "error_calibracion_deciles": 0.0967086198789642,
+        "pred_menos_obs_pp": 8.676363466424132,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_SVC·mensual",
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "n": 2633,
+        "casos": 131,
+        "controles": 2004,
+        "AUC": 0.8288385061937192,
+        "AUC_IC95": [
+          0.7906178215478838,
+          0.8657957231451902
+        ],
+        "logit_AUC": 1.5774178115481443,
+        "ee_logit_AUC": 0.1343765641750471,
+        "predicho": 0.03281862532313209,
+        "observado": 0.048163755398338545,
+        "error_calibracion_deciles": 0.020233053767091683,
+        "pred_menos_obs_pp": -1.5345130075206457,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_SVC·mensual",
+        "H": 6,
+        "causa": "solo_vni",
+        "n": 2633,
+        "casos": 321,
+        "controles": 1814,
+        "AUC": 0.6763748209667281,
+        "AUC_IC95": [
+          0.6441456173424364,
+          0.7099258394760299
+        ],
+        "logit_AUC": 0.7371613999839141,
+        "ee_logit_AUC": 0.07915979348481147,
+        "predicho": 0.19789437869421986,
+        "observado": 0.11902590001955826,
+        "error_calibracion_deciles": 0.07752466397065778,
+        "pred_menos_obs_pp": 7.88684786746616,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_SVC·mensual",
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 2633,
+        "casos": 351,
+        "controles": 1784,
+        "AUC": 0.6880517547557907,
+        "AUC_IC95": [
+          0.6587785700350322,
+          0.7165977230065167
+        ],
+        "logit_AUC": 0.7910267666175973,
+        "ee_logit_AUC": 0.07168141478946512,
+        "predicho": 0.2278728115957847,
+        "observado": 0.12866273179381799,
+        "error_calibracion_deciles": 0.09903458044819513,
+        "pred_menos_obs_pp": 9.921007980196672,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_SVC·mensual",
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "n": 2633,
+        "casos": 230,
+        "controles": 1400,
+        "AUC": 0.796860248447205,
+        "AUC_IC95": [
+          0.764285418076547,
+          0.8230416313777462
+        ],
+        "logit_AUC": 1.3667851429466975,
+        "ee_logit_AUC": 0.09942029278542001,
+        "predicho": 0.07227656793352057,
+        "observado": 0.11110773587116798,
+        "error_calibracion_deciles": 0.039961511047342343,
+        "pred_menos_obs_pp": -3.8831167937647417,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_SVC·mensual",
+        "H": 12,
+        "causa": "solo_vni",
+        "n": 2633,
+        "casos": 517,
+        "controles": 1113,
+        "AUC": 0.6752760153001021,
+        "AUC_IC95": [
+          0.64675904253989,
+          0.7062564727548922
+        ],
+        "logit_AUC": 0.7321459752041685,
+        "ee_logit_AUC": 0.06591233661329389,
+        "predicho": 0.3738551981561272,
+        "observado": 0.2513913530412876,
+        "error_calibracion_deciles": 0.12276277012292494,
+        "pred_menos_obs_pp": 12.24638451148396,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_SVC·mensual",
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 2633,
+        "casos": 586,
+        "controles": 1044,
+        "AUC": 0.6825775110169603,
+        "AUC_IC95": [
+          0.6540782425295595,
+          0.7100676937352906
+        ],
+        "logit_AUC": 0.7656424305251457,
+        "ee_logit_AUC": 0.06505440009742425,
+        "predicho": 0.42949866510078955,
+        "observado": 0.2877838751514713,
+        "error_calibracion_deciles": 0.14047775006364244,
+        "pred_menos_obs_pp": 14.171478994931825,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      }
+    ],
+    "metaanalisis": {
+      "solo_gastrostomia_6m": {
+        "k": 5,
+        "AUC_combinado": 0.826596166807795,
+        "IC95": [
+          0.7972649732629777,
+          0.8524690528306403
+        ],
+        "intervalo_prediccion_95": [
+          0.7771759419607316,
+          0.8669321895386795
+        ],
+        "tau2_logit": 0.0,
+        "I2": 0.0,
+        "Q": 2.0498965217150573,
+        "rango_AUC": [
+          0.7473958333333334,
+          0.8433215509854327
+        ]
+      },
+      "solo_vni_6m": {
+        "k": 5,
+        "AUC_combinado": 0.6844613466721858,
+        "IC95": [
+          0.6584226468601475,
+          0.7093911964068815
+        ],
+        "intervalo_prediccion_95": [
+          0.641671864627473,
+          0.7243362827774145
+        ],
+        "tau2_logit": 0.0,
+        "I2": 0.0,
+        "Q": 0.9162379262362987,
+        "rango_AUC": [
+          0.6710628019323672,
+          0.714219402754139
+        ]
+      },
+      "respiracion_antes_o_a_la_vez_6m": {
+        "k": 5,
+        "AUC_combinado": 0.694857789776235,
+        "IC95": [
+          0.6720015536359147,
+          0.7167925435528641
+        ],
+        "intervalo_prediccion_95": [
+          0.6573125981707998,
+          0.729979292011453
+        ],
+        "tau2_logit": 0.0,
+        "I2": 0.0,
+        "Q": 2.4193746307063217,
+        "rango_AUC": [
+          0.6599013328717329,
+          0.7227053140096618
+        ]
+      },
+      "solo_gastrostomia_12m": {
+        "k": 5,
+        "AUC_combinado": 0.80046709267869,
+        "IC95": [
+          0.7778633047162432,
+          0.8212992079464921
+        ],
+        "intervalo_prediccion_95": [
+          0.7628667259513552,
+          0.8334074265885594
+        ],
+        "tau2_logit": 0.0,
+        "I2": 0.0,
+        "Q": 0.21230763104750364,
+        "rango_AUC": [
+          0.796860248447205,
+          0.8101519452329271
+        ]
+      },
+      "solo_vni_12m": {
+        "k": 5,
+        "AUC_combinado": 0.6966676876221193,
+        "IC95": [
+          0.6727473576498213,
+          0.7195684056169996
+        ],
+        "intervalo_prediccion_95": [
+          0.641401731690818,
+          0.7467788548446556
+        ],
+        "tau2_logit": 0.0029741877098722904,
+        "I2": 0.1765540377409205,
+        "Q": 4.857635088799532,
+        "rango_AUC": [
+          0.6752760153001021,
+          0.7443002780352179
+        ]
+      },
+      "respiracion_antes_o_a_la_vez_12m": {
+        "k": 5,
+        "AUC_combinado": 0.6988646539558909,
+        "IC95": [
+          0.6658918143798059,
+          0.7299033336411699
+        ],
+        "intervalo_prediccion_95": [
+          0.5959446571611839,
+          0.7850258070436156
+        ],
+        "tau2_logit": 0.014255823020107179,
+        "I2": 0.5051931349623351,
+        "Q": 8.083962213611402,
+        "rango_AUC": [
+          0.6645665322580646,
+          0.7499668353326889
+        ]
+      }
+    }
+  },
+  "secundario": {
+    "grupos": {
+      "R_y_original": 978,
+      "solo_R": 4174
+    },
+    "resultados": [
+      {
+        "grupo": "R_y_original",
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "n": 978,
+        "casos": 51,
+        "controles": 782,
+        "AUC": 0.7954465673737525,
+        "AUC_IC95": [
+          0.7264550847266932,
+          0.874527115015168
+        ],
+        "logit_AUC": 1.3580744513257061,
+        "ee_logit_AUC": 0.25329716281435594,
+        "predicho": 0.04133257417058097,
+        "observado": 0.05446250501170679,
+        "error_calibracion_deciles": 0.011208936756081114,
+        "pred_menos_obs_pp": -1.3129930841125819,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "R_y_original",
+        "H": 6,
+        "causa": "solo_vni",
+        "n": 978,
+        "casos": 78,
+        "controles": 755,
+        "AUC": 0.7132620139242655,
+        "AUC_IC95": [
+          0.6565504576286247,
+          0.7702071719119395
+        ],
+        "logit_AUC": 0.9112799755964381,
+        "ee_logit_AUC": 0.149909523853549,
+        "predicho": 0.1361055856131376,
+        "observado": 0.0775098690988438,
+        "error_calibracion_deciles": 0.05865775991921172,
+        "pred_menos_obs_pp": 5.85957165142938,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "R_y_original",
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 978,
+        "casos": 91,
+        "controles": 742,
+        "AUC": 0.7123307958887473,
+        "AUC_IC95": [
+          0.6570489897828053,
+          0.7712811123679659
+        ],
+        "logit_AUC": 0.9067311813285732,
+        "ee_logit_AUC": 0.14716154502153642,
+        "predicho": 0.14746674008840485,
+        "observado": 0.08895971328548788,
+        "error_calibracion_deciles": 0.06021181966553409,
+        "pred_menos_obs_pp": 5.850702680291697,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "R_y_original",
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "n": 978,
+        "casos": 106,
+        "controles": 589,
+        "AUC": 0.7908991895441586,
+        "AUC_IC95": [
+          0.7355846787863702,
+          0.8373907036386435
+        ],
+        "logit_AUC": 1.3303540304470733,
+        "ee_logit_AUC": 0.15853646218550782,
+        "predicho": 0.09184258315854676,
+        "observado": 0.1322269033581281,
+        "error_calibracion_deciles": 0.04443223122262439,
+        "pred_menos_obs_pp": -4.038432019958132,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "R_y_original",
+        "H": 12,
+        "causa": "solo_vni",
+        "n": 978,
+        "casos": 172,
+        "controles": 523,
+        "AUC": 0.6910823069055984,
+        "AUC_IC95": [
+          0.6455883861156554,
+          0.7364937870245041
+        ],
+        "logit_AUC": 0.8051840533916804,
+        "ee_logit_AUC": 0.10928035922394126,
+        "predicho": 0.2779477096063745,
+        "observado": 0.2160442507361854,
+        "error_calibracion_deciles": 0.05913127030104641,
+        "pred_menos_obs_pp": 6.190345887018908,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "R_y_original",
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 978,
+        "casos": 196,
+        "controles": 499,
+        "AUC": 0.6884687742832604,
+        "AUC_IC95": [
+          0.638781705956062,
+          0.7342174705580037
+        ],
+        "logit_AUC": 0.7929703876093411,
+        "ee_logit_AUC": 0.11160253919313909,
+        "predicho": 0.3027667100317614,
+        "observado": 0.2457722367753575,
+        "error_calibracion_deciles": 0.06477422061065308,
+        "pred_menos_obs_pp": 5.699447325640391,
+        "metodo_ajuste": "statsmodels MNLogit"
+      },
+      {
+        "grupo": "solo_R",
+        "H": 6,
+        "causa": "solo_gastrostomia",
+        "n": 4174,
+        "casos": 221,
+        "controles": 3339,
+        "AUC": 0.8549508821428909,
+        "AUC_IC95": [
+          0.8282432644886311,
+          0.8772196861438154
+        ],
+        "logit_AUC": 1.7739715905985165,
+        "ee_logit_AUC": 0.10915833042580521,
+        "predicho": 0.06223510084321825,
+        "observado": 0.05225857565281453,
+        "error_calibracion_deciles": 0.014040339799586654,
+        "pred_menos_obs_pp": 0.9976525190403713,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_R",
+        "H": 6,
+        "causa": "solo_vni",
+        "n": 4174,
+        "casos": 488,
+        "controles": 3072,
+        "AUC": 0.6499086807334359,
+        "AUC_IC95": [
+          0.6218477927750521,
+          0.6763881868746504
+        ],
+        "logit_AUC": 0.6186378291985668,
+        "ee_logit_AUC": 0.06098755633580687,
+        "predicho": 0.12796852443238285,
+        "observado": 0.11002692610427534,
+        "error_calibracion_deciles": 0.031608447410466554,
+        "pred_menos_obs_pp": 1.7941598328107515,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_R",
+        "H": 6,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 4174,
+        "casos": 543,
+        "controles": 3017,
+        "AUC": 0.657684722117943,
+        "AUC_IC95": [
+          0.6333137706860333,
+          0.6824939831621225
+        ],
+        "logit_AUC": 0.6529934932228123,
+        "ee_logit_AUC": 0.05593798587669888,
+        "predicho": 0.14866099467832256,
+        "observado": 0.1220209402609131,
+        "error_calibracion_deciles": 0.03257913329632998,
+        "pred_menos_obs_pp": 2.664005441740945,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_R",
+        "H": 12,
+        "causa": "solo_gastrostomia",
+        "n": 4174,
+        "casos": 407,
+        "controles": 2163,
+        "AUC": 0.8281239883181633,
+        "AUC_IC95": [
+          0.8071964411228977,
+          0.8487831693466309
+        ],
+        "logit_AUC": 1.5723895329679212,
+        "ee_logit_AUC": 0.07532349865943658,
+        "predicho": 0.14584276150605344,
+        "observado": 0.12491039704004614,
+        "error_calibracion_deciles": 0.02647537951924661,
+        "pred_menos_obs_pp": 2.09323644660073,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_R",
+        "H": 12,
+        "causa": "solo_vni",
+        "n": 4174,
+        "casos": 817,
+        "controles": 1753,
+        "AUC": 0.6483381173452609,
+        "AUC_IC95": [
+          0.627653579886591,
+          0.667648387278897
+        ],
+        "logit_AUC": 0.6117421929717808,
+        "ee_logit_AUC": 0.04722714779226407,
+        "predicho": 0.27546678141883385,
+        "observado": 0.24560702652599298,
+        "error_calibracion_deciles": 0.07143327251579994,
+        "pred_menos_obs_pp": 2.9859754892840873,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      },
+      {
+        "grupo": "solo_R",
+        "H": 12,
+        "causa": "respiracion_antes_o_a_la_vez",
+        "n": 4174,
+        "casos": 927,
+        "controles": 1643,
+        "AUC": 0.6504844520344228,
+        "AUC_IC95": [
+          0.6267902236360131,
+          0.6705876764405999
+        ],
+        "logit_AUC": 0.621169349110645,
+        "ee_logit_AUC": 0.04950655453387925,
+        "predicho": 0.3148619361069697,
+        "observado": 0.2806689880272325,
+        "error_calibracion_deciles": 0.07139077209282223,
+        "pred_menos_obs_pp": 3.4192948079737215,
+        "metodo_ajuste": "respaldo L2 (scikit-learn LogisticRegression multinomial, C=10): sin IC ni p"
+      }
+    ],
+    "metaanalisis": {
+      "solo_gastrostomia_6m": {
+        "k": 2,
+        "AUC_combinado": 0.8360095324582292,
+        "IC95": [
+          0.7756142006260508,
+          0.8826093143853195
+        ],
+        "intervalo_prediccion_95": null,
+        "tau2_logit": 0.048447718332077894,
+        "I2": 0.5601849773345619,
+        "Q": 2.2736831360139504,
+        "rango_AUC": [
+          0.7954465673737525,
+          0.8549508821428909
+        ]
+      },
+      "solo_vni_6m": {
+        "k": 2,
+        "AUC_combinado": 0.6754451509364015,
+        "IC95": [
+          0.6113733520773614,
+          0.7335572217342956
+        ],
+        "intervalo_prediccion_95": null,
+        "tau2_logit": 0.029723539239271065,
+        "I2": 0.6941555001058585,
+        "Q": 3.269635387741544,
+        "rango_AUC": [
+          0.6499086807334359,
+          0.7132620139242655
+        ]
+      },
+      "respiracion_antes_o_a_la_vez_6m": {
+        "k": 2,
+        "AUC_combinado": 0.6777286843744555,
+        "IC95": [
+          0.6236826575219321,
+          0.7274052735942932
+        ],
+        "intervalo_prediccion_95": null,
+        "tau2_logit": 0.01979861788409447,
+        "I2": 0.6150280343997705,
+        "Q": 2.5975917452608495,
+        "rango_AUC": [
+          0.657684722117943,
+          0.7123307958887473
+        ]
+      },
+      "solo_gastrostomia_12m": {
+        "k": 2,
+        "AUC_combinado": 0.816314234145434,
+        "IC95": [
+          0.7803741238885659,
+          0.8475221741034793
+        ],
+        "intervalo_prediccion_95": null,
+        "tau2_logit": 0.013886872593962119,
+        "I2": 0.4741069241636819,
+        "Q": 1.9015272228289342,
+        "rango_AUC": [
+          0.7908991895441586,
+          0.8281239883181633
+        ]
+      },
+      "solo_vni_12m": {
+        "k": 2,
+        "AUC_combinado": 0.664488314643444,
+        "IC95": [
+          0.6225259591078097,
+          0.7040038726883397
+        ],
+        "intervalo_prediccion_95": null,
+        "tau2_logit": 0.011623576481002963,
+        "I2": 0.621253505779952,
+        "Q": 2.6402884654003156,
+        "rango_AUC": [
+          0.6483381173452609,
+          0.6910823069055984
+        ]
+      },
+      "respiracion_antes_o_a_la_vez_12m": {
+        "k": 2,
+        "AUC_combinado": 0.6632819277993539,
+        "IC95": [
+          0.6270438007573459,
+          0.6976965286547565
+        ],
+        "intervalo_prediccion_95": null,
+        "tau2_logit": 0.007304785566529176,
+        "I2": 0.4949780015489953,
+        "Q": 1.9801117635809604,
+        "rango_AUC": [
+          0.6504844520344228,
+          0.6884687742832604
+        ]
+      }
+    }
+  }
+}

@@ -670,9 +670,19 @@ def exportar_resultados(lm, modelo):
         "degradacion": degradacion_voz(),
         "conclusion": "La voz no sustituye a la subescala bulbar del ALSFRS-R; no se usa en el cálculo."}))
     escribir_json(out / "evento_siguiente.json", limpio(modelo.get("evento_siguiente")))
-    vie = RES / "validacion_interna_externa.md"
-    escribir_json(out / "validacion_interna_externa.json",
-                  {"pendiente": True} if not vie.exists() else {"pendiente": False, "texto_md": vie.read_text(encoding="utf-8")})
+    # Validación interna-externa (12_validacion_interna_externa.py): JSON agregado, grupos n >= 20
+    vie = RES / "validacion_interna_externa.json"
+    if not vie.exists():
+        escribir_json(out / "validacion_interna_externa.json", {"pendiente": True})
+    else:
+        v = json.loads(vie.read_text(encoding="utf-8"))
+        for part in ("principal", "secundario"):
+            v[part]["resultados"] = [f for f in v[part]["resultados"] if f["n"] >= N_MIN]
+            v[part]["grupos"] = {g: n for g, n in v[part]["grupos"].items() if n >= N_MIN}
+        v["grupos_crudos"] = {g: n for g, n in v.get("grupos_crudos", {}).items() if n >= N_MIN}
+        v["nota"] = ("Dejar un grupo fuera (los grupos aproximan orígenes; PRO-ACT no identifica el "
+                     "ensayo). Detalle y conclusión: modelo_FINAL/results/validacion_interna_externa.md")
+        escribir_json(out / "validacion_interna_externa.json", limpio(v))
 
 
 # --------------------------------------------------------------------------- #
@@ -752,6 +762,11 @@ def comprobar_privacidad():
     # Ningún conteo por debajo de N_MIN en subgrupos ni deciles
     sg = json.loads((WEB / "resultados/subgrupos.json").read_text(encoding="utf-8"))
     assert all(r["n"] >= N_MIN for r in sg["filas"])
+    vie = json.loads((WEB / "resultados/validacion_interna_externa.json").read_text(encoding="utf-8"))
+    if not vie.get("pendiente"):
+        for part in ("principal", "secundario"):
+            assert all(f["n"] >= N_MIN for f in vie[part]["resultados"])
+            assert all(n >= N_MIN for n in vie[part]["grupos"].values())
     print("  privacidad: sin identificadores; subgrupos y deciles con n >= 20; golden y demo sintéticos")
 
 

@@ -4,7 +4,7 @@ import es from './es.json'
 import ca from './ca.json'
 
 void i18n.use(initReactI18next).init({
-  resources: { es: { translation: es }, ca: { translation: ca satisfies typeof es } },
+  resources: { es: { translation: es }, ca: { translation: ca } },
   lng: 'es',
   fallbackLng: 'es',
   interpolation: { escapeValue: false },

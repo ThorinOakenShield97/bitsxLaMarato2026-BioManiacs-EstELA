@@ -43,6 +43,8 @@ $P/06_utilidad_clinica.py            # curvas de decisión
 $P/07_voz_features.py && $P/08_voz_modelo.py && $P/09_voz_degradacion.py   # voz (opcional)
 $P/10_evento_siguiente.py            # evento siguiente (descriptivo; añade cifras al JSON)
 $P/11_comparacion_ensemble.py        # David / zhip / final / ensemble en la misma población
+$P/12_validacion_interna_externa.py # dejar un grupo fuera (orígenes aproximados) + metaanálisis
+$P/export_web.py                    # exporta web/model/ (modelo, golden, resultados agregados) con comprobaciones
 .venv/bin/python modelo_FINAL/tests/test_app.py   # el motor de la app reproduce 03 (< 1e-9)
 ```
 `10` debe ejecutarse **después** de `03`, porque añade la clave `evento_siguiente` al JSON.
@@ -58,3 +60,7 @@ Solo lee `results/modelo_coeficientes.json` y resultados agregados de `results/`
 `data/` y los patrones `*.parquet`, `*.pkl` y `*.npz` están en el `.gitignore`. En `results/` y
 `docs/` solo hay agregados. El modelo de voz (`data/processed/modelo_voz.json`) no se publica hasta
 confirmar las condiciones de VOC-ALS con IDIBELL.
+
+## Validación externa federada
+`validacion_externa/`: `validar.py` (solo métricas agregadas, n >= 20), datos sintéticos de prueba
+(`crear_sintetico.py`) y README en castellano e inglés con las equivalencias de ASSESS ALL ALS.

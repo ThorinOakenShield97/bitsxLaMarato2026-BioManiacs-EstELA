@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from 'react'
+import { Activity, Menu } from 'lucide-react'
+import type { Session } from '@/state/session'
+import { Banner, Screen } from './portal'
+import es from '@/i18n/es.json'
+import { Button } from '@/ui/button'
+import { currentPage, pages, type Page } from '@/features/pages'
+
+export function Shell({ s }: { s: Session }) {
+  const [page, setPage] = useState(currentPage)
+  const [open, setOpen] = useState(false)
+  const main = useRef<HTMLElement>(null)
+  const title = es.pages[page]
+
+  useEffect(() => {
+    main.current?.scrollTo?.(0,0)
+    document.title = `${title} · ELA · bitsxLaMarató`
+  }, [title])
+
+  useEffect(() => {
+    function navigate() {
+      setPage(currentPage())
+      setOpen(false)
+      main.current?.focus()
+    }
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [])
+
+  return (
+    <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto]">
+      <header className="flex items-center justify-between gap-2 border-b border-border bg-white px-4 py-3 md:px-7">
+        <Button className="sr-only focus:not-sr-only focus:absolute focus:z-10" onClick={() => {
+          setOpen(false)
+          requestAnimationFrame(() => main.current?.focus())
+        }}>
+          {es.skip}
+        </Button>
+        <div className="flex items-center gap-2 text-xl font-bold text-primary">
+          <Activity aria-hidden /> ELA
+          <span className="hidden text-sm font-medium text-slate-600 sm:inline">bitsxLaMarató</span>
+        </div>
+        <Button variant="ghost" className="md:hidden" aria-expanded={open} aria-controls="sections"
+          onClick={() => setOpen(!open)}>
+          <Menu size={18} aria-hidden />{es.nav}
+        </Button>
+        <span className="badge">{s.demo ? es.general.synthetic : es.general.model + ' ' + s.model.version}</span>
+      </header>
+      <div className="grid min-h-0 md:grid-cols-[17rem_minmax(0,1fr)]">
+        <nav id="sections" aria-label={es.nav}
+          className={`${open ? 'block' : 'hidden'} overflow-y-auto border-r border-border bg-white p-4 md:block`}>
+          {(Object.keys(pages) as Page[]).map(key => {
+            const Icon = pages[key]
+            return (
+              <Button key={key} asChild variant={page === key ? 'default' : 'ghost'}
+                className="mb-1 flex justify-start">
+                <a href={`#${key}`} aria-current={page === key ? 'page' : undefined}
+                  onClick={() => setOpen(false)}>
+                  <Icon aria-hidden size={19} />{es.pages[key]}
+                </a>
+              </Button>
+            )
+          })}
+        </nav>
+        <main ref={main} tabIndex={-1} className={`${open ? 'hidden' : ''} min-w-0 overflow-auto p-4 focus-visible:-outline-offset-4 md:block md:p-8`}>
+          <div className="stack mx-auto max-w-5xl">
+            <h1>{title}</h1>
+            <Banner s={s}/>
+            <Screen page={page} s={s}/>
+          </div>
+        </main>
+      </div>
+      <footer className="max-h-[35dvh] overflow-auto border-t border-border bg-white px-5 py-3 text-center text-sm text-slate-700">
+        {es.footer}
+        <p className="mt-1 break-all text-xs">{es.general.model} {s.model.version} · SHA-256 {s.model.sha256}</p>
+      </footer>
+    </div>
+  )
+}
