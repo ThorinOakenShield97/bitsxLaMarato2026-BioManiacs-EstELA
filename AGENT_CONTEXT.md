@@ -127,3 +127,21 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
   ALSFRS posterior a la inserción); retraso mediano de 20 días respecto al evento adverso
   (P25 8, P75 42); 16 se detectan antes y 169 después. La etiqueta llega algo tarde pero es
   sensible: el evento se sitúa entre dos visitas (censura por intervalos).
+6. vni_basal = NaN cuando no es observable (primera visita sin R_3), con vni_basal_observada (0/1).
+7. Inicio bulbar desconocido = categoría propia "desconocido" (inicio_bulbar: bulbar / no_bulbar /
+   desconocido), no NaN.
+8. Persona-mes (src/02): mes k = [30.44·k, 30.44·(k+1)). Covariables: en el mes basal, la visita
+   basal; para k >= 1, la última visita con Delta ESTRICTAMENTE < 30.44·k (nunca la visita del
+   evento). covariables_antiguas = visita usada > 90 días antes del inicio del intervalo.
+9. Modelo (src/03): MNLogit con variables en unidades clínicas (sin estandarizar); OR por 1 punto
+   de bulbar/respiratoria, 10 % de capacidad vital, 5 % de pérdida de peso, 10 años de edad,
+   0,5 puntos/mes de ΔFS y 1 unidad/mes en las pendientes. Partición 80/20 por paciente
+   (semilla 42); imputación con medianas de train + indicador. Resultado principal con
+   landmark = primera visita; landmark = todas las visitas solo como complemento (varias filas
+   por paciente).
+- Limitaciones a declarar: (a) covariables congeladas en el landmark: la predicción a varios
+  meses no usa la evolución posterior; en test el modelo está bien calibrado mes a mes con
+  covariables actualizadas, pero con covariables congeladas infraestima el riesgo a 6–12 meses
+  (p. ej. solo VNI a 12 meses: 15 % predicho frente a 25 % observado); (b) el mes de la censura
+  se observa solo en parte y entra con y = 0; (c) el evento se fecha en la visita en que se
+  detecta (retraso mediano ~20 días según la validación de la etiqueta).
