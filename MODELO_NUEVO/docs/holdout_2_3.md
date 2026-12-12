@@ -19,6 +19,14 @@ tercios de los pacientes PRO-ACT y se evalúa en el tercio reservado?
    seguimiento libre de evento hasta H. Censurados antes de H: excluidos del análisis de esa causa.
 6. Calcular IC95% percentil con bootstrap de pacientes (1.000 réplicas) y reportar casos,
    controles y n evaluable junto a cada AUC.
+7. Calibrar comparando riesgo medio predicho con incidencia acumulada de Aalen–Johansen, además
+   del ICI por deciles; calcular Brier IPCW por causa con la curva de censura ajustada solo en
+   entrenamiento.
+8. Para la matriz/F1 multiclase, usar cinco clases mutuamente excluyentes (sin evento, gastrostomía,
+   VNI, ambos, muerte) y asignar la clase con mayor probabilidad entre supervivencia y CIF. Esta
+   regla argmax queda fijada antes de evaluar test; F1 por clase y macro-F1 de los cuatro eventos,
+   con IC95% bootstrap por paciente. Los censurados antes de H se excluyen, no se etiquetan como
+   ausencia del evento; se muestran también sus números.
 
 La forma del horizonte permanece fijada a la forma cuadrática seleccionada en el modelo final; no
 se vuelve a seleccionar con el conjunto de validación. Tampoco se recalibra sobre test.
@@ -38,8 +46,9 @@ ningún dato de paciente.
 
 Con PRO-ACT y semilla 42 se incluyeron 5.152 pacientes (3.434 train; 1.718 test). El AUC de
 respiración antes o a la vez fue 0,705 (IC95% 0,664–0,743; 195 casos) a 6 meses y 0,713
-(0,680–0,745; 354 casos) a 12 meses. La tabla completa por desenlace, con casos, controles e
-intervalos, está en `results/holdout_2_3_auc.md`; JSON agregado en el archivo compañero.
+(0,680–0,745; 354 casos) a 12 meses. Se añadieron Aalen–Johansen/ICI, Brier IPCW, matriz de
+confusión IPCW y F1. Las cifras actualizadas, con tamaños e intervalos, están en
+`results/holdout_2_3_auc.md`; JSON agregado en el archivo compañero.
 
 La preparación se ejecutó dentro de `MODELO_NUEVO/`. Los Parquet intermedios contienen datos por
 paciente, están ignorados por Git y no deben añadirse al repositorio.

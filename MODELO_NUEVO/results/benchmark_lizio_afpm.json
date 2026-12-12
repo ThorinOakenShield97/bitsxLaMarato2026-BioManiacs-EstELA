@@ -1,0 +1,93 @@
+{
+  "benchmark": "logística binaria tipo AF-PM; proxy PRO-ACT de gastrostomía dentro de 6 meses",
+  "predictores": [
+    "edad",
+    "bulbar",
+    "fvc"
+  ],
+  "imputacion": {
+    "medianas": {
+      "edad": 57.0,
+      "bulbar": 11.0,
+      "fvc": 86.0
+    },
+    "indicadores": [
+      "edad_ausente",
+      "fvc_ausente"
+    ]
+  },
+  "postura_fvc": "PRO-ACT no permite identificar de forma fiable FVC sentada; se usan FVC disponibles y se marca ausencia",
+  "semilla_split": 42,
+  "n_cohorte": 5152,
+  "n_train": 3434,
+  "n_test": 1718,
+  "casos_train_conocidos": 251,
+  "n_train_outcome_conocido": 2770,
+  "casos_test": 131,
+  "n_test_outcome_conocido": 1384,
+  "n_censurados_test_antes_6m": 334,
+  "n_fvc_test_disponible": 538,
+  "tune_threshold": {
+    "n": 555,
+    "casos": 37,
+    "metodo": "Youden en subgrupo de entrenamiento (80/20 del train)",
+    "umbral": 0.08530038893006628
+  },
+  "umbral_no_importado_de_lizio": true,
+  "roc_auc": 0.8325574271979085,
+  "roc_auc_complete_case": 0.8331424428699366,
+  "ic95_auc_bootstrap": [
+    0.7920190009064859,
+    0.8714561336422386
+  ],
+  "threshold_test_metrics": {
+    "matriz_cruda": [
+      [
+        969,
+        284
+      ],
+      [
+        28,
+        103
+      ]
+    ],
+    "matriz_ipcw": [
+      [
+        1213.200407860026,
+        355.1080317595383
+      ],
+      [
+        30.492498955106047,
+        111.86086391754775
+      ]
+    ],
+    "n_tn_fp_fn_tp": [
+      969,
+      284,
+      28,
+      103
+    ],
+    "precision_ipcw": 0.23954671275343514,
+    "sensibilidad_ipcw": 0.7857971294827507,
+    "especificidad_ipcw": 0.7735725812674454,
+    "f1_ipcw": 0.3671648699779655,
+    "predichos_positivos": 387
+  },
+  "ic95_f1_ipcw_bootstrap": [
+    0.3151278955077558,
+    0.4203796871064183
+  ],
+  "brier_ipcw": 0.06283206603753844,
+  "brier_complete_case": 0.06930980824328217,
+  "risk_mean_predicted": 0.08980929099311943,
+  "risk_observed_ipcw": 0.08285993182343061,
+  "coefficients": {
+    "const": 3.193298366904441,
+    "edad": 0.016882916680060762,
+    "edad_ausente": -0.010654982673748226,
+    "bulbar": -0.49856290065335734,
+    "fvc": -0.020938813068746016,
+    "fvc_ausente": -0.03733347111922667
+  },
+  "auc_bootstrap_replicas_validas": 1000
+}

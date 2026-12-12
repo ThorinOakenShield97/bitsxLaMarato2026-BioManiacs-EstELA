@@ -9,6 +9,7 @@ El análisis solicitado se ejecuta desde la raíz del repositorio:
 
 ```bash
 python3 MODELO_NUEVO/src/13_holdout_2_3.py
+python3 MODELO_NUEVO/src/14_benchmark_peg_binario.py
 ```
 
 El script divide pacientes por `subject_id` (semilla 42), entrena con 2/3 y reserva 1/3. Evalúa
@@ -16,6 +17,9 @@ ROC AUC acumulativa a 6 y 12 meses en la primera visita de cada paciente de test
 controles, n evaluable e IC95% bootstrap por paciente en `results/holdout_2_3_auc.md/.json`.
 Excluye del AUC a quienes se censuran antes del horizonte y considera los eventos competitivos
 como controles para cada causa.
+
+El benchmark binario inspirado en Lizio se ejecuta con el mismo split mediante
+`src/14_benchmark_peg_binario.py`; su informe agregado es `results/benchmark_lizio_afpm.md`.
 
 Para regenerar la preparación y el análisis (ajusta `PROACT_DATA_DIR` a la ubicación local de los
 CSV):
@@ -30,7 +34,8 @@ PROACT_DATA_DIR=/ruta/a/PRO-ACT/ .venv/bin/python MODELO_NUEVO/src/01_preparar_d
 
 PRO-ACT aportó 5.152 pacientes: 3.434 para entrenamiento y 1.718 para test. En la primera visita
 del test, el AUC de respiración antes o a la vez fue **0,705 (IC95% 0,664–0,743)** a 6 meses y
-**0,713 (0,680–0,745)** a 12 meses. Los AUC de cada desenlace están en
+**0,713 (0,680–0,745)** a 12 meses. La evaluación incluye Aalen–Johansen/ICI, Brier IPCW y
+matriz de confusión/F1 IPCW con regla argmax predefinida. Los resultados completos están en
 [`results/holdout_2_3_auc.md`](results/holdout_2_3_auc.md); el detalle metodológico está en
 [`docs/holdout_2_3.md`](docs/holdout_2_3.md).
 
@@ -38,6 +43,11 @@ El holdout ofrece una sola estimación sensible a la partición; por eso guarda 
 presenta como validación externa. Esta rama implementa el holdout solicitado, sin afirmar que la
 validación cruzada sea intrínsecamente inválida. Los Parquet generados permanecen localmente en
 `data/processed/` y están ignorados por Git.
+
+El benchmark binario dio ROC AUC temporal IPCW **0,833** (IC95% 0,792–0,871), F1 IPCW **0,367**
+(IC95% 0,315–0,420) con corte Youden 0,085 elegido dentro del entrenamiento; Brier IPCW 0,0628.
+Es exploratorio: usa la detección de gastrostomía por ALSFRS-R como proxy de PEG y PRO-ACT no
+permite confirmar la postura sentada de FVC usada por AF-PM.
 
 Modelo final del equipo para el Reto 1 ELA de bitsxLaMarató 2026. Predice de forma dinámica,
 actualizándose en cada visita, la gastrostomía, la ventilación no invasiva (VNI) y la muerte como

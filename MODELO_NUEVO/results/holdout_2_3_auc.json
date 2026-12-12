@@ -7,6 +7,8 @@
   "forma_horizonte": "cuadratico",
   "landmark_evaluado": "primera visita de cada paciente del conjunto de validación",
   "definicion_auc": "ROC AUC acumulativa a H meses; casos = evento objetivo antes o en H; controles = otro evento competitivo antes/en H o seguimiento sin evento hasta H; censurados antes de H excluidos",
+  "regla_clasificacion": "argmax entre supervivencia sin evento y las CIF de los cuatro primeros eventos; fijada antes de evaluar test",
+  "metodo_censura": "Kaplan-Meier de la censura estimado en la primera visita de train; IPCW evaluado en test; censurados antes de H excluidos de matrices/F1 y peso cero en Brier",
   "resultados": [
     {
       "horizonte_meses": 6,
@@ -147,6 +149,366 @@
         0.7450659925024785
       ],
       "replicas_bootstrap_validas": 1000
+    }
+  ],
+  "calibracion": [
+    {
+      "horizonte_meses": 6,
+      "desenlace": "solo_gastrostomia",
+      "predicho_medio": 0.05761525165118874,
+      "observado_aalen_johansen": 0.059338726942839454,
+      "error_calibracion_deciles_ici": 0.014354303327044704
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "solo_vni",
+      "predicho_medio": 0.12261464632965426,
+      "observado_aalen_johansen": 0.0980112313824558,
+      "error_calibracion_deciles_ici": 0.03111215578687665
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "ambos",
+      "predicho_medio": 0.017385533415534973,
+      "observado_aalen_johansen": 0.009946731355953085,
+      "error_calibracion_deciles_ici": 0.008488231003828879
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "muerte",
+      "predicho_medio": 0.012129697537576423,
+      "observado_aalen_johansen": 0.011558749814953827,
+      "error_calibracion_deciles_ici": 0.006832343540841184
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "respiracion_antes_o_a_la_vez",
+      "predicho_medio": 0.14000017974518922,
+      "observado_aalen_johansen": 0.10795796273840882,
+      "error_calibracion_deciles_ici": 0.030899259511093912
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "solo_gastrostomia",
+      "predicho_medio": 0.12457289877169608,
+      "observado_aalen_johansen": 0.1285484899774599,
+      "error_calibracion_deciles_ici": 0.028475773047724428
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "solo_vni",
+      "predicho_medio": 0.25182418875084384,
+      "observado_aalen_johansen": 0.22949783193881326,
+      "error_calibracion_deciles_ici": 0.03908339212579419
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "ambos",
+      "predicho_medio": 0.03677725820615268,
+      "observado_aalen_johansen": 0.0267304389643559,
+      "error_calibracion_deciles_ici": 0.019202859489986245
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "muerte",
+      "predicho_medio": 0.02957220614150911,
+      "observado_aalen_johansen": 0.02662593977857976,
+      "error_calibracion_deciles_ici": 0.010425442558752463
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "respiracion_antes_o_a_la_vez",
+      "predicho_medio": 0.2886014469569965,
+      "observado_aalen_johansen": 0.25622827090316935,
+      "error_calibracion_deciles_ici": 0.03164922435031054
+    }
+  ],
+  "brier_ipcw": [
+    {
+      "horizonte_meses": 6,
+      "desenlace": "solo_gastrostomia",
+      "brier_ipcw": 0.04894887042108073,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 263
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "solo_vni",
+      "brier_ipcw": 0.09307411736120237,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 263
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "ambos",
+      "brier_ipcw": 0.01011762787763897,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 263
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "muerte",
+      "brier_ipcw": 0.011509799892382393,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 263
+    },
+    {
+      "horizonte_meses": 6,
+      "desenlace": "respiracion_antes_o_a_la_vez",
+      "brier_ipcw": 0.10062855821820081,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 263
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "solo_gastrostomia",
+      "brier_ipcw": 0.08905814792828133,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 639
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "solo_vni",
+      "brier_ipcw": 0.16547238881133564,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 639
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "ambos",
+      "brier_ipcw": 0.02623536672706044,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 639
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "muerte",
+      "brier_ipcw": 0.02686218977350813,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 639
+    },
+    {
+      "horizonte_meses": 12,
+      "desenlace": "respiracion_antes_o_a_la_vez",
+      "brier_ipcw": 0.17656154980121494,
+      "n_test": 1718,
+      "censurados_antes_del_horizonte": 639
+    }
+  ],
+  "clasificacion": [
+    {
+      "horizonte_meses": 6,
+      "regla": "argmax CIF y supervivencia; regla fijada antes de evaluar test",
+      "n_test": 1718,
+      "n_clasificables": 1455,
+      "censurados_antes_del_horizonte": 263,
+      "clases": [
+        {
+          "clase": "sin_evento",
+          "precision_ipcw": 0.8259718470033621,
+          "recall_ipcw": 0.9797891036906854,
+          "f1_ipcw": 0.896329290250868,
+          "ic95_bootstrap_paciente": [
+            0.883975236508021,
+            0.908030791829757
+          ],
+          "soporte_ipcw": 1432.6374513071048
+        },
+        {
+          "clase": "solo_gastrostomia",
+          "precision_ipcw": 0.45176373496867656,
+          "recall_ipcw": 0.15977355471522947,
+          "f1_ipcw": 0.2360604955576231,
+          "ic95_bootstrap_paciente": [
+            0.14708471575770202,
+            0.32932355854373835
+          ],
+          "soporte_ipcw": 109.68664970677473
+        },
+        {
+          "clase": "solo_vni",
+          "precision_ipcw": 0.49400153324806984,
+          "recall_ipcw": 0.07490577070298592,
+          "f1_ipcw": 0.13008644930171923,
+          "ic95_bootstrap_paciente": [
+            0.07413880898480597,
+            0.1889989940788918
+          ],
+          "soporte_ipcw": 191.24909294570824
+        },
+        {
+          "clase": "ambos",
+          "precision_ipcw": 0.0,
+          "recall_ipcw": 0.0,
+          "f1_ipcw": 0.0,
+          "ic95_bootstrap_paciente": [
+            0.0,
+            0.0
+          ],
+          "soporte_ipcw": 16.800118106454203
+        },
+        {
+          "clase": "muerte",
+          "precision_ipcw": 1.0,
+          "recall_ipcw": 0.049522519222301796,
+          "f1_ipcw": 0.09437152288832844,
+          "ic95_bootstrap_paciente": [
+            0.0,
+            0.2852266356066878
+          ],
+          "soporte_ipcw": 20.376782623650172
+        }
+      ],
+      "matriz_confusion_ipcw": [
+        [
+          1403.6825643298962,
+          15.106897553326258,
+          11.330173164994694,
+          2.5178162588877098,
+          0.0
+        ],
+        [
+          89.89712225059328,
+          17.52502592845558,
+          2.2645015277258715,
+          0.0,
+          0.0
+        ],
+        [
+          174.88538980244223,
+          2.0380424399207593,
+          14.325660703345262,
+          0.0,
+          0.0
+        ],
+        [
+          14.71212073476394,
+          2.0879973716902613,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          16.25429007218495,
+          2.0344951797749613,
+          1.0788877625218805,
+          0.0,
+          1.0091096091683809
+        ]
+      ],
+      "macro_f1_eventos_ipcw": 0.11512961693691769,
+      "ic95_macro_f1_eventos": [
+        0.06893819212144514,
+        0.16696113264153184
+      ],
+      "f1_ponderado_5_clases_ipcw": 0.754939673448528
+    },
+    {
+      "horizonte_meses": 12,
+      "regla": "argmax CIF y supervivencia; regla fijada antes de evaluar test",
+      "n_test": 1718,
+      "n_clasificables": 1079,
+      "censurados_antes_del_horizonte": 639,
+      "clases": [
+        {
+          "clase": "sin_evento",
+          "precision_ipcw": 0.7071017883291938,
+          "recall_ipcw": 0.9215686274509803,
+          "f1_ipcw": 0.8002144795225686,
+          "ic95_bootstrap_paciente": [
+            0.7775099809597198,
+            0.8220089495986217
+          ],
+          "soporte_ipcw": 1176.6207945371068
+        },
+        {
+          "clase": "solo_gastrostomia",
+          "precision_ipcw": 0.4955534496703193,
+          "recall_ipcw": 0.3361003289009321,
+          "f1_ipcw": 0.4005409022690234,
+          "ic95_bootstrap_paciente": [
+            0.3263496368146125,
+            0.4666263333190552
+          ],
+          "soporte_ipcw": 221.52980533071428
+        },
+        {
+          "clase": "solo_vni",
+          "precision_ipcw": 0.4643782067044282,
+          "recall_ipcw": 0.23283410102489616,
+          "f1_ipcw": 0.31015827200673884,
+          "ic95_bootstrap_paciente": [
+            0.25829768814668425,
+            0.36416404931409024
+          ],
+          "soporte_ipcw": 396.6204972190592
+        },
+        {
+          "clase": "ambos",
+          "precision_ipcw": 0.0,
+          "recall_ipcw": 0.0,
+          "f1_ipcw": 0.0,
+          "ic95_bootstrap_paciente": [
+            0.0,
+            0.0
+          ],
+          "soporte_ipcw": 44.71624008126108
+        },
+        {
+          "clase": "muerte",
+          "precision_ipcw": 0.4189955179496342,
+          "recall_ipcw": 0.021004158704225152,
+          "f1_ipcw": 0.04000297646716892,
+          "ic95_bootstrap_paciente": [
+            0.0,
+            0.13424340194943502
+          ],
+          "soporte_ipcw": 48.04332434249749
+        }
+      ],
+      "matriz_confusion_ipcw": [
+        [
+          1084.3368106518435,
+          41.527792748368476,
+          50.756191136894806,
+          0.0,
+          0.0
+        ],
+        [
+          109.69943831902711,
+          74.45624043301254,
+          36.11521844923078,
+          1.2589081294438549,
+          0.0
+        ],
+        [
+          280.02708992717345,
+          21.588429935312515,
+          92.34677691804697,
+          1.2589081294438549,
+          1.3992923090824056
+        ],
+        [
+          28.03768522976002,
+          7.8431143846885405,
+          8.835440466812512,
+          0.0,
+          0.0
+        ],
+        [
+          31.39362763091367,
+          4.833079797939773,
+          10.807507304475667,
+          0.0,
+          1.0091096091683809
+        ]
+      ],
+      "macro_f1_eventos_ipcw": 0.18767553768573278,
+      "ic95_macro_f1_eventos": [
+        0.15866339196797427,
+        0.2188381737186848
+      ],
+      "f1_ponderado_5_clases_ipcw": 0.6120259513617817
     }
   ]
 }
