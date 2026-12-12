@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { CircleHelp, Plus } from 'lucide-react'
 import i18n from '@/i18n'
 import type { Session } from '@/state/session'
 import { Banner, Screen } from './portal'
@@ -18,6 +18,7 @@ export function Shell({ s }: { s: Session }) {
   const [page, setPage] = useState(requestedPage)
   const main = useRef<HTMLElement>(null)
   const title = text.pages[page]
+  const isHelp = page === 'ayuda'
   const language = i18n.language.startsWith('ca') ? 'ca' : 'es'
   const resultsAvailable = Boolean(s.current?.aplica)
   const activeStep = page === 'familia' ? 1 : page === 'formulario' ? 0 : 2
@@ -37,14 +38,6 @@ export function Shell({ s }: { s: Session }) {
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
 
-  function go(next: Page) {
-    if (next === page) {
-      requestAnimationFrame(() => main.current?.focus())
-      return
-    }
-    window.location.hash = next
-  }
-
   return <div className="portal-app">
     <div className="prototype-banner"><span className="status-dot" aria-hidden="true"/>{text.general.prototype}</div>
     <header className="topbar">
@@ -55,6 +48,9 @@ export function Shell({ s }: { s: Session }) {
       </a>
       <div className="top-actions">
         <span className="privacy-label"><span aria-hidden="true">●</span>{text.general.localCalculation}</span>
+        <a className="help-link" href="#ayuda" aria-current={isHelp ? 'page' : undefined}>
+          <CircleHelp size={17} aria-hidden="true"/>{text.general.helpLink}
+        </a>
         <label className="language-picker">
           <span className="sr-only">{text.language}</span>
           <select aria-label={text.language} value={language}
@@ -67,7 +63,7 @@ export function Shell({ s }: { s: Session }) {
 
     <main ref={main} tabIndex={-1} className="portal-main">
       <div className="portal-shell">
-        <section className="portal-intro">
+        {!isHelp && <section className="portal-intro">
           <div className="intro-copy">
             <p className="eyebrow">{text.general.heroEyebrow}</p>
             <h1>{text.general.heroTitle}</h1>
@@ -77,22 +73,28 @@ export function Shell({ s }: { s: Session }) {
             <span className="note-icon" aria-hidden="true">i</span>
             <p>{text.general.scope}</p>
           </aside>
-        </section>
+        </section>}
 
-        <nav className="step-nav" aria-label={text.general.stepsLabel}>
-          {corePages.map((key, index) => <button key={key} type="button"
-            className={`step${activeStep === index ? ' active' : ''}`}
-            aria-current={activeStep === index ? 'step' : undefined}
-            disabled={index > 0 && !resultsAvailable}
-            onClick={() => go(key)}>
-            <span>{index + 1}</span><span>{text.general.steps[index]}</span>
-          </button>)}
-        </nav>
+        {!isHelp && <nav className="step-nav" aria-label={text.general.stepsLabel}>
+          {corePages.map((key, index) => {
+            const disabled = index > 0 && !resultsAvailable
+            return <a key={key} className={`step${activeStep === index ? ' active' : ''}`}
+              href={disabled ? undefined : `#${key}`}
+              aria-current={activeStep === index ? 'step' : undefined}
+              aria-disabled={disabled || undefined}
+              onClick={() => key === page && requestAnimationFrame(() => main.current?.focus())}>
+              <span>{index + 1}</span><span>{text.general.steps[index]}</span>
+            </a>
+          })}
+        </nav>}
 
         <section className="portal-page" aria-labelledby="page-title">
           <div className="section-heading">
-            <div><p className="eyebrow">{text.general.stepLabels[activeStep]}</p>
-              <h2 id="page-title">{page === 'formulario' ? text.general.visitDataTitle : title}</h2></div>
+            <div><p className="eyebrow">{isHelp ? text.general.helpEyebrow : text.general.stepLabels[activeStep]}</p>
+              {isHelp
+                ? <h1 id="page-title" className="help-page-title">{title}</h1>
+                : <h2 id="page-title">{page === 'formulario' ? text.general.visitDataTitle : title}</h2>}
+            </div>
             {page === 'formulario' && <p className="section-explainer">{text.general.formHint}</p>}
           </div>
           <Banner s={s}/>
@@ -107,7 +109,7 @@ export function Shell({ s }: { s: Session }) {
               <summary>{text.general.moreTools}</summary>
               <CenterPicker s={s}/>
               <nav aria-label={text.nav} className="portal-tools-links">
-                {(Object.keys(pages) as Page[]).filter(key => !corePages.includes(key)).map(key => {
+                {(Object.keys(pages) as Page[]).filter(key => !corePages.includes(key) && key !== 'ayuda').map(key => {
                   if (key === 'decision' && !s.research) return null
                   const Icon = pages[key]
                   return <a key={key} href={`#${key}`} aria-current={page === key ? 'page' : undefined}>

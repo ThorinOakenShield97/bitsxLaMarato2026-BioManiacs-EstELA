@@ -35,7 +35,30 @@ function Demonstration({ s }: { s: Session }) {
   </>
 }
 
+function Help() {
+  return <div className="help-content">
+    <section className="card help-overview">
+      <h2>{text.general.helpStepsTitle}</h2>
+      <p className="help-lead">{text.general.helpIntro}</p>
+      <ol className="help-steps">
+        {text.general.helpSteps.map((step, index) => <li key={step}>
+          <span aria-hidden="true">{index + 1}</span><p>{step}</p>
+        </li>)}
+      </ol>
+    </section>
+    <section className="card faq-card" aria-labelledby="faq-title">
+      <h2 id="faq-title">{text.general.faqTitle}</h2>
+      <div className="faq-list">
+        {text.general.faqs.map(item => <details className="faq-item" key={item.q}>
+          <summary>{item.q}</summary><p>{item.a}</p>
+        </details>)}
+      </div>
+    </section>
+  </div>
+}
+
 export function Screen({ page, s }: { page: Page; s: Session }) {
+  if (page === 'ayuda') return <Help/>
   if (page === 'inicio') return <>
     <section className="card">
       <h2>{text.general.intro}</h2><p>{text.general.purpose}</p><Actions/>
