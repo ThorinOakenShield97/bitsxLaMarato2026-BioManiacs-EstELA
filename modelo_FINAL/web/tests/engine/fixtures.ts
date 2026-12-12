@@ -1,11 +1,13 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { loadModel, type Patient, type DerivedFeatures } from '@/engine'
 
-export const raw = readFileSync('model/modelo_web.json', 'utf8')
-export const model = await loadModel(raw)
+export const raw = readFileSync('model/modelo_web.json')
+export const checksum = readFileSync('model/modelo_web.json.sha256', 'ascii')
+export const model = await loadModel(raw, checksum)
 
 interface Golden {
   id: string
+  descripcion: string
   sintetico: boolean
   entrada: Patient
   visitas: Array<{

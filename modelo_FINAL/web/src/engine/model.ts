@@ -21,10 +21,16 @@ const variable = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('horizonte'), nombre: z.enum(['s', 's2']) }),
 ])
 
+const warningCodes = z.enum([
+  'no_aplica', 'sin_dfs', 'fuera_rango', 'dato_antiguo', 'pendiente_no_calculable',
+  'autoinforme', 'inicio_no_plausible', 'peso_salto_descartado',
+])
+
 const schema = z.object({
   version: z.string().min(1),
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
-  categorias: z.tuple([z.literal('sin_evento'), ...causes.map(c => z.literal(c))]),
+  categorias: z.array(z.enum(['sin_evento', ...causes])).refine(values =>
+    values.join() === ['sin_evento', ...causes].join()),
   categoria_referencia: z.literal('sin_evento'),
   variables: z.array(variable),
   indicadores_ausente: z.array(z.string()),
@@ -38,7 +44,10 @@ const schema = z.object({
     inicio: z.enum(['bulbar', 'no_bulbar', 'desconocido']), indicadores: z.number(),
   }),
   parametros: parameters,
-  avisos: z.array(z.object({ codigo: z.string(), texto: z.object({ es: z.string(), ca: z.string() }) })),
+  avisos: z.array(z.object({
+    codigo: warningCodes, texto: z.object({ es: z.string().min(1), ca: z.string().min(1) }),
+  })).refine(list => list.length === warningCodes.options.length &&
+    new Set(list.map(a => a.codigo)).size === warningCodes.options.length),
 }).refine(m => {
   const months = m.horizonte.valores_s
   return months.length === m.parametros.tiempo.horizonte_max_meses && months.every((s, i) => s === i + 1)
@@ -58,12 +67,12 @@ export type Model = z.infer<typeof schema>
 export type Variable = Model['variables'][number]
 
 /** Verifica los bytes originales antes de decodificar. El hash interno identifica el modelo. */
-export async function loadModel(bytes: Uint8Array, checksum: string): Promise<Model> {
-  const match = /^([a-f0-9]{64})(?:\s+\*?modelo_web\.json)?$/i.exec(checksum.trim())
+export async function loadModel(bytes: Uint8Array | ArrayBuffer, checksum: string): Promise<Model> {
+  const match = /^([a-f0-9]{64}) {2}modelo_web\.json\n$/.exec(checksum)
   if (!match) throw new Error('Formato SHA-256 incorrecto')
   const original = new Uint8Array(bytes)
   const digest = await crypto.subtle.digest('SHA-256', original)
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
-  if (hash !== match[1].toLowerCase()) throw new Error('SHA-256 del archivo incorrecto')
+  if (hash !== match[1]) throw new Error('SHA-256 del archivo incorrecto')
   return schema.parse(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(original)))
 }
