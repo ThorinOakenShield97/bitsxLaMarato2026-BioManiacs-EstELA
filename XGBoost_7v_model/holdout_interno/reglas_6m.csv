@@ -1,0 +1,5 @@
+analisis,regla,f1_macro_ipcw,alertas_con_evento,eventos_sin_alerta,falsas_alertas,sin_evento_sin_alerta,tipo_evento_correcto
+primera,argmax,0.2394371,31,288,21,1060,26
+primera,umbrales,0.3262157,141,178,142,939,104
+dinamica,argmax,0.2843783,622,1918,180,5360,397
+dinamica,umbrales,0.3639882,1464,1076,943,4597,896
