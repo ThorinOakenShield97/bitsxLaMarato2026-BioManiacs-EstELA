@@ -18,8 +18,8 @@ function Scenario({ s, patient, v }: { s: Session; patient: Patient; v: Valid })
   const a = p.alsfrs
   const vc = p.capacidad_vital
   const t = text.profiles
-  function slider(name: string, value: number, min: number, max: number, update: (x: number) => void, step = '1') {
-    return <label key={name} className="field">{name} · {value}
+  function slider(name: string, value: number, original: number, min: number, max: number, update: (x: number) => void, step = '1') {
+    return <label key={name} className="field">{name} · {value} ({t.before} · {original})
       <input type="range" min={min} max={max} step={step} value={value} onChange={e => update(+e.target.value)}/>
     </label>
   }
@@ -28,13 +28,13 @@ function Scenario({ s, patient, v }: { s: Session; patient: Patient; v: Valid })
       <div className="between"><h2>{t.other}</h2><Button variant="ghost" onClick={() => set({})}>{text.general.reset}</Button></div>
       <p className="muted">{t.help}</p>
       <div className="columns">
-        {draft.vc != null && slider(text.form.vc, draft.vc, vc.intento_min_pct, vc.intento_max_pct, x => set({...changes,vc:x}), 'any')}
+        {draft.vc != null && slider(text.form.vc, draft.vc, base.vc!, vc.intento_min_pct, vc.intento_max_pct, x => set({...changes,vc:x}), 'any')}
         {draft.items ? scale.items.filter(i => [...a.items_bulbar,...a.items_respiratoria].some(q => q === i.codigo))
-          .map(i => slider(i.titulo, draft.items![i.codigo as Item]!, a.item_min, a.item_max,
+          .map(i => slider(i.titulo, draft.items![i.codigo as Item]!, base.items![i.codigo as Item]!, a.item_min, a.item_max,
             x => set({...changes, items:{...draft.items, [i.codigo]: x}}))) :
           (['bulbar','respiratoria'] as const).map(k => {
             const count = a[k === 'bulbar' ? 'items_bulbar' : 'items_respiratoria'].length
-            return slider(text.form[k], draft[k]!, a.item_min * count, a.item_max * count,
+            return slider(text.form[k], draft[k]!, base[k]!, a.item_min * count, a.item_max * count,
               x => set({...changes, [k]: x, total: draft.total! + x - draft[k]!}))
           })}
       </div>

@@ -16,6 +16,7 @@ export function Report({ s }: { s: Session }) {
   const quality = s.quality[s.index]
   const { general:g, report:t, form:f } = text
   const values = [
+    ...(!s.demo && s.rows[0].start ? [[f.start,s.rows[0].start.split('-').reverse().join('/')]] : []),
     [f.age,patient.edad],[f.sex,patient.sexo && f[patient.sexo]],
     [f.onset,patient.inicio && f[patient.inicio === 'limb and bulbar' ? 'bulbar' : patient.inicio]],
     [t.days,v.dia],[t.source,visit.autoinforme ? f.autoinforme : t.clinical],

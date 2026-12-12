@@ -39,7 +39,7 @@ export function Decision() {
       <Grid headers={[t.pt,...strategies,t.observed,t.share]}
         rows={[[percent(row.pt),row.modelo,row.todos,0,row.regla,row.eventos_grupo,percent(row.prop_grupo)]]}/>
       <h2>{t.per}</h2>
-      {breakdown.length < d.por_cada_100.length && <p className="muted">{t.available}</p>}
+      {!breakdown.some(r => !r.estrategia.startsWith('Regla')) && <p className="muted">{t.available}</p>}
       <Grid headers={[t.strategy,t.consider,t.with,t.without,t.miss,t.total,text.science.sensitivity,t.observed]}
         rows={breakdown.map(r => [r.estrategia,r.planteados,r.con_evento,r.sin_evento,r.escapan,r.total_eventos,r.sensibilidad == null ? null : percent(r.sensibilidad),r.eventos_obs_grupo])}/>
     </section>

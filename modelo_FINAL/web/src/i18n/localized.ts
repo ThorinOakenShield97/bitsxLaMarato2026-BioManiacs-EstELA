@@ -1,3 +1,4 @@
+import translations from './exports.ca.json'
 import i18n from './index'
 import es from './es.json'
 import ca from './ca.json'
@@ -23,7 +24,6 @@ i18n.on('languageChanged', lang => {
   ({ text, scale, avisos, limitaciones } = resources(lang))
 })
 
-import translations from './exports.ca.json'
 
 // Los valores numéricos y nombres de las demos vienen del fichero original.
 export function exported(value: string) {

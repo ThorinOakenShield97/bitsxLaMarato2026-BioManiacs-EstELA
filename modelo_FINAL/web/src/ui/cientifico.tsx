@@ -137,7 +137,7 @@ function OtherResults({ section }: { section: string }) {
     <p className="notice">{text.science.caution}</p><p>{exported(next.nota)}</p>
     {[next.desde_gastrostomia,next.desde_vni].map((set,i) => <section key={i}><h3>{i ? text.science.afterV : text.science.afterG}</h3>
       <Grid headers={[text.science.group,'n',text.science.other,text.events.muerte,...familyMonths.flatMap(m => [text.science.other + ' · ' + month(m),text.events.muerte + ' · ' + month(m)])]}
-        rows={Object.values(set).map((r,j) => [[text.science.total,text.form.bulbar,text.form.no_bulbar][j],r.n,r.eventos_otro,r.muertes,
+        rows={Object.entries(set).map(([key,r]) => [key === 'todos' ? text.science.total : key === 'inicio_bulbar' ? text.form.bulbar : text.form.no_bulbar,r.n,r.eventos_otro,r.muertes,
           ...familyMonths.flatMap(m => [percent(Reflect.get(r,'otro_tratamiento_' + m + 'm')),percent(Reflect.get(r,'muerte_' + m + 'm'))])])}/>
     </section>)}
   </>
