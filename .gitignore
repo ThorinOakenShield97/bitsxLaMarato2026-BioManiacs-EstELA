@@ -1,5 +1,9 @@
 # Datos y PDFs: NO subir
 data/
+# Datos por paciente en cualquier carpeta (modelo final)
+*.parquet
+*.pkl
+*.npz
 *.pdf
 *.zip
 

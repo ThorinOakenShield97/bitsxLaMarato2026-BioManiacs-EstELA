@@ -275,3 +275,30 @@ Python 3: pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines, matplotl
   Voice signals database of ALS patients with different dysarthria severity and healthy controls.
   Scientific Data. 2024;11:800.
 
+## Modelo final
+Carpeta modelo_FINAL/ (README con el orden de ejecución; detalle en modelo_FINAL/results/modelo_final.md).
+- F1. Núcleo = pipeline de modelo_DAVID_CLAUDE_OPUS (landmark multinomial, MNLogit con EE agrupados),
+  copiado con rutas relativas a cada script. Datos en ../Datasets/.
+- F2. Ablación de variables de zhip para la VNI (bloques y criterio fijados de antemano,
+  src/03b_ablacion.py, mismos folds): R1+R2 por separado, pendiente respiratoria 3 meses, ALSFRS-R
+  total, fuerza de prensión (último valor <= 90 días, 0-120 kg, indicador) e inicio bulbar × bulbar.
+  Se acepta un bloque si el AUC de solo VNI o respiración antes o a la vez mejora >= 0,01 (IC
+  pareado > 0) sin bajar la gastrostomía > 0,005, sin subir el error de calibración > 0,5 pp y sin
+  subgrupos > 5 pp; evaluado en la primera visita (pendiente respiratoria: todas las visitas).
+  Resultado: NINGÚN bloque aceptado (máximo +0,003) → predicciones del modelo final = David.
+  Variables quedan calculadas y seleccionables con MODELO_BLOQUES (BLOQUES_FINAL = []).
+- F3. Respaldo L2 (de Thorin) si MNLogit no converge, indicado en "metodo_ajuste" del JSON; en esta
+  ejecución no se usó. Brier añadido a la comparación con Lizio.
+- F4. Evento siguiente: no se ajustan modelos (muertes con la decisión 7: 69 tras gastrostomía y 83
+  tras VNI, < 100). Solo incidencia acumulada descriptiva (Aalen-Johansen, muerte como riesgo
+  competitivo, no como censura), global y por inicio, en results/evento_siguiente.md y en el JSON
+  ("evento_siguiente", solo agregados); la app la muestra como descriptiva.
+- F5. Retador: zhip discrimina mejor la VNI (+0,02 a +0,04 de AUC) en la misma población; se
+  documenta como precio de la interpretabilidad. Ensemble (media de CIF final + zhip) solo como
+  comparación, pendiente: las OOF de zhip se retiraron del repo (commit 517a98d); se regeneran
+  fuera del repo y se pasan con ZHIP_OOF a src/11_comparacion_ensemble.py.
+- F6. .gitignore: data/, *.parquet, *.pkl, *.npz. Nada por paciente en results/ ni docs/.
+- Hipótesis no probadas (para no seleccionar a posteriori): retraso diagnóstico, creatinina,
+  capacidad vital basal/mínima, meses desde el diagnóstico y no linealidad explicarían la ventaja
+  de zhip en VNI.
+
