@@ -26,7 +26,6 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from lifelines import AalenJohansenFitter
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 RAIZ = Path(__file__).resolve().parent.parent   # carpeta modelo_DAVID_CLAUDE_OPUS/
@@ -99,19 +98,6 @@ def disenar(df, par, mes=None, medias=None):
     return X
 
 
-class ModeloSklearn:
-    """Adaptador para devolver probabilidades en el orden fijo de las 5 categorías."""
-    def __init__(self, modelo, clases):
-        self.modelo = modelo
-        self.clases = np.asarray(clases, dtype=int)
-
-    def predict(self, X):
-        p = self.modelo.predict_proba(X.drop(columns=["const"], errors="ignore"))
-        salida = np.zeros((len(X), 5), dtype=float)
-        salida[:, self.clases] = p
-        return salida
-
-
 # --------------------------------------------------------------------------- #
 # Ajuste
 # --------------------------------------------------------------------------- #
@@ -132,40 +118,11 @@ def ajustar(pm_tr, par):
             print(f"  {etiqueta}: convergió en {res.mle_retvals.get('iterations')} iteraciones")
             return res, medias, etiqueta, list(X.columns)
         print(f"  {etiqueta}: NO convergió")
-    # L2 estabiliza la estimación ante separación o colinealidad. Se mantiene la escala
-    # clínica; el intercepto de sklearn sustituye la columna const de MNLogit.
-    medias = {c: float(pm_tr[c].fillna(par["medianas"][c]).mean()) for c in CONTINUAS}
-    X = disenar(pm_tr, par, medias=medias)
-    # En sklearn 1.8+ `alpha` expresa directamente la fuerza L2 (equivale a 1/C).
-    modelo = LogisticRegression(alpha=0.1, solver="lbfgs", max_iter=3000)
-    modelo.fit(X.drop(columns=["const"]), y)
-    print(f"  scikit-learn LogisticRegression L2 (alpha=0.1): convergió en "
-          f"{modelo.n_iter_.max()} iteraciones")
-    return ModeloSklearn(modelo, modelo.classes_), medias, "scikit-learn LogisticRegression L2 (alpha=0.1; C=10)", list(X.columns)
+    sys.exit("MNLogit no converge: implementar alternativa scikit-learn antes de seguir.")
 
 
 def tabla_or(res, columnas):
     filas = []
-    if isinstance(res, ModeloSklearn):
-        mdl = res.modelo
-        clases = list(map(int, mdl.classes_))
-        base = clases.index(0)
-        vars_modelo = [c for c in columnas if c != "const"]
-        for clase in [c for c in clases if c != 0]:
-            j = clases.index(clase)
-            cat = CATEGORIAS[clase]
-            for var in columnas:
-                if var == "const":
-                    b = float(mdl.intercept_[j] - mdl.intercept_[base])
-                else:
-                    i = vars_modelo.index(var)
-                    b = float(mdl.coef_[j, i] - mdl.coef_[base, i])
-                u, texto = CONTINUAS[var] if var in CONTINUAS else (1, BINARIAS.get(var, ""))
-                filas.append({"desenlace_vs_sin_evento": cat, "variable": var, "unidad": texto,
-                              "OR": np.exp(b * u), "IC95_inf": np.nan, "IC95_sup": np.nan,
-                              "p": np.nan, "coef": b, "ee": np.nan})
-        return pd.DataFrame(filas)
-
     params, bse, pv = res.params, res.bse, res.pvalues
     for j in range(params.shape[1]):
         cat = CATEGORIAS[j + 1]
@@ -385,18 +342,8 @@ def main():
     pd.concat(preds).to_parquet(PROC / "predicciones_test.parquet", index=False)
 
     # JSON para la app (solo parámetros del modelo, ningún dato de paciente)
-    if isinstance(res, ModeloSklearn):
-        mdl = res.modelo
-        vars_modelo = [c for c in columnas if c != "const"]
-        coef = {}
-        for j, clase in enumerate(map(int, mdl.classes_)):
-            coef[CATEGORIAS[clase]] = {"const": float(mdl.intercept_[j]), **{
-                v: float(mdl.coef_[j, i]) for i, v in enumerate(vars_modelo)}}
-    else:
-        coef = {"sin_evento": {v: 0.0 for v in columnas}}
-        coef.update({CATEGORIAS[j + 1]: {v: float(res.params.iloc[i, j])
-                                         for i, v in enumerate(columnas)}
-                     for j in range(res.params.shape[1])})
+    coef = {CATEGORIAS[j + 1]: {v: float(res.params.iloc[i, j]) for i, v in enumerate(columnas)}
+            for j in range(res.params.shape[1])}
     json.dump({
         "modelo": "Regresión logística multinomial en tiempo discreto (persona-mes)",
         "metodo_ajuste": metodo, "dias_por_mes": DIAS_MES,
@@ -404,8 +351,6 @@ def main():
         "variables": columnas, "coeficientes": coef,
         "medianas_imputacion": par["medianas"], "moda_sexo_mujer": par["moda_sexo"],
         "medias_centrado": medias,
-        "regularizacion": ("L2 alpha=0.1 (equivalente a C=10); IC y p no disponibles" if isinstance(res, ModeloSklearn)
-                           else None),
         "indicadores_ausente": [f"{c}_ausente" for c in CON_INDICADOR],
         "tramos_mes_desde_entrada": {t[2]: [t[0], t[1] if t[1] < 10**6 else None] for t in TRAMOS},
         "categoria_referencia_tramo": "mes_0_2",
@@ -436,11 +381,6 @@ def escribir_metricas(resultados, tor, metodo, tr, test_ids, pm):
         return "\n".join(lin)
 
     sig = tor[(tor.p < 0.05) & ~tor.variable.str.endswith("_ausente")]
-    nota_ajuste = (
-        "- MNLogit no convergió; se usó regresión logística multinomial L2 (alpha=0.1; C=10). "
-        "La tabla OR contiene estimaciones puntuales; el ajuste regularizado no aporta IC ni valores p.\n\n"
-        if metodo.startswith("scikit-learn") else ""
-    )
     txt = f"""# Métricas del modelo multinomial (test)
 
 Generado por `src/03_modelo_multinomial.py`.
@@ -471,20 +411,19 @@ independientes: los AUC y la calibración son descriptivos (sin intervalos de co
 
 Gráfico: `results/calibracion_modelo_mensual_test_todas.png`
 
-## Asociaciones con p < 0,05 (OR por unidad clínica; solo disponibles con MNLogit)
+## Asociaciones con p < 0,05 (OR por unidad clínica)
 | Desenlace vs sin evento | Variable | Unidad | OR (IC 95 %) |
 |---|---|---|---|
 """ + "\n".join(f"| {r.desenlace_vs_sin_evento.replace('_', ' ')} | {r.variable} | {r.unidad} | "
                 f"{r.OR:.2f} ({r.IC95_inf:.2f}–{r.IC95_sup:.2f}) |" for r in sig.itertuples()) + """
 
-{nota_ajuste}## Limitaciones
+## Limitaciones
 - Covariables congeladas en el landmark: la predicción a 12 meses no usa información posterior.
 - El mes de la censura se observa solo en parte y entra con y = 0.
 - El evento se fecha en la visita en que se detecta: retraso mediano ~20 días respecto al
   registro de "Gastrostomy tube insertion" (docs/validacion_etiqueta_gastrostomia.md).
 - Gastrostomía y VNI son tratamientos recibidos, no necesidad clínica.
 """
-    txt = txt.replace("{nota_ajuste}", nota_ajuste)
     (RES / "metricas_modelo_mensual.md").write_text(txt, encoding="utf-8")
 
 
