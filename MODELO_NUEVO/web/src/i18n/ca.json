@@ -9,6 +9,7 @@
   "footer": "Prototip de recerca. Entrenat amb pacients d’assaigs clínics (PRO-ACT); validació interna. Suport a la presa de decisions compartida; no substitueix el criteri clínic.",
   "pages": {
     "inicio": "Inici",
+    "ayuda": "Com funciona",
     "formulario": "Formulari clínic",
     "calidad": "Qualitat de les dades",
     "prediccion": "Predicció professional",
@@ -165,9 +166,9 @@
     "frequency": "unes {{n}} de cada 100",
     "rare": "menys d’1 de cada 100",
     "one": "aproximadament 1 de cada 100",
-    "action": "Convé parlar aviat amb l’equip sobre la gastrostomia.",
+    "action": "Si encara no n’heu parlat, aquesta estimació pot servir per conversar amb l’equip sobre respiració i nutrició.",
     "chart": "Distribució de 100 persones segons el primer esdeveniment",
-    "legend": "Cada figura representa una persona. Les figures es reparteixen per arrodoniment.",
+    "legend": "Les 100 figures representen una distribució estimada en un grup comparable; el repartiment s’arrodoneix. No són 100 persones concretes de PRO-ACT.",
     "resp": "Ventilació abans o alhora que la gastrostomia",
     "explain": "La gastrostomia ajuda a alimentar-se mitjançant una sonda. La ventilació no invasiva (VNI) ajuda a respirar amb una mascareta.",
     "modelInfoTitle": "Com funciona aquesta estimació",
@@ -178,6 +179,16 @@
     "timelineResp": "VNI abans o alhora que la gastrostomia",
     "timelineNutrition": "Gastrostomia primer",
     "timelineNote": "Les corbes mostren la probabilitat acumulada que es registri cada primer esdeveniment fins a aquell mes. La corba de VNI inclou els casos en què tots dos tractaments es registren a la mateixa visita.",
+    "summaryEyebrow": "Distribució estimada",
+    "firstEventUntil": "Primer esdeveniment registrat fins als",
+    "chooseHorizon": "Tria l’horitzó temporal",
+    "nutritionFirst": "Gastrostomia com a primer esdeveniment",
+    "conversationTitle": "Preguntes que podeu comentar plegats",
+    "conversationQuestions": [
+      "Quins canvis o preocupacions us agradaria comentar avui?",
+      "Què us agradaria saber sobre les opcions de suport a la respiració o l’alimentació?",
+      "Quina informació us ajudaria a preparar la pròxima conversa amb l’equip?"
+    ],
     "caution": "Falten dades o cal revisar-les. L’equip et pot ajudar a interpretar aquestes xifres.",
     "events": [
       "Continuen amb vida sense cap dels dos tractaments",
@@ -275,6 +286,26 @@
     "prototype": "Prototip d’investigació · no fer servir per a decisions clíniques",
     "brandSubtitle": "visita compartida",
     "localCalculation": "Càlcul en aquest dispositiu",
+    "helpLink": "Com funciona",
+    "helpEyebrow": "Informació per a pacients, famílies i professionals",
+    "helpIntro": "Una guia breu per entendre què calcula el portal, com llegir-ne els resultats i quines preguntes no pot respondre.",
+    "helpStepsTitle": "L’estimació, en tres passos",
+    "helpSteps": [
+      "El professional introdueix la informació clínica disponible de la visita i, si n’hi ha, de visites anteriors. No cal escriure el nom ni altres identificadors.",
+      "El portal revisa les dades i estima la probabilitat de diferents primers esdeveniments durant els pròxims mesos, fins a un màxim de 12 mesos.",
+      "La persona, la família i l’equip poden revisar plegats les xifres i els dubtes. L’estimació acompanya la conversa; no decideix ni recomana tractaments."
+    ],
+    "faqTitle": "Preguntes freqüents",
+    "faqs": [
+      { "q": "Què estima exactament el model?", "a": "Estima quin primer esdeveniment es podria registrar després d’una visita sense gastrostomia ni VNI: gastrostomia, VNI, tots dos a la mateixa visita o mort abans d’aquests tractaments. També estima la possibilitat de continuar sense aquests esdeveniments durant l’horitzó." },
+      { "q": "Durant quant de temps fa l’estimació?", "a": "Mostra probabilitats acumulades fins als 3, 6 i 12 mesos, i la seva evolució mensual. No calcula més enllà de 12 mesos ni una data exacta." },
+      { "q": "Vol dir que aquest esdeveniment passarà en el meu cas?", "a": "No. Són estimacions basades en patrons de grups de PRO-ACT; no ofereixen certesa individual. L’evolució de cada persona pot ser diferent." },
+      { "q": "El portal indica quan s’ha de començar un tractament?", "a": "No. PRO-ACT registra tractaments que es van rebre, no quan eren clínicament necessaris. L’estimació no substitueix la valoració ni les preferències de la persona i el seu equip." },
+      { "q": "Per què pot no aparèixer cap estimació?", "a": "El model està dissenyat per estimar el primer esdeveniment en visites anteriors a la gastrostomia i la VNI. També pot demanar que es corregeixin dades incompletes o incompatibles abans de continuar." },
+      { "q": "He d’omplir tots els camps?", "a": "Introdueix només informació disponible i no inventis valors. Algunes entrades són necessàries per calcular; el formulari assenyala els camps que falten o que cal revisar. Les visites anteriors ajuden a descriure l’evolució." },
+      { "q": "Quines dades es desen?", "a": "El càlcul es fa en aquest dispositiu. Les dades es mantenen a la pestanya durant la sessió i s’esborren en tornar a carregar la pàgina; no s’envien a cap servidor ni es desen en un compte. No introdueixis identificadors personals." },
+      { "q": "Amb quines dades s’ha entrenat i avaluat?", "a": "S’ha entrenat amb PRO-ACT, una base de dades d’assaigs clínics d’ELA, i s’ha avaluat internament en aquesta mateixa base. Encara necessita validació en centres i poblacions externes; la calibració pot variar entre centres." }
+    ],
     "heroEyebrow": "Una eina per conversar",
     "heroTitle": "Respiració i nutrició, a la mateixa visita.",
     "heroLead": "Reviseu plegats com podrien evolucionar alguns esdeveniments els pròxims mesos. L’estimació acompanya la conversa; no decideix tractaments.",

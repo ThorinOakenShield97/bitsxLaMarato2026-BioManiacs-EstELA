@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { empty, validation, type FormData } from '@/domain/clinical'
 import type { Session } from '@/state/session'
 import { text } from '@/i18n/localized'
@@ -15,10 +15,6 @@ export function Clinical({ s }: { s: Session }) {
   const [issues, setIssues] = useState<IssueMap>({})
   const [formError, setFormError] = useState('')
   const { model } = s
-
-  useEffect(() => {
-    setRows(s.rows.length ? s.rows.map(row => ({ ...row })) : [{ ...empty }])
-  }, [s.rows])
 
   function updateField(index: number, name: keyof FormData, value: string | boolean) {
     setRows(previous => {

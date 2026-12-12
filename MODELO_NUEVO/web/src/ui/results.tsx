@@ -1,7 +1,7 @@
 import { CenterComparison } from './center'
 import { useId, useState } from 'react'
 import { contributions, type Cause } from '@/engine'
-import { benefit, months, familyMonths, finalMonth } from '@/content/portal'
+import { benefit, months, finalMonth } from '@/content/portal'
 import { perf } from '@/content/science'
 import { allocate, frequency, percent, probabilities, familyAction, number, type Valid } from '@/domain/display'
 import type { Session } from '@/state/session'
@@ -121,6 +121,10 @@ export function Family({ s, v }: { s: Session; v: Valid }) {
   const causes = s.model.categorias.slice(1)
   const nutritionIndex = causes.indexOf('solo_gastrostomia')
   const timeline = months.filter(m => s.model.horizonte.valores_s.includes(m))
+  const [horizon, setHorizon] = useState(months[Math.min(1, months.length - 1)] ?? finalMonth)
+  const values = probabilities(v, horizon)
+  const respiration = v.p_respiracion_antes_o_a_la_vez[horizon - 1]
+  const nutrition = v.cif[horizon - 1][nutritionIndex]
   return <div className="family stack">
     <p>{text.family.intro}</p><p>{text.family.explain}</p>
     <details className="card">
@@ -133,21 +137,30 @@ export function Family({ s, v }: { s: Session; v: Valid }) {
     </details>
     {familyAction(v.p_respiracion_antes_o_a_la_vez[finalMonth - 1]) && <p className="notice">{text.family.action}</p>}
     {v.avisos.length > 0 && <p>{text.family.caution}</p>}
-    {familyMonths.map(m => {
-      const values = probabilities(v, m)
-      return <section className="card" key={m}>
-        <h2>{m} {text.general.months}</h2>
-        <div className="columns">
-          <Pictogram values={values}/>
-          <ul className="stack">{values.map((p,i) => <li className="legend" key={i}>
+    <section className="card family-summary">
+      <div className="between family-summary-heading">
+        <div><p className="eyebrow">{text.family.summaryEyebrow}</p>
+          <h2>{text.family.firstEventUntil} {horizon} {text.general.months}</h2></div>
+        <div className="horizon-picker" role="group" aria-label={text.family.chooseHorizon}>
+          {months.map(m => <button key={m} type="button" aria-pressed={horizon === m}
+            onClick={() => setHorizon(m)}>{m} {text.general.months}</button>)}
+        </div>
+      </div>
+      <div className="family-summary-grid">
+        <Pictogram values={values}/>
+        <div className="family-summary-details">
+          <ul className="family-event-list">{values.map((p,i) => <li className="legend" key={i}>
             <span className="swatch" style={{ background: color(i) }}/>
             <span>{text.family.events[i]} · <strong>{phrase(p)}</strong></span>
           </li>)}</ul>
+          <div className="family-key-risks">
+            <div><span>{text.family.resp}</span><strong>{phrase(respiration)}</strong></div>
+            <div><span>{text.family.nutritionFirst}</span><strong>{phrase(nutrition)}</strong></div>
+          </div>
         </div>
-        <p className="muted">{text.family.legend}</p>
-        <p>{text.family.resp} · <strong>{phrase(v.p_respiracion_antes_o_a_la_vez[m - 1])}</strong></p>
-      </section>
-    })}
+      </div>
+      <p className="muted">{text.family.legend}</p>
+    </section>
     <Plot title={text.family.timelineTitle}
       series={[{ name: text.family.timelineResp, color: 2 }, { name: text.family.timelineNutrition, color: 1 }]}
       probability axis={text.general.month}
@@ -156,6 +169,10 @@ export function Family({ s, v }: { s: Session; v: Valid }) {
         values: [v.p_respiracion_antes_o_a_la_vez[m - 1], v.cif[m - 1][nutritionIndex]],
       }))}/>
     <p className="muted">{text.family.timelineNote}</p>
+    <section className="card family-conversation">
+      <h2>{text.family.conversationTitle}</h2>
+      <ul>{text.family.conversationQuestions.map(question => <li key={question}>{question}</li>)}</ul>
+    </section>
     <p>{text.general.note}</p><p>{limitaciones[0]}</p>
   </div>
 }
