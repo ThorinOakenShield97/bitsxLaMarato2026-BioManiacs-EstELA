@@ -1,6 +1,6 @@
 /**
- * Predictor web Codex. Port of the feature design and CIF recurrence used by
- * modelo_THORIN_CODEX/app/streamlit_app.py. This prototype still needs a
+ * Predictor web for the team-final model. Port of the feature design and CIF
+ * recurrence used by modelo_FINAL/app/motor.py. This prototype still needs a
  * numerical parity review against reference outputs before clinical/demo use.
  */
 export const CATEGORIES = [
@@ -36,6 +36,10 @@ function slope(visits, key, date, daysPerMonth) {
 }
 
 export function deriveVisitInputs(formValues, model) {
+  if (!Array.isArray(formValues?.visits) || formValues.visits.length === 0
+      || formValues.visits.some((visit) => !visit || typeof visit.date !== 'string' || !visit.date)) {
+    throw new Error('Añade al menos una visita completa con fecha.');
+  }
   const parsed = formValues.visits.map((visit) => ({
     ...visit,
     day: dayAt(visit.date),

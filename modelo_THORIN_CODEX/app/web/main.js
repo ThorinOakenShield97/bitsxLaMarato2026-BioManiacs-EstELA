@@ -1,6 +1,6 @@
 import { deriveVisitInputs, predictCif } from './engine.js';
 
-const MODEL_URL = '../../results/modelo_coeficientes.json';
+const MODEL_URL = '../../results/modelo_final_coeficientes.json';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -24,6 +24,7 @@ const words = {
 };
 
 Object.assign(words.es, {
+  footer: 'Prototipo de investigación del modelo final del equipo · PRO-ACT',
   dateRequired: 'Añade una fecha válida a cada visita. No puede haber fechas repetidas ni posteriores a hoy.',
   durationRange: 'Si indicas la duración, debe ser mayor que cero.',
   vcHelp: 'En la visita, usa el mayor porcentaje previsto de los ensayos FVC; si no hay FVC, el valor SVC.',
@@ -33,6 +34,7 @@ Object.assign(words.es, {
   missingInputs: 'Hay datos ausentes. El detalle profesional muestra qué valores se imputaron con las medianas de entrenamiento.',
 });
 Object.assign(words.ca, {
+  footer: 'Prototip de recerca del model final de l’equip · PRO-ACT',
   dateRequired: 'Afegeix una data vàlida a cada visita. No hi pot haver dates repetides ni posteriors a avui.',
   durationRange: 'Si indiques la durada, ha de ser superior a zero.',
   vcHelp: 'A la visita, utilitza el percentatge predit més alt dels assajos FVC; si no hi ha FVC, el valor SVC.',
@@ -98,13 +100,16 @@ function refreshVisitLabels(card) {
 }
 
 function updateVisitTitles() {
-  $$('.visit-card').forEach((card, index) => {
+  const cards = $$('.visit-card', $('#visits'));
+  cards.forEach((card, index) => {
     $('[data-visit-title]', card).textContent = `${t('visit')} ${index + 1}`;
+    const removeButton = $('.remove-visit', card);
+    if (removeButton) removeButton.disabled = cards.length <= 1;
   });
 }
 
 function collectForm() {
-  const visits = $$('.visit-card').map((card) => {
+  const visits = $$('.visit-card', $('#visits')).map((card) => {
     const val = (key) => $(`[data-field="${key}"]`, card)?.value ?? '';
     return {
       date: val('date'), total: val('total'), bulbar: val('bulbar'), respiratory: val('respiratory'),
@@ -118,6 +123,8 @@ function collectForm() {
 }
 
 function validate(values) {
+  if (!Array.isArray(values?.visits) || values.visits.length === 0
+      || values.visits.some((visit) => !visit || typeof visit.date !== 'string')) return t('dateRequired');
   const dates = values.visits.map((visit) => visit.date);
   if (!dates.length || dates.some((date) => !date) || new Set(dates).size !== dates.length) return t('dateRequired');
   const today = new Date().toISOString().slice(0, 10);
@@ -264,9 +271,10 @@ function wireEvents() {
   $('#language').addEventListener('change', (event) => setLanguage(event.target.value));
   $('#add-visit').addEventListener('click', addVisit);
   $('#visits').addEventListener('click', (event) => {
-    if (!event.target.closest('.remove-visit')) return;
+    const removeButton = event.target.closest('.remove-visit');
+    if (!removeButton) return;
     const cards = $$('.visit-card');
-    if (cards.length > 1) event.target.closest('.visit-card').remove();
+    if (cards.length > 1) removeButton.closest('.visit-card')?.remove();
     updateVisitTitles();
   });
   $('#visit-form').addEventListener('submit', (event) => {

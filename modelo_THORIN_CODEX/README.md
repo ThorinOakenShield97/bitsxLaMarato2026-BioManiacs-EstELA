@@ -45,7 +45,7 @@ Las etiquetas de PRO-ACT son tratamientos recibidos, no medidas directas de cuá
 
 La app de Streamlit está en `app/streamlit_app.py`. Instala sus dependencias con `pip install -r modelo_THORIN_CODEX/app/requirements.txt` y ejecútala desde la raíz con `streamlit run modelo_THORIN_CODEX/app/streamlit_app.py`. Comprueba que la persona aún no ha alcanzado los criterios de evento y muestra las incidencias acumuladas a 3, 6 y 12 meses sin guardar las entradas.
 
-El prototipo del portal web está en `app/web/` y se sirve sin instalar dependencias con `cd modelo_THORIN_CODEX && python3 -m http.server 8000`; abre `http://localhost:8000/app/web/`. Su motor JavaScript todavía necesita comparación numérica con la app de Streamlit y no debe usarse para decisiones clínicas ni como demo validada. La ruta de implementación está en `docs/ruta_implementacion_portal_web.md`.
+El prototipo del portal web está en `app/web/` y se sirve sin instalar dependencias con `cd modelo_THORIN_CODEX && python3 -m http.server 8000`; abre `http://localhost:8000/app/web/`. El portal usa una copia intacta de los coeficientes del modelo final del equipo en `results/modelo_final_coeficientes.json`; la carpeta fuente `modelo_FINAL/` no se modifica. Su motor JavaScript todavía necesita comparación numérica con `modelo_FINAL/app/motor.py` y no debe usarse para decisiones clínicas ni como demo validada. La ruta de implementación está en `docs/ruta_implementacion_portal_web.md`.
 
 La comparación de los tres modelos está en `docs/comparacion_modelo_david.md`. La ruta de
 validación externa y evaluación de VOC-ALS se mantiene en `AGENT_CONTEXT.md`.

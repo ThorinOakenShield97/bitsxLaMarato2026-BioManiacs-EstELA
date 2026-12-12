@@ -1,0 +1,287 @@
+{
+  "modelo": "Super-landmarking en tiempo discreto: regresión logística multinomial (riesgos competitivos), covariables congeladas en la visita t0",
+  "metodo_ajuste": "statsmodels MNLogit (EE agrupados por paciente)",
+  "bloques_modelo_final": [],
+  "dias_por_mes": 30.44,
+  "horizonte_max_meses": 12,
+  "categorias": {
+    "0": "sin_evento",
+    "1": "solo_gastrostomia",
+    "2": "solo_vni",
+    "3": "ambos",
+    "4": "muerte"
+  },
+  "referencia": "sin_evento",
+  "variables": [
+    "const",
+    "vc_ausente",
+    "peso_pct_cambio_ausente",
+    "dfs_ausente",
+    "pend_bulbar_ausente",
+    "pend_vc_ausente",
+    "edad_ausente",
+    "bulbar",
+    "respiratoria",
+    "vc",
+    "peso_pct_cambio",
+    "dfs",
+    "pend_bulbar",
+    "pend_vc",
+    "edad",
+    "meses_desde_inicio",
+    "sexo_mujer",
+    "vc_SVC",
+    "inicio_bulbar",
+    "inicio_desconocido",
+    "s",
+    "s2"
+  ],
+  "coeficientes": {
+    "solo_gastrostomia": {
+      "const": -2.883242052290666,
+      "vc_ausente": 0.008382191778512167,
+      "peso_pct_cambio_ausente": -0.08181805342046541,
+      "dfs_ausente": 0.15280758705672676,
+      "pend_bulbar_ausente": -0.01868694069903068,
+      "pend_vc_ausente": -0.07843487288195172,
+      "edad_ausente": -0.15867820560288395,
+      "bulbar": -0.38971256464938014,
+      "respiratoria": 0.049317635529640434,
+      "vc": -0.006087445705115539,
+      "peso_pct_cambio": -0.0628014357644555,
+      "dfs": 0.506489988693652,
+      "pend_bulbar": 0.007379445071213855,
+      "pend_vc": -0.015635867019123628,
+      "edad": 0.016671234324144045,
+      "meses_desde_inicio": -0.022093231089772812,
+      "sexo_mujer": 0.09982094727455212,
+      "vc_SVC": -0.23328389055155446,
+      "inicio_bulbar": 0.2800871426366998,
+      "inicio_desconocido": -0.03905743660163925,
+      "s": 0.37468435602037387,
+      "s2": -0.0183049746143876
+    },
+    "solo_vni": {
+      "const": -1.9351799580903768,
+      "vc_ausente": -0.1547512820905223,
+      "peso_pct_cambio_ausente": 0.05739074902963968,
+      "dfs_ausente": -0.022358219314675774,
+      "pend_bulbar_ausente": -0.05832237593098749,
+      "pend_vc_ausente": 0.06360087377560251,
+      "edad_ausente": 0.2110942307208313,
+      "bulbar": 0.08510321368525103,
+      "respiratoria": -0.32115749889709266,
+      "vc": -0.023262068636011806,
+      "peso_pct_cambio": -0.019016318000599622,
+      "dfs": 0.7371797234773676,
+      "pend_bulbar": -0.13595629041726182,
+      "pend_vc": -0.021477047111874207,
+      "edad": 0.022789660546138034,
+      "meses_desde_inicio": 0.005161343552643274,
+      "sexo_mujer": -0.18348730324328244,
+      "vc_SVC": 0.05213640763863527,
+      "inicio_bulbar": 0.07653338719468378,
+      "inicio_desconocido": 0.056683548722442745,
+      "s": 0.3105951716864028,
+      "s2": -0.01685230765623059
+    },
+    "ambos": {
+      "const": -4.850253576033741,
+      "vc_ausente": 0.16630618975958322,
+      "peso_pct_cambio_ausente": 0.09549164554142074,
+      "dfs_ausente": 0.29723919474959976,
+      "pend_bulbar_ausente": -0.19062177033186048,
+      "pend_vc_ausente": 0.31460477819599236,
+      "edad_ausente": -0.016809235575141326,
+      "bulbar": -0.18572094025875882,
+      "respiratoria": -0.11118238675751763,
+      "vc": -0.027762391453545907,
+      "peso_pct_cambio": -0.054326547675353144,
+      "dfs": 0.9933334253474384,
+      "pend_bulbar": 0.0009450766019374088,
+      "pend_vc": -0.035415259702005895,
+      "edad": 0.032446816730134664,
+      "meses_desde_inicio": -0.005133612595813272,
+      "sexo_mujer": -0.13535308237474702,
+      "vc_SVC": 0.20822445811028167,
+      "inicio_bulbar": 0.10600098246869166,
+      "inicio_desconocido": 0.23949712398528364,
+      "s": 0.5174692986987459,
+      "s2": -0.0295093280449477
+    },
+    "muerte": {
+      "const": -5.921614507997984,
+      "vc_ausente": 0.5979664217900349,
+      "peso_pct_cambio_ausente": 0.6042694957340262,
+      "dfs_ausente": -0.2066570676962237,
+      "pend_bulbar_ausente": -0.21462709983563374,
+      "pend_vc_ausente": 0.013460126794107009,
+      "edad_ausente": -0.6602681597142298,
+      "bulbar": -0.04973843426850493,
+      "respiratoria": -0.2337421786096148,
+      "vc": -0.03449135880595206,
+      "peso_pct_cambio": -0.1103916054968233,
+      "dfs": 1.223506915280777,
+      "pend_bulbar": -0.19948544159488882,
+      "pend_vc": -0.01506646337052952,
+      "edad": 0.06099666951596089,
+      "meses_desde_inicio": 0.022580129421608627,
+      "sexo_mujer": -0.29702677726945453,
+      "vc_SVC": 0.13958719997213065,
+      "inicio_bulbar": -1.0188388165861555,
+      "inicio_desconocido": -0.19624522481967097,
+      "s": 0.2719961881033048,
+      "s2": -0.00732903214205256
+    }
+  },
+  "forma_horizonte": "cuadratico",
+  "terminos_horizonte": {
+    "s": "s (mes 1..12)",
+    "s2": "s**2"
+  },
+  "medianas_imputacion": {
+    "bulbar": 11.0,
+    "respiratoria": 12.0,
+    "vc": 81.4,
+    "peso_pct_cambio": 0.0,
+    "dfs": 0.5166619519094767,
+    "pend_bulbar": 0.0,
+    "pend_vc": -1.5951013255856177,
+    "edad": 57.0,
+    "meses_desde_inicio": 22.043363994743757
+  },
+  "moda_sexo_mujer": 0.0,
+  "indicadores_ausente": [
+    "vc_ausente",
+    "peso_pct_cambio_ausente",
+    "dfs_ausente",
+    "pend_bulbar_ausente",
+    "pend_vc_ausente",
+    "edad_ausente"
+  ],
+  "alias_indicadores": {
+    "meses_desde_inicio_ausente": "dfs_ausente"
+  },
+  "codificacion": {
+    "vc_SVC": "1 si vc_tipo == 'SVC'",
+    "inicio_bulbar": "1 si inicio_bulbar == 'bulbar'",
+    "inicio_desconocido": "1 si inicio_bulbar == 'desconocido'",
+    "sexo_mujer": "1 mujer, 0 hombre",
+    "peso_pct_cambio": "% de cambio respecto a la primera medida (negativo = pérdida)",
+    "meses_desde_inicio": "(t0 - Onset_Delta) / 30.44"
+  },
+  "prediccion": "Para s = 1..12: p(s) = softmax(X(t0, s)·beta); CIF_j(h) = sum_{s<=h} S(s-1)·p_j(s), S(s) = prod_{u<=s} p_0(u). P(respiración antes o a la vez) = CIF_solo_vni + CIF_ambos.",
+  "rangos_entrenamiento": {
+    "bulbar": {
+      "p1": 3.0,
+      "p99": 12.0
+    },
+    "respiratoria": {
+      "p1": 7.0,
+      "p99": 12.0
+    },
+    "vc": {
+      "p1": 27.0,
+      "p99": 129.0
+    },
+    "peso_pct_cambio": {
+      "p1": -14.793388429752074,
+      "p99": 9.916153181687337
+    },
+    "dfs": {
+      "p1": 0.07037662657357593,
+      "p99": 2.0890964571236195
+    },
+    "pend_bulbar": {
+      "p1": -1.2875083592389085,
+      "p99": 0.8010526315789473
+    },
+    "pend_vc": {
+      "p1": -15.120795756914394,
+      "p99": 8.277178082191783
+    },
+    "edad": {
+      "p1": 28.0,
+      "p99": 78.0
+    },
+    "meses_desde_inicio": {
+      "p1": 6.307818659658344,
+      "p99": 61.038107752956634
+    }
+  },
+  "avisos": [
+    {
+      "id": "sin_dfs",
+      "condicion": "dfs ausente (normalmente porque falta la fecha de inicio de síntomas, meses_desde_inicio ausente)",
+      "afecta_a": [
+        "solo_vni",
+        "ambos",
+        "respiracion_antes_o_a_la_vez"
+      ],
+      "mensaje": "Falta la fecha de inicio de los síntomas (no se puede calcular el ΔFS): la predicción respiratoria es menos fiable (AUC 0,56 en este grupo, frente a ~0,70 en el resto). Conviene registrar la fecha de inicio.",
+      "fuente": "results/robustez.md, sección C (subgrupo ΔFS ausente, 12 meses)"
+    }
+  ],
+  "evento_siguiente": {
+    "descriptivo": true,
+    "nota": "Incidencia acumulada (Aalen-Johansen) desde el primer evento; no es un modelo predictivo; muerte con la decisión 7.",
+    "desde_gastrostomia": {
+      "todos": {
+        "n": 966,
+        "eventos_otro": 243,
+        "muertes": 69,
+        "otro_tratamiento_6m": 0.22543254839625015,
+        "muerte_6m": 0.07244317092924932,
+        "otro_tratamiento_12m": 0.35739466960892535,
+        "muerte_12m": 0.10113825057575393
+      },
+      "inicio_bulbar": {
+        "n": 424,
+        "eventos_otro": 113,
+        "muertes": 27,
+        "otro_tratamiento_6m": 0.25486138021645544,
+        "muerte_6m": 0.052166724716461665,
+        "otro_tratamiento_12m": 0.42646158088566255,
+        "muerte_12m": 0.10604894110571791
+      },
+      "inicio_no_bulbar": {
+        "n": 484,
+        "eventos_otro": 112,
+        "muertes": 40,
+        "otro_tratamiento_6m": 0.1860738893885506,
+        "muerte_6m": 0.0913326493533325,
+        "otro_tratamiento_12m": 0.28687793699001507,
+        "muerte_12m": 0.10412753791445671
+      }
+    },
+    "desde_vni": {
+      "todos": {
+        "n": 1429,
+        "eventos_otro": 354,
+        "muertes": 83,
+        "otro_tratamiento_6m": 0.25433370996060184,
+        "muerte_6m": 0.0645506224016045,
+        "otro_tratamiento_12m": 0.4481173275118706,
+        "muerte_12m": 0.0987457676633374
+      },
+      "inicio_bulbar": {
+        "n": 218,
+        "eventos_otro": 90,
+        "muertes": 4,
+        "otro_tratamiento_6m": 0.40088648964397994,
+        "muerte_6m": 0.0163613075612749,
+        "otro_tratamiento_12m": 0.6122388043511497,
+        "muerte_12m": 0.03590867009219978
+      },
+      "inicio_no_bulbar": {
+        "n": 1104,
+        "eventos_otro": 235,
+        "muertes": 77,
+        "otro_tratamiento_6m": 0.21380065726047032,
+        "muerte_6m": 0.07928504486395477,
+        "otro_tratamiento_12m": 0.4018725425148686,
+        "muerte_12m": 0.11980418881150554
+      }
+    }
+  }
+}

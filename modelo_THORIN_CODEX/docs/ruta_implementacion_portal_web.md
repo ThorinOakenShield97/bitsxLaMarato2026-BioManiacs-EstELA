@@ -19,11 +19,11 @@ El portal predice tratamientos registrados en PRO-ACT —gastrostomía y VNI— 
 - **Comunicación prudente:** porcentajes legibles y redondeados, sin semáforos ni umbrales de acción no validados. Explicar incertidumbre y limitaciones.
 - **Accesibilidad para ELA:** móvil, teclado, pulsadores y seguimiento ocular; evitar interacciones que dependan del ratón, desplazamientos innecesarios y texto pequeño. Preparar castellano y catalán.
 - **Privacidad por defecto:** cálculo local en el navegador; sin cuenta, backend clínico, telemetría ni persistencia de datos de pacientes en el MVP. Usar solo casos ficticios en las demostraciones.
-- **No regresión del predictor:** la nueva interfaz debe reproducir el motor Codex vigente para las mismas entradas antes de sustituir la app de referencia.
+- **No regresión del predictor:** el portal usa como referencia el modelo final acordado por el equipo y debe reproducir `modelo_FINAL/app/motor.py` para las mismas entradas antes de sustituir la app de referencia.
 
 ## Qué podemos aprender de las otras apps
 
-La revisión fue de solo lectura y se limitó a las interfaces y documentación visibles en `modelo_DAVID_CLAUDE_OPUS/` y `modelo_zhip/gastrostomia-als/`.
+La revisión fue de solo lectura en las carpetas de los modelos de compañeros. El usuario ha autorizado explícitamente consultar y copiar artefactos de modelo para el portal, sin modificar los originales.
 
 ### Patrones que sí podemos adaptar
 
@@ -32,7 +32,8 @@ La revisión fue de solo lectura y se limitó a las interfaces y documentación 
 
 ### Límites al reutilizar esas ideas
 
-- No se importarán modelos, coeficientes, predicciones, datos, capturas ni código de las carpetas de los compañeros.
+- El portal utiliza una copia íntegra del JSON agregado del modelo final del equipo (`modelo_FINAL/results/modelo_coeficientes.json`), guardada como `modelo_THORIN_CODEX/results/modelo_final_coeficientes.json`. El original permanece intacto; si cambia, se debe copiar de nuevo y verificar la paridad.
+- No se copiarán datos por paciente, predicciones individuales, capturas ni artefactos no autorizados de las carpetas de los compañeros. Sus modelos exploratorios no se mezclarán como si fueran el predictor final.
 - Las salidas y métricas de modelos distintos no se mostrarán como si fueran resultados Codex.
 - Los escenarios hipotéticos y las contribuciones de variables pueden confundirse con efectos causales; no entran en la primera versión para pacientes.
 - La interfaz de Codex no usará semáforos ni niveles de riesgo bajo/medio/alto sin una política clínica validada.
@@ -42,7 +43,7 @@ La revisión fue de solo lectura y se limitó a las interfaces y documentación 
 
 Crear una aplicación estática independiente en `modelo_THORIN_CODEX/app/web/`, con HTML, CSS y JavaScript modular del navegador, sin framework ni dependencias de ejecución. No usar Streamlit para el portal. Esta opción permite desarrollar y ejecutar el prototipo sin instalar paquetes y no requiere servidor de pacientes. Si más adelante la complejidad lo justifica, se podrá valorar un framework manteniendo el mismo contrato del predictor.
 
-El archivo canónico de coeficientes seguirá siendo `modelo_THORIN_CODEX/results/modelo_coeficientes.json`, leído en tiempo de ejecución sin mantener una copia editada manualmente. El código de predicción se separará de los componentes visuales para poder revisarlo y compararlo con la implementación de referencia.
+El portal carga la copia local `modelo_THORIN_CODEX/results/modelo_final_coeficientes.json`, copiada sin cambios del JSON agregado de `modelo_FINAL/`. El código de predicción se separa de los componentes visuales y se compara con el motor probado de `modelo_FINAL/app/motor.py`.
 
 Una web estática reduce la transmisión de información, pero no basta por sí sola para prometer privacidad local. Antes de hacer esa afirmación, se comprobará que la app no envía entradas, no usa analítica ni guarda valores en almacenamiento local o cookies. Los recursos estáticos y coeficientes sí se descargan para abrir la aplicación.
 
@@ -52,7 +53,7 @@ Una web estática reduce la transmisión de información, pero no basta por sí 
 
 **Objetivo:** saber exactamente qué puede calcular y mostrar la interfaz.
 
-1. Registrar las entradas, categorías, transformaciones, imputaciones, horizontes y criterios de no aplicabilidad del `modelo_coeficientes.json` y del predictor Streamlit actual.
+1. Registrar las entradas, categorías, transformaciones, imputaciones, horizontes y criterios de no aplicabilidad de `modelo_FINAL/results/modelo_coeficientes.json` y `modelo_FINAL/app/motor.py`.
 2. Separar las variables que se introducen directamente de las que pueden derivarse de visitas fechadas.
 3. Documentar las reglas de cálculo, unidades, ventanas temporales y qué hacer cuando no hay medidas suficientes.
 4. Aclarar que `Q3`, `Q5b` y `R3` son criterios operativos del desenlace en PRO-ACT; no se presentarán como indicaciones clínicas universales.
@@ -86,7 +87,7 @@ La vista compartida permitirá adaptar la explicación de mortalidad según las 
 4. Comparar caso por caso con las salidas de referencia de la Fase 0; investigar cualquier diferencia antes de integrar.
 5. No añadir recalibración, predictores, reglas clínicas ni cambios de horizonte en esta fase.
 
-**Criterio de aceptación:** coincidencia numérica con el motor vigente dentro de una tolerancia documentada para todos los casos de referencia, incluidos valores ausentes y límites de aplicabilidad.
+**Criterio de aceptación:** coincidencia numérica con `modelo_FINAL/app/motor.py` dentro de una tolerancia documentada para todos los casos de referencia, incluidos valores ausentes y límites de aplicabilidad.
 
 ### Fase 3 — Visitas y cálculos derivados
 
