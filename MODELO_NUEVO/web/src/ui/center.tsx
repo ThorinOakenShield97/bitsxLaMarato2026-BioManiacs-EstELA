@@ -16,7 +16,7 @@ export function centerLabel({center}: Session) {
   return text.center.active + ' ' + name + ' · ' + center.fecha
 }
 
-export function CenterPicker({ s }: {s: Session}) {
+export function CenterPicker({ s, triggerLabel }: {s: Session; triggerLabel?: string}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [errors,setErrors] = useState<Rejection[]>([])
   const [busy,setBusy] = useState(false)
@@ -30,7 +30,7 @@ export function CenterPicker({ s }: {s: Session}) {
   return <>
     <Button className="profile-button" variant="ghost" aria-haspopup="dialog" aria-description={t.title} title={text.access.model}
       onClick={() => {setErrors([]); dialog.current?.showModal()}}>
-      <span>{centerLabel(s)}</span>
+      <span>{triggerLabel ?? centerLabel(s)}</span>
     </Button>
     <dialog ref={dialog} aria-labelledby="center-title" className="center-dialog" onCancel={e => { if (busy) e.preventDefault() }}>
       <div className="stack">

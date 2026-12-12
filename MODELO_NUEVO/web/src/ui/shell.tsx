@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { CircleHelp, Plus } from 'lucide-react'
+import { Building2, ChevronDown, CircleHelp, Plus } from 'lucide-react'
 import i18n from '@/i18n'
 import type { Session } from '@/state/session'
 import { Banner, Screen } from './portal'
-import { CenterPicker } from './center'
+import { centerLabel, CenterPicker } from './center'
 import { text } from '@/i18n/localized'
 import { currentPage, pages, type Page } from '@/features/pages'
 
@@ -49,6 +49,22 @@ export function Shell({ s }: { s: Session }) {
       </a>
       <div className="top-actions">
         <span className="privacy-label"><span aria-hidden="true">●</span>{text.general.localCalculation}</span>
+        <details className="model-picker">
+          <summary className="model-picker-trigger" title={text.general.modelPickerNote}>
+            <Building2 size={16} aria-hidden="true"/>
+            <span className="model-picker-copy"><small>{text.general.activeModel}</small><strong>{s.center ? text.center.profile : 'PRO-ACT'}</strong></span>
+            <ChevronDown size={15} aria-hidden="true"/>
+          </summary>
+          <div className="model-picker-menu">
+            <p className="model-picker-current">{text.general.activeModel}: <strong>{s.center ? centerLabel(s) : 'PRO-ACT'}</strong></p>
+            <CenterPicker s={s} triggerLabel={s.center ? text.center.manage : text.center.choose}/>
+            <div className="model-picker-future">
+              <span>{text.general.hospitalModel}</span>
+              <span className="coming-soon">{text.general.comingSoon}</span>
+              <small>{text.general.modelPickerNote}</small>
+            </div>
+          </div>
+        </details>
         <a className="help-link" href="#ayuda" aria-current={isHelp ? 'page' : undefined}>
           <CircleHelp size={17} aria-hidden="true"/>{text.general.helpLink}
         </a>
@@ -108,7 +124,6 @@ export function Shell({ s }: { s: Session }) {
           <div className="footer-links">
             <details className="portal-tools">
               <summary>{text.general.moreTools}</summary>
-              <CenterPicker s={s}/>
               <nav aria-label={text.nav} className="portal-tools-links">
                 {(Object.keys(pages) as Page[]).filter(key => !corePages.includes(key) && key !== 'ayuda' && key !== 'demo').map(key => {
                   if (key === 'decision' && !s.research) return null
