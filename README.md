@@ -16,6 +16,8 @@ The [challenge bibliography](Bibliography/) contains the background presentation
 
 ## Try the portal
 
+For the offline demo, [download EstELA.html](https://github.com/ThorinOakenShield97/bitsxLaMarato2026-BioManiacs-EstELA/raw/refs/heads/main/EstELA.html) and open the saved file in your browser. The file includes the interface, trained model and six fictional cases.
+
 The [React and TypeScript portal](Web_Portal/README.md) includes the fitted model and six fictional cases. You can run the demo without Python or access to PRO-ACT. Use a recent Node.js 22 release (22.22.2 or later in the 22.x series) and npm. From the repository root, run
 
 ```bash

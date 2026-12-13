@@ -2,6 +2,10 @@
 
 EstELA is a research portal for conversations about breathing and nutrition in ALS. It uses the [seven-input XGBoost model](../XGBoost_7v/README.md) and builds on the [multinomial regression portal](../MLR_19v/web/). Clinicians can enter a visit, review estimated first events at 3, 6 and 12 months with patients and families, and download a clinical report with charts.
 
+## Standalone HTML
+
+Open the repository’s [EstELA.html](../EstELA.html) in a browser after downloading it. To regenerate this file after changing the portal, install dependencies with `npm ci` and run `node scripts/export-html.mjs` from this directory.
+
 ## Run locally
 
 Use Node.js 22.22.2 or later in the 22.x series. From this directory, run:
