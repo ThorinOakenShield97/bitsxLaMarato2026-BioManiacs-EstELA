@@ -1,4 +1,4 @@
-# MODELO_WEB
+# DISEÑO_WEB
 
 Portal web basado en el diseño de `MODELO_NUEVO/web`, con inferencia local del modelo **XGBoost M3 · 7 variables** exportado desde `XGBoost_7v_model`.
 

@@ -1,4 +1,4 @@
-# Hoja de ruta de MODELO_WEB
+# Hoja de ruta de DISEÑO_WEB
 
 ## Hecho en esta integración
 
@@ -12,7 +12,7 @@
 ## Siguientes pasos
 
 1. Comparar numéricamente el ejemplo de referencia con `XGBoost_7v_model/predict.py`, incluidos 3, 6 y 12 meses y curvas mensuales.
-2. Hacer revisión visual de los tres pasos en escritorio y móvil; ajustar sólo estilos y textos de MODELO_WEB.
+2. Hacer revisión visual de los tres pasos en escritorio y móvil; ajustar sólo estilos y textos de DISEÑO_WEB.
 3. Revisar en equipo la equivalencia clínica de las reglas de Q3/Q5b/Q12 y de FVC/SVC/peso.
 4. Añadir validación automatizada del motor basada en el ejemplo exportado y casos ficticios, sin datos personales.
 5. Antes de plantear uso clínico, evaluar en el holdout interno no consultado para selección y planificar validación externa independiente.

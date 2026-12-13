@@ -1,4 +1,4 @@
-# Instrucciones de MODELO_WEB
+# Instrucciones de DISEÑO_WEB
 
 Este directorio es la integración final del portal: conserva la interfaz y el flujo de `MODELO_NUEVO/web` e incorpora el modelo **XGBoost M3 de siete variables**.
 

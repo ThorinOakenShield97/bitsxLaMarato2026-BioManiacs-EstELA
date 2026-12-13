@@ -1,4 +1,4 @@
-# Especificación del portal MODELO_WEB
+# Especificación del portal DISEÑO_WEB
 
 ## Interfaz
 
