@@ -4,6 +4,7 @@ import { number, percent, probabilities } from '@/domain/display'
 import { predictAllVisits, type Prediction } from '@/engine'
 import type { Session } from '@/state/session'
 import { exported, text } from '@/i18n/localized'
+import { MeasurementChanges, ProbabilityChanges } from './visitCharts'
 import { ProfileCharts } from './profileCharts'
 import { Grid } from './grid'
 
@@ -27,25 +28,33 @@ export function Changes({ s }: { s: Session }) {
   return <div className="stack">
     <p className="notice">{text.change.caution}</p>
     <section className="card">
-      <div className="fields">
+      <div className="fields visit-selectors">
         <label className="field">{text.change.fromVisit}<select value={from} onChange={e => setFrom(+e.target.value)}>{visitOptions(s,0,to-1)}</select></label>
         <label className="field">{text.change.toVisit}<select value={to} onChange={e => setTo(+e.target.value)}>{visitOptions(s,from+1)}</select></label>
       </div>
     </section>
     <section className="card"><h2>{text.change.title}</h2>
+      <MeasurementChanges first={first} last={last}/>
+      <details><summary>{text.change.allValues}</summary>
       <Grid headers={[text.change.variable,text.change.first,text.change.last,text.change.difference]}
         rows={featureKeys.map(key => {
           const a = first.variables_derivadas[key], b = last.variables_derivadas[key]
           return [text.labels[key], value(first,key), value(last,key), a == null || b == null ? text.general.noValue : number(b-a)]
         })}/>
+      </details>
     </section>
     <section className="card"><h2>{text.change.probabilities}</h2>
-      {!firstValid || !lastValid ? <p>{text.general.unavailable}</p> : <Grid
+      {!firstValid || !lastValid ? <p className="notice">{text.change.need}</p> : <>
+        <ProbabilityChanges first={firstValid} last={lastValid}/>
+        <details><summary>{text.change.allMonths}</summary>
+        <Grid
         headers={[text.pro.cause, ...months.map(m => `${m} ${text.general.months} · ${text.change.first}`),
           ...months.map(m => `${m} ${text.general.months} · ${text.change.last}`)]}
         rows={s.model.categorias.map((key,i) => [text.events[key],
           ...months.map(month => percent(probabilities(firstValid,month)[i])),
           ...months.map(month => percent(probabilities(lastValid,month)[i]))])}/>
+        </details>
+      </>
       }
     </section>
   </div>

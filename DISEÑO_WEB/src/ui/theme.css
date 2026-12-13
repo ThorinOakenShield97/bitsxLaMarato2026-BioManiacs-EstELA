@@ -446,3 +446,43 @@ input[type=file]::file-selector-button { cursor: pointer; min-height: 44px; padd
   .profile-panels > div { padding: 10px; }
   .profile-trend > svg { font-size: 17px; }
 }
+
+.portal-page .fields.visit-selectors { grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); }
+.visit-chart {
+  --visit-a: #204d74;
+  --visit-b: #107463;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  color: var(--portal-ink);
+}
+[data-palette=accessible] .visit-chart { --visit-a: #006ba6; --visit-b: #b74900; }
+.visit-legend, .visit-chart > .between { margin-bottom: 14px; }
+.visit-legend span { display: flex; align-items: center; gap: 8px; font-size: .87rem; font-weight: 600; }
+.visit-start, .visit-end { display: inline-block; flex-shrink: 0; }
+.visit-start { width: 18px; height: 18px; border: 3px solid var(--visit-a); border-radius: 50%; background: white; }
+.visit-end { width: 10px; height: 10px; background: var(--visit-b); border: 1px solid white; }
+.visit-chart-row {
+  display: grid; grid-template-columns: minmax(12rem, 28%) minmax(0,1fr) 6.5rem;
+  align-items: center; gap: 22px; padding: 14px 0; border-top: 1px solid #e1e8ea; font-size: .9rem;
+}
+.visit-chart-row > div:first-child > div { color: #506675; font-size: .85rem; margin-top: 3px; }
+.visit-track,.visit-bars { position: relative; background: #eaf0f3; border-radius: 4px; }
+.visit-track { height: 5px; margin: 11px 0; }
+.visit-track i { position: absolute; top: 50%; transform: translate(-50%,-50%); }
+.visit-track .visit-link { height: 5px; background: #738c9c; transform: translateY(-50%); }
+.visit-zero { height: 16px; width: 1px; background: #536978; }
+.visit-axis { display: flex; justify-content: space-between; font-size: .76rem; color: #506675; }
+.visit-delta { text-align: right; white-space: nowrap; }
+.visit-bars { height: 15px; }
+.visit-bars i { position: absolute; height: 100%; border-radius: 3px; }
+.visit-bars::after { content: ''; position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 1px solid #40586b; }
+.visit-chart > p { margin: 8px 0 16px; }
+.visit-range { padding: 0; border: 0; }
+.visit-range .visit-axis { grid-column: 2; }
+@container (max-width: 600px) {
+  .visit-chart-row { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .visit-track { margin-inline: 9px; }
+  .visit-chart-row > div:nth-child(2), .visit-range .visit-axis { grid-column: 1/-1; grid-row: 2; }
+  .visit-delta { grid-column: 2; grid-row: 1; }
+  .visit-range .visit-axis { grid-row: 1; }
+}

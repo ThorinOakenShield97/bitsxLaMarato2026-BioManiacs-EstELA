@@ -373,7 +373,12 @@
     "caution": "Comparación descriptiva entre visitas. No representa el efecto de una intervención ni explica causalidad.",
     "chooseFrom": "Elige la visita inicial",
     "chooseTo": "Elige la visita posterior",
-    "requireTwo": "Registra dos o más visitas para consultar esta sección."
+    "requireTwo": "Registra dos o más visitas para consultar esta sección.",
+    "points": "puntos",
+    "scales": "Cada fila tiene su propia escala. Las diferencias entre porcentajes se expresan en puntos porcentuales (pp). El cambio de peso toma como referencia el primer peso válido del historial.",
+    "forecasts": "El plazo empieza en cada visita. Las barras muestran la estimación posterior menos la inicial, en puntos porcentuales (pp). A la izquierda disminuye la probabilidad y a la derecha aumenta.",
+    "allValues": "Ver las siete variables y sus cambios",
+    "allMonths": "Ver la tabla de 3, 6 y 12 meses"
   },
   "profiles": {
     "note": "Comparación de perfiles; no es el efecto de una intervención.",

@@ -41,7 +41,12 @@
     "caution": "Comparació descriptiva entre visites. No representa l’efecte d’una intervenció ni explica causalitat.",
     "chooseFrom": "Tria la visita inicial",
     "chooseTo": "Tria la visita posterior",
-    "requireTwo": "Registra dues visites o més per consultar aquesta secció."
+    "requireTwo": "Registra dues visites o més per consultar aquesta secció.",
+    "points": "punts",
+    "scales": "Cada fila té la seva escala. Les diferències entre percentatges s’expressen en punts percentuals (pp). El canvi de pes pren com a referència el primer pes vàlid de l’historial.",
+    "forecasts": "El termini comença a cada visita. Les barres mostren l’estimació posterior menys la inicial, en punts percentuals (pp). A l’esquerra disminueix la probabilitat i a la dreta augmenta.",
+    "allValues": "Mostra les set variables i els canvis",
+    "allMonths": "Mostra la taula de 3, 6 i 12 mesos"
   },
   "profiles": {
     "note": "Comparació de perfils; no és l’efecte d’una intervenció.",
