@@ -17,6 +17,7 @@
     "evolucion": "Evolució longitudinal",
     "cambios": "Canvis entre visites",
     "comparacion": "Comparació de perfils",
+    "cuestionario": "Com em trobo avui?",
     "cientifico": "Panell científic",
     "decision": "Corbes de decisió",
     "informe": "Informe imprimible",
@@ -553,6 +554,7 @@
   },
   "quiz": {
     "title": "Qüestionari simplificat, una pregunta cada vegada",
+    "standalone": "Pots respondre i veure un resum sense preparar una visita. En aquest mode no es calcula cap estimació ni s’afegeixen dades a l’historial.",
     "intro": "Redacció simplificada de l’ALSFRS-R per orientar la conversa. No és la versió validada i les respostes pròpies poden diferir de les de l’equip.",
     "progress": "Pregunta {{current}} de {{total}}",
     "back": "Pregunta anterior",

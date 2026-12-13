@@ -8,7 +8,6 @@ import { ReportActions } from './informe'
 import { color, Plot } from './charts'
 import { VisitPicker, Warnings, label } from './common'
 import { text, limitaciones } from '@/i18n/localized'
-import { Questionnaire } from './questionnaire'
 import i18n from '@/i18n'
 
 
@@ -110,7 +109,7 @@ function Pictogram({ values }: { values: number[] }) {
   </svg>
 }
 
-export function Family({ s, v, includeQuestionnaire = false }: { s: Session; v: Valid; includeQuestionnaire?: boolean }) {
+export function Family({ s, v }: { s: Session; v: Valid }) {
   const accessible = useContext(AccessiblePalette)
   const causes = s.model.categorias.slice(1)
   const nutritionIndex = causes.indexOf('solo_gastrostomia')
@@ -127,7 +126,6 @@ export function Family({ s, v, includeQuestionnaire = false }: { s: Session; v: 
   const timelineMax = Math.max(0, ...timelinePoints.flatMap(point => point.values))
   const focusedTimelineMax = Math.min(1, Math.max(0.05, Math.ceil(timelineMax * 20) / 20))
   return <div className="family stack">
-    {includeQuestionnaire && <Questionnaire key={JSON.stringify(s.model.center?.delta)} s={s}/>}
     <p>{text.family.intro}</p><p>{text.family.explain}</p>
     <details className="card">
       <summary>{text.family.modelInfoTitle}</summary>
@@ -183,6 +181,7 @@ export function Family({ s, v, includeQuestionnaire = false }: { s: Session; v: 
     <section className="card family-conversation">
       <h2>{text.family.conversationTitle}</h2>
       <ul>{text.family.conversationQuestions.map(question => <li key={question}>{question}</li>)}</ul>
+      <a href="#cuestionario">{text.pages.cuestionario}</a>
     </section>
     <p>{text.general.note}</p><p>{limitaciones[0]}</p>
   </div>
@@ -195,6 +194,6 @@ export function Results({ s, personal }: { s: Session; personal: boolean }) {
     <VisitPicker s={s}/>
     {!v.aplica ? <section className="card">{!personal && <ReportActions s={s} horizon={6}/>}<h2>{text.general.notApplicable}</h2>
       <Warnings list={v.avisos}/></section>
-      : personal ? <Family v={v} s={s} includeQuestionnaire/> : <Professional v={v} s={s}/>}
+      : personal ? <Family v={v} s={s}/> : <Professional v={v} s={s}/>}
   </>
 }

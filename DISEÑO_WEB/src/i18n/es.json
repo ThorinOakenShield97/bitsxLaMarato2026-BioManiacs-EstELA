@@ -17,6 +17,7 @@
     "evolucion": "Evolución longitudinal",
     "cambios": "Cambios entre visitas",
     "comparacion": "Comparación de perfiles",
+    "cuestionario": "¿Cómo me encuentro hoy?",
     "cientifico": "Panel científico",
     "decision": "Curvas de decisión",
     "informe": "Informe imprimible",
@@ -553,6 +554,7 @@
   },
   "quiz": {
     "title": "Cuestionario simplificado, una pregunta cada vez",
+    "standalone": "Puedes responder y ver un resumen sin preparar una visita. En este modo no se calcula una estimación ni se añaden datos al historial.",
     "intro": "Redacción simplificada de ALSFRS-R para orientar la conversación. No es la versión validada y las respuestas propias pueden diferir de las del equipo.",
     "progress": "Pregunta {{current}} de {{total}}",
     "back": "Pregunta anterior",

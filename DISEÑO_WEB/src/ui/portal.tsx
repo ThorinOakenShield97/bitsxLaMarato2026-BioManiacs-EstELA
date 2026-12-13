@@ -7,6 +7,7 @@ import { Link, Quality } from './common'
 import { Clinical } from './clinical'
 import { Evolution } from './figures'
 import { Results } from './results'
+import { Questionnaire } from './questionnaire'
 import { Science } from './cientifico'
 import { Changes, Comparison } from './tools'
 import { Button } from './button'
@@ -88,6 +89,7 @@ export function Screen({ page, s }: { page: Page; s: Session }) {
   if (page === 'demo') return <Demonstration s={s}/>
   if (page === 'formulario') return <Clinical s={s}/>
   if (page === 'cientifico') return <Science s={s}/>
+  if (page === 'cuestionario') return <Questionnaire key={JSON.stringify(s.model.center?.delta)} s={s}/>
   if (!s.current && ['calidad','evolucion','cambios','comparacion'].includes(page))
     return <ToolExample page={page} session={s}/>
   if (!s.current) return <div className="card"><p>{text.general.empty}</p><Actions/></div>

@@ -9,7 +9,7 @@ import { text } from '@/i18n/localized'
 import { currentPage, pages, type Page } from '@/features/pages'
 
 const corePages: Page[] = ['formulario', 'familia', 'prediccion']
-const toolPages: Page[] = ['inicio', 'calidad', 'evolucion', 'cambios', 'comparacion', 'cientifico', 'demo', 'ayuda']
+const toolPages: Page[] = ['inicio', 'calidad', 'evolucion', 'cambios', 'comparacion', 'cuestionario', 'cientifico', 'demo', 'ayuda']
 
 function requestedPage(): Page {
   const page = currentPage()

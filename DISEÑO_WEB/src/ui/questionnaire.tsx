@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { predictAllVisits, type Prediction, type Visit } from '@/engine'
 import type { Session } from '@/state/session'
-import { empty, type FormData } from '@/domain/clinical'
+import { asPatient, empty, validation, type FormData } from '@/domain/clinical'
 import { percent } from '@/domain/display'
 import { text } from '@/i18n/localized'
 import { Button } from './button'
@@ -56,31 +56,22 @@ export function Questionnaire({ s }: { s: Session }) {
     const last = s.rows.at(-1)?.date
     return last ? addOneDay(last) : new Date().toISOString().slice(0, 10)
   })
-  const [preview, setPreview] = useState<Prediction | null>(null)
   const current = steps[step]
   const completed = step >= steps.length
   const answer = current ? answers[current.key] : undefined
 
   function choose(value: number) {
     setAnswers(previous => ({ ...previous, [current.key]: value }))
-    setPreview(null)
   }
 
-  function finish() {
+  function prepareVisit() {
     const patient = s.patient
-    if (!patient) return
-    const lastDay = Math.max(...patient.registros.map(v => v.dia), 0)
-    const candidate = visitFromAnswers(answers, lastDay + 1)
-    const values = predictAllVisits(s.model, { ...patient, registros: [...patient.registros, candidate] })
-    setPreview(values.at(-1) ?? null)
-    setStep(steps.length)
-  }
-
-  function addToHistory() {
-    if (s.demo || !s.rows.length || !preview) return
-    const patient = s.patient
-    if (!patient) return
+    if (!completed || !patient || !s.predictions.at(-1)?.aplica) return
     const candidate = visitFromAnswers(answers, Math.max(...patient.registros.map(v => v.dia), 0) + 1)
+    if (s.demo) {
+      const demo = { ...patient, registros: [...patient.registros, candidate] }
+      return { preview: predictAllVisits(s.model, demo).at(-1) }
+    }
     const next: FormData = {
       ...empty, date: visitDate, age: patient.edad == null ? '' : String(patient.edad),
       months_start: patient.meses_inicio_primera == null ? '' : String(patient.meses_inicio_primera),
@@ -88,13 +79,27 @@ export function Questionnaire({ s }: { s: Session }) {
       q3: String(candidate.q3), q5b: candidate.q5b ? 'si' : 'no', r3: String(candidate.q12),
       gastrostomia: Boolean(candidate.gastrostomia), vni: false, autoinforme: true,
     }
-    s.update([...s.rows, next], s.rows.length)
+    const parsed = validation(s.model, s.rows, s.rows.length).safeParse(next)
+    if (!parsed.success) return { error: parsed.error.issues[0].message }
+    const rows = [...s.rows, parsed.data]
+    return { rows, preview: predictAllVisits(s.model, asPatient(rows)).at(-1) }
   }
 
-  return <details className="card questionnaire">
-    <summary>{text.quiz.title}</summary>
+  const visit = prepareVisit()
+
+  function addToHistory() {
+    if (!visit?.rows || s.demo) return
+    s.update(visit.rows, s.rows.length)
+    window.location.hash = 'familia'
+  }
+
+  return <section className="card questionnaire">
+    <h3>{text.quiz.title}</h3>
     <p className="muted">{text.quiz.intro}</p>
-    {!completed && current ? <div className="quiz-step">
+    {!s.patient && <p className="notice">{text.quiz.standalone}</p>}
+    {s.demo && <p className="notice">{text.quiz.readonly}</p>}
+    {s.patient && !s.predictions.at(-1)?.aplica && <p className="warning">{text.general.notApplicable}</p>}
+    {!completed && current ? <div className="quiz-step stack">
       <label className="field">{text.quiz.progress.replace('{{current}}', String(step + 1)).replace('{{total}}', String(steps.length))}
         <progress value={step + 1} max={steps.length}/>
       </label>
@@ -109,21 +114,23 @@ export function Questionnaire({ s }: { s: Session }) {
       </fieldset>
       <div className="between">
         <Button type="button" variant="ghost" disabled={step === 0} onClick={() => setStep(value => value - 1)}>{text.quiz.back}</Button>
-        {step < steps.length - 1
-          ? <Button type="button" disabled={answer == null} onClick={() => setStep(value => value + 1)}>{text.quiz.next}</Button>
-          : <Button type="button" disabled={answer == null} onClick={finish}>{text.quiz.finish}</Button>}
+        <Button type="button" disabled={answer == null} onClick={() => setStep(value => value + 1)}>
+          {step < steps.length - 1 ? text.quiz.next : text.quiz.finish}
+        </Button>
       </div>
     </div> : <div className="quiz-complete stack">
       <h3>{text.quiz.complete}</h3>
       <p>{text.quiz.subscales}: {text.labels.bulbar} {sum(answers, ['q1','q2','q3'])}/12 · {text.labels.respiratoria} {sum(answers, ['q10','q11'])}/8 · {text.labels.motora} {sum(answers, ['q4','q6','q7','q8','q9'])}/20.</p>
-      <p className="muted">{text.quiz.source}</p>
-      {preview && <ResultsPreview prediction={preview}/>}
-      {s.demo ? <p className="notice">{text.quiz.readonly}</p> : <>
-        <label className="field">{text.quiz.date}<input type="date" value={visitDate} min={s.rows.at(-1)?.date}
+      {visit && !s.demo && <>
+        <p className="muted">{text.quiz.source}</p>
+        <label className="field">{text.quiz.date}<input type="date" value={visitDate} min={addOneDay(s.rows.at(-1)!.date)}
           onChange={event => setVisitDate(event.target.value)}/></label>
-        <Button type="button" disabled={!preview || !visitDate} onClick={addToHistory}>{text.quiz.add}</Button>
+        {visit.error && <p role="alert" className="error">{visit.error}</p>}
       </>}
-      <Button type="button" variant="ghost" onClick={() => { setAnswers({}); setStep(0); setPreview(null) }}>{text.quiz.restart}</Button>
+      {visit?.preview && <ResultsPreview prediction={visit.preview}/>}
+      {visit?.rows && <Button type="button" onClick={addToHistory}>{text.quiz.add}</Button>}
+      <Button type="button" variant="ghost" onClick={() => { setAnswers({}); setStep(0) }}>{text.quiz.restart}</Button>
     </div>}
-  </details>
+    <a href={s.current ? '#familia' : '#formulario'}>{text.general.steps[s.current ? 1 : 0]}</a>
+  </section>
 }
