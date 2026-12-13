@@ -534,13 +534,20 @@
     "fuera_rango": "El valor está fuera del rango permitido."
   },
   "compare": {
+    "activeProfile": "Caso activo en la demo",
+    "otherProfile": "Comparar con",
     "title": "Comparar dos visitas",
     "first": "Primera visita seleccionada",
     "second": "Segunda visita seleccionada",
     "horizon": "Horizonte",
     "caution": "La comparación describe dos estimaciones calculadas en momentos distintos; no es un escenario causal ni una recomendación.",
     "cellNote": "En cada celda se muestran, en este orden, la estimación de la primera y de la segunda visita.",
-    "requireTwo": "Registra dos o más visitas para comparar estimaciones."
+    "requireTwo": "Registra dos o más visitas para comparar estimaciones.",
+    "trends": "Evolución de los dos perfiles",
+    "explanation": "Cada punto corresponde a una visita. El día 0 es la primera visita de cada persona. El horizonte se cuenta desde cada visita y solo afecta a las estimaciones.",
+    "measured": "Medición en cada visita",
+    "latest": "Primer evento estimado desde la última visita",
+    "single": "Solo hay una visita. Aún no se puede ver una tendencia."
   },
   "quiz": {
     "title": "Cuestionario simplificado, una pregunta cada vez",

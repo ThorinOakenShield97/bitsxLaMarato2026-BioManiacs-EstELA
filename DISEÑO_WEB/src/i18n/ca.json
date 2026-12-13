@@ -534,13 +534,20 @@
     "fuera_rango": "El valor és fora de l’interval permès."
   },
   "compare": {
+    "activeProfile": "Cas actiu a la demo",
+    "otherProfile": "Compara amb",
     "title": "Compara dues visites",
     "first": "Primera visita seleccionada",
     "second": "Segona visita seleccionada",
     "horizon": "Horitzó",
     "caution": "La comparació descriu dues estimacions calculades en moments diferents; no és un escenari causal ni una recomanació.",
     "cellNote": "A cada cel·la es mostren, en aquest ordre, l’estimació de la primera i de la segona visita.",
-    "requireTwo": "Registra dues visites o més per comparar estimacions."
+    "requireTwo": "Registra dues visites o més per comparar estimacions.",
+    "trends": "Evolució dels dos perfils",
+    "explanation": "Cada punt correspon a una visita. El dia 0 és la primera visita de cada persona. L’horitzó es compta des de cada visita i només afecta les estimacions.",
+    "measured": "Mesura a cada visita",
+    "latest": "Primer esdeveniment estimat des de la darrera visita",
+    "single": "Només hi ha una visita. Encara no es pot veure cap tendència."
   },
   "quiz": {
     "title": "Qüestionari simplificat, una pregunta cada vegada",

@@ -141,7 +141,7 @@ export function Shell({ s }: { s: Session }) {
           <Banner s={s} showResults={!isCore && !isDemo}/>
           {language === 'ca' && <p className="warning">{text.review}</p>}
           <AccessiblePalette.Provider value={enabled}>
-            <Screen key={s.demo?.id ?? "session"} page={page} s={s}/>
+            <Screen key={page === "comparacion" ? page : s.demo?.id ?? "session"} page={page} s={s}/>
           </AccessiblePalette.Provider>
         </section>
 

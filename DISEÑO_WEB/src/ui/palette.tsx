@@ -13,8 +13,8 @@ const symbols = [
   'M-2 -6H2V-2H6V2H2V6H-2V2H-6V-2H-2Z',
 ]
 
-export function Marker({ index, x=0, y=0, scale=1 }: { index: number; x?: number; y?: number; scale?: number }) {
-  return <path transform={`translate(${x} ${y}) scale(${scale})`} d={symbols[index]} fill={accessibleColors[index]}/>
+export function Marker({ index, x=0, y=0, scale=1, fill }: { index: number; x?: number; y?: number; scale?: number; fill?: string }) {
+  return <path transform={`translate(${x} ${y}) scale(${scale})`} d={symbols[index]} fill={fill ?? accessibleColors[index]}/>
 }
 
 export function usePalettePreference() {

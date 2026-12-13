@@ -4,6 +4,7 @@ import { number, percent, probabilities } from '@/domain/display'
 import { predictAllVisits, type Prediction } from '@/engine'
 import type { Session } from '@/state/session'
 import { exported, text } from '@/i18n/localized'
+import { ProfileCharts } from './profileCharts'
 import { Grid } from './grid'
 
 const featureKeys = ['edad','meses_inicio','bulbar','respiratoria','motora','vc','cambio_peso'] as const
@@ -55,17 +56,30 @@ export function Comparison({ s }: { s: Session }) {
 }
 
 function DemoComparison({ s }: { s: Session }) {
-  const [other,setOther] = useState(demos.find(d=>d !== s.demo)!)
+  const [selected,setSelected] = useState(demos.find(d=>d !== s.demo)!)
+  const other = selected === s.demo ? demos.find(d=>d!==s.demo)! : selected
   const a = s.predictions.at(-1)!
-  const b = predictAllVisits(s.model,other).at(-1)!
+  const otherVisits = predictAllVisits(s.model,other)
+  const b = otherVisits.at(-1)!
   return <div className="stack">
     <section className="card">
-      <h2>{text.pro.demoCompare}</h2>
-      <label className="field">{text.pages.comparacion}
-        <select value={other.id} onChange={e=>setOther(demos.find(d=>d.id===e.target.value)!)}>
+      <h2>{s.demo!.alias} · {other.alias}</h2>
+      <div className="fields">
+      <label className="field">{text.compare.activeProfile}
+        <select value={s.demo!.id} onChange={e=>s.choose(demos.find(d=>d.id===e.target.value)!)}>
+          {demos.filter(d=>d!==other).map(d=><option key={d.id} value={d.id}>{exported(d.descripcion)}</option>)}
+        </select>
+      </label>
+      <label className="field">{text.compare.otherProfile}
+        <select value={other.id} onChange={e=>setSelected(demos.find(d=>d.id===e.target.value)!)}>
           {demos.filter(d=>d!==s.demo).map(d=><option key={d.id} value={d.id}>{exported(d.descripcion)}</option>)}
         </select>
       </label>
+      </div>
+    </section>
+    <ProfileCharts profiles={[{name:s.demo!.alias,visits:s.predictions},{name:other.alias,visits:otherVisits}]}/>
+    <section className="card">
+      <h2>{text.pro.demoCompare}</h2>
       <Grid headers={[text.change.variable,s.demo!.alias,other.alias]}
         rows={featureKeys.map(k=>[text.labels[k],value(a,k),value(b,k)])}/>
     </section>

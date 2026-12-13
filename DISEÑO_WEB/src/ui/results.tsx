@@ -1,4 +1,4 @@
-import { AccessiblePalette, Marker } from './palette'
+import { AccessiblePalette, accessibleColors, Marker } from './palette'
 import { useContext, useId, useState } from 'react'
 import { months, finalMonth } from '@/content/portal'
 import { allocate, frequency, percent, probabilities, number, type Valid } from '@/domain/display'
@@ -102,9 +102,10 @@ function Pictogram({ values }: { values: number[] }) {
     <desc id={id+'-summary'}>{text.access.icons} · {counts.map((n,i) => text.family.events[i] + ' ' + n).join('. ')}</desc>
     <defs><g id={id}><circle cx="10" cy="4" r="3.1"/>
       <path d="M7 8h6q4 0 4 4v5h-3v-5h-1v11h-2.6v-6h-.8v6H7V12H6v5H3v-5q0-4 4-4Z"/></g></defs>
-    {icons.map((c,i) => accessible
-      ? <Marker key={i} index={c} x={i%10*20+10} y={Math.floor(i/10)*24+12} scale={1.45}/>
-      : <use href={'#' + id} key={i} x={i%10*20} y={Math.floor(i/10)*24} fill={color(c)}/>)}
+    {icons.map((c,i) => <g key={i} transform={`translate(${i%10*20} ${Math.floor(i/10)*24})`}>
+      <use href={'#' + id} fill={accessible ? accessibleColors[c] : color(c)}/>
+      {accessible && <Marker index={c} x={10} y={12} scale={0.45} fill="white"/>}
+    </g>)}
   </svg>
 }
 
