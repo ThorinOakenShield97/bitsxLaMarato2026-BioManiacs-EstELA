@@ -317,9 +317,6 @@
     "brandSubtitle": "visita compartida",
     "localCalculation": "Càlcul en aquest dispositiu",
     "activeModel": "Dades d’entrenament",
-    "comingSoon": "aviat",
-    "modelPickerNote": "Podràs aplicar un model propi de l’hospital quan estigui disponible.",
-    "hospitalModel": "Model entrenat per l’hospital",
     "helpLink": "Com funciona",
     "helpEyebrow": "Informació per a pacients, famílies i professionals",
     "helpIntro": "Una guia breu per entendre què calcula el portal, com llegir-ne els resultats i quines preguntes no pot respondre.",
@@ -715,5 +712,38 @@
         ]
       }
     ]
+  },
+  "training": {
+    "draft": "En obrir la demo es tancarà el formulari i es perdran els canvis sense calcular. Vols continuar?",
+    "open": "Carrega dades o perfil JSON",
+    "title": "Ajusta el model a l’hospital",
+    "intro": "Pots entrenar una capa de recalibratge amb seguiments de l’hospital o importar un perfil ja ajustat. Es modifica la probabilitat mensual dels esdeveniments mitjançant interceptes. Es conserven els arbres XGBoost de PRO-ACT.",
+    "privacy": "Utilitza dades sense identificadors personals. Només es desa el perfil agregat si el descarregues.",
+    "format": "Format i requisits del JSON",
+    "contract": "Utilitza la plantilla amb format ela-m3-datos-1. Substitueix tots els registres i marca sintetico com a false per a dades del centre. Inclou una visita per persona, sense esdeveniments previs, amb un id numèric anònim únic. Indica les set variables en la data de la visita. Utilitza null per als valors absents. El canvi de pes es calcula des del primer pes vàlid.",
+    "outcome": "Indica a dias el temps fins al primer esdeveniment o el darrer seguiment sense esdeveniment. A evento utilitza un d’aquests codis.",
+    "rules": "Entre 20 i 5.000 persones. Cada causa necessita 20 esdeveniments en 12 mesos per ajustar el seu intercept. La resta d’interceptes queden a zero, tot i que les probabilitats poden canviar. Es rebutgen ajustos superiors a ±1,5. Els perfils d’altres models són incompatibles.",
+    "template": "Descarrega la plantilla JSON",
+    "example": "Prova amb 300 casos ficticis",
+    "input": "Dades o perfil del centre (.json, màxim 5 MB)",
+    "busy": "Processant en aquest dispositiu…",
+    "excluded": "Persones sense un mes complet de seguiment ni esdeveniment, excloses",
+    "eventsTitle": "Primer esdeveniment en 12 mesos",
+    "fit": "Ajusta l’intercept",
+    "train": "Entrena l’ajust local",
+    "apply": "Activa el perfil en aquesta sessió",
+    "save": "Descarrega el perfil JSON",
+    "active": "PRO-ACT + centre",
+    "demo": "PRO-ACT + demo",
+    "warning": "Ajust experimental del model PRO-ACT sense validació independent. No s’ha demostrat una millora del rendiment.",
+    "metrics": "Les mètriques següents corresponen al model original de PRO-ACT. No avaluen el perfil actiu.",
+    "syntheticOnly": "El perfil fictici només s’activa a la demo. Es retira en sortir-ne.",
+    "invalid": "Comprova el format de la plantilla, els camps i els intervals. Calen entre 20 i 5.000 registres.",
+    "duplicate": "Hi ha un id repetit. Inclou una sola visita per persona.",
+    "few": "Falten persones amb seguiment avaluable. En calen almenys 20.",
+    "events": "Cap causa arriba als 20 esdeveniments necessaris en 12 mesos.",
+    "limit": "No s’ha obtingut un ajust estable dins de ±1,5. Revisa la cohort i els desenllaços.",
+    "profile": "El perfil és incompatible amb aquesta versió de XGBoost o incompleix els límits d’ajust.",
+    "file": "El fitxer supera els 5 MB."
   }
 }

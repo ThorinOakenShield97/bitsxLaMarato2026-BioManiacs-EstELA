@@ -1,3 +1,4 @@
+import type { CenterProfile } from './center'
 export const FEATURE_NAMES = ['edad', 'meses_inicio', 'bulbar', 'respiratoria', 'motora', 'vc', 'cambio_peso'] as const
 export const LABELS = ['sin_evento', 'gastrostomia', 'ventilacion', 'ambas', 'muerte'] as const
 
@@ -33,6 +34,7 @@ export interface Booster {
 }
 
 export interface Model {
+  center?: CenterProfile
   version: string
   nombre: string
   sha256: string

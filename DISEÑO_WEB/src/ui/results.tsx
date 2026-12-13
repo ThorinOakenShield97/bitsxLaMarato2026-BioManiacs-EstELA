@@ -55,6 +55,7 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
       <summary>{text.pro.modelInfoTitle}</summary>
       <div className="stack">
         <p>{text.pro.modelInfoMethod}</p>
+        {s.model.center && <p className="notice">{text.training.metrics}</p>}
         <p>{text.pro.modelInfoValidation}</p>
         <div className="scroll" tabIndex={0} role="region" aria-label={text.pro.modelInfoTable}>
           <table>
@@ -126,7 +127,7 @@ export function Family({ s, v, includeQuestionnaire = false }: { s: Session; v: 
   const timelineMax = Math.max(0, ...timelinePoints.flatMap(point => point.values))
   const focusedTimelineMax = Math.min(1, Math.max(0.05, Math.ceil(timelineMax * 20) / 20))
   return <div className="family stack">
-    {includeQuestionnaire && <Questionnaire s={s}/>}
+    {includeQuestionnaire && <Questionnaire key={JSON.stringify(s.model.center?.delta)} s={s}/>}
     <p>{text.family.intro}</p><p>{text.family.explain}</p>
     <details className="card">
       <summary>{text.family.modelInfoTitle}</summary>

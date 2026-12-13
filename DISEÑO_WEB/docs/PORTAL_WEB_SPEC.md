@@ -6,7 +6,7 @@ Se conserva la identidad visual desarrollada en `modelo_THORIN_CODEX` y el flujo
 
 ## Integración XGBoost
 
-El motor TypeScript ejecuta localmente el booster incluido en `model/xgboost/model.json`; no realiza llamadas de red. La ficha y las pantallas usan el contrato descrito en `MODEL_SPEC.md`. Los elementos propios del modelo logístico (contribuciones al logit, análisis de decisión, ajuste por centro) se eliminan de esta integración porque no son explicaciones respaldadas por el XGBoost.
+El motor TypeScript ejecuta localmente el booster incluido en `model/xgboost/model.json`; no realiza llamadas de red. La ficha y las pantallas usan el contrato descrito en `MODEL_SPEC.md`. Los elementos propios del modelo logístico (contribuciones al logit, análisis de decisión, perfiles de centro del modelo logístico) se eliminan de esta integración porque no son explicaciones respaldadas por el XGBoost.
 
 ## Flujo de datos
 
@@ -15,3 +15,5 @@ El profesional introduce edad basal, duración de síntomas y subescalas bulbar,
 ## Alcance clínico
 
 La estimación acompaña una conversación compartida. Predice eventos y tratamientos registrados en PRO-ACT, no su necesidad clínica ni cuándo iniciarlos. La evaluación es interna, exploratoria y no externa; sus métricas no son una certeza individual.
+
+El ajuste local experimental de XGBoost utiliza su propio formato y se describe en [el contrato del modelo](MODEL_SPEC.md).

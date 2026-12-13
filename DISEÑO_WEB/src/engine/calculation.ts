@@ -41,6 +41,7 @@ function scoresForMonth(model: Model, features: number[]) {
   const margins = [...base]
   const { trees, tree_info: groups } = model.booster.learner.gradient_booster.model
   trees.forEach((tree, i) => { margins[groups[i]] += treeValue(tree, features) })
+  model.center?.delta.forEach((offset,i)=>{ margins[i+1] += offset })
   return { margins, probabilities: softmax(margins) }
 }
 

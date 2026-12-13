@@ -486,3 +486,21 @@ input[type=file]::file-selector-button { cursor: pointer; min-height: 44px; padd
   .visit-delta { grid-column: 2; grid-row: 1; }
   .visit-range .visit-axis { grid-row: 1; }
 }
+
+.training-dialog {
+  position: fixed; inset: 0; margin: auto; width: min(660px,94vw); max-height: 88dvh;
+  border: 1px solid var(--portal-line); border-radius: 18px; padding: clamp(16px,3vw,28px);
+  background: white; color: var(--portal-ink); box-shadow: 0 20px 70px #112c4640;
+  overflow-y: auto; font-size: .92rem; line-height: 1.55;
+}
+.training-dialog::backdrop { background: rgb(18 43 63 / 38%); }
+.training-dialog h2 { font-size: 1.35rem; }
+.training-dialog details { background: var(--portal-wash); border-radius: 10px; padding: 8px 14px; }
+.training-dialog details p, .training-dialog ul { margin-block: 10px; }
+.training-dialog code { font-size: .84rem; overflow-wrap: anywhere; }
+.training-dialog input[type=file] { max-width: 100%; padding: 6px; border: 1px dashed #7c999c; }
+.training-dialog .row { gap: 6px; }
+.training-dialog .bg-primary, .model-picker-menu .bg-primary { background: var(--portal-ink); color: white; }
+.training-dialog .bg-primary:hover, .model-picker-menu .bg-primary:hover { background: #285b78; }
+.profile-note { margin: 12px 0; }
+.profile-note p { margin-block: 4px; }

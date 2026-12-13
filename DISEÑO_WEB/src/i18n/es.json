@@ -171,9 +171,6 @@
     "brandSubtitle": "visita compartida",
     "localCalculation": "Cálculo en este dispositivo",
     "activeModel": "Datos de entrenamiento",
-    "comingSoon": "próximamente",
-    "modelPickerNote": "Podrás aplicar un modelo propio del hospital cuando esté disponible.",
-    "hospitalModel": "Modelo entrenado por el hospital",
     "helpLink": "Cómo funciona",
     "helpEyebrow": "Información para pacientes, familias y profesionales",
     "helpIntro": "Una guía breve para entender qué calcula el portal, cómo leer sus resultados y qué cosas no puede responder.",
@@ -715,5 +712,38 @@
         ]
       }
     ]
+  },
+  "training": {
+    "draft": "Al abrir la demo se cerrará el formulario y se perderán los cambios sin calcular. ¿Continuar?",
+    "open": "Cargar datos o perfil JSON",
+    "title": "Ajustar el modelo al hospital",
+    "intro": "Puedes entrenar una capa de recalibración con seguimientos del hospital o importar un perfil ya ajustado. Se modifica la probabilidad mensual de los eventos mediante interceptos. Los árboles XGBoost de PRO-ACT se conservan.",
+    "privacy": "Usa datos sin identificadores personales. Solo se guarda el perfil agregado si lo descargas.",
+    "format": "Formato y requisitos del JSON",
+    "contract": "Usa la plantilla con formato ela-m3-datos-1. Sustituye todos los registros y marca sintetico como false para datos del centro. Incluye una visita por persona, sin eventos previos, con un id numérico anónimo único. Indica las siete variables en la fecha de la visita. Usa null para valores ausentes. El cambio de peso se calcula desde el primer peso válido.",
+    "outcome": "Indica en dias el tiempo hasta el primer evento o el último seguimiento sin evento. En evento usa uno de estos códigos.",
+    "rules": "Entre 20 y 5.000 personas. Cada causa necesita 20 eventos en 12 meses para ajustar su intercepto. Los demás interceptos quedan a cero, aunque las probabilidades pueden cambiar. Se rechazan ajustes superiores a ±1,5. Los perfiles de otros modelos son incompatibles.",
+    "template": "Descargar plantilla JSON",
+    "example": "Probar con 300 casos ficticios",
+    "input": "Datos o perfil del centro (.json, máximo 5 MB)",
+    "busy": "Procesando en este dispositivo…",
+    "excluded": "Personas sin un mes completo de seguimiento ni evento, excluidas",
+    "eventsTitle": "Primer evento en 12 meses",
+    "fit": "Ajustar intercepto",
+    "train": "Entrenar ajuste local",
+    "apply": "Activar perfil en esta sesión",
+    "save": "Descargar perfil JSON",
+    "active": "PRO-ACT + centro",
+    "demo": "PRO-ACT + demo",
+    "warning": "Ajuste experimental del modelo PRO-ACT sin validación independiente. No se ha demostrado una mejora del rendimiento.",
+    "metrics": "Las métricas siguientes corresponden al modelo original de PRO-ACT. No evalúan el perfil activo.",
+    "syntheticOnly": "El perfil ficticio solo se activa en la demo. Se retira al salir de ella.",
+    "invalid": "Comprueba el formato de la plantilla, los campos y sus rangos. Se requieren entre 20 y 5.000 registros.",
+    "duplicate": "Hay un id repetido. Incluye una sola visita por persona.",
+    "few": "Faltan personas con seguimiento evaluable. Se requieren al menos 20.",
+    "events": "Ninguna causa alcanza los 20 eventos necesarios en 12 meses.",
+    "limit": "No se obtuvo un ajuste estable dentro de ±1,5. Revisa la cohorte y los desenlaces.",
+    "profile": "El perfil es incompatible con esta versión de XGBoost o incumple los límites de ajuste.",
+    "file": "El archivo supera los 5 MB."
   }
 }

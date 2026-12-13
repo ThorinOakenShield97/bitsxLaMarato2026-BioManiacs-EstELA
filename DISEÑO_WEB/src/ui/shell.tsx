@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Building2, ChevronDown, CircleHelp, Check, Palette, Plus } from 'lucide-react'
+import { CircleHelp, Check, Palette, Plus } from 'lucide-react'
 import i18n from '@/i18n'
 import type { Session } from '@/state/session'
 import { AccessiblePalette, usePalettePreference } from './palette'
+import { TrainingPicker, ProfileNote } from './training'
 import { Banner, Screen } from './portal'
 import { text } from '@/i18n/localized'
 import { currentPage, pages, type Page } from '@/features/pages'
@@ -53,21 +54,7 @@ export function Shell({ s }: { s: Session }) {
       </a>
       <div className="top-actions">
         <span className="privacy-label"><span aria-hidden="true">●</span>{text.general.localCalculation}</span>
-        <details className="model-picker">
-          <summary className="model-picker-trigger" title={text.general.modelPickerNote}>
-            <Building2 size={16} aria-hidden="true"/>
-            <span className="model-picker-copy"><small>{text.general.activeModel}</small><strong>PRO-ACT</strong></span>
-            <ChevronDown size={15} aria-hidden="true"/>
-          </summary>
-          <div className="model-picker-menu">
-            <p className="model-picker-current">{text.general.activeModel} · PRO-ACT<br/><strong>{s.model.nombre}</strong></p>
-            <div className="model-picker-future">
-              <span>{text.general.hospitalModel}</span>
-              <span className="coming-soon">{text.general.comingSoon}</span>
-              <small>{text.general.modelPickerNote}</small>
-            </div>
-          </div>
-        </details>
+        <TrainingPicker s={s}/>
         <a className="help-link" href="#ayuda" aria-current={isHelp ? 'page' : undefined}>
           <CircleHelp size={17} aria-hidden="true"/>{text.general.helpLink}
         </a>
@@ -138,6 +125,7 @@ export function Shell({ s }: { s: Session }) {
             </div>
             {page === 'formulario' && <p className="section-explainer">{text.general.formHint}</p>}
           </div>
+          <ProfileNote model={s.model}/>
           <Banner s={s} showResults={!isCore && !isDemo}/>
           {language === 'ca' && <p className="warning">{text.review}</p>}
           <AccessiblePalette.Provider value={enabled}>
@@ -146,7 +134,7 @@ export function Shell({ s }: { s: Session }) {
         </section>
 
         <footer className="site-footer">
-          <span>{text.footer}</span>
+          <span>{s.model.center ? text.training.warning : text.footer}</span>
           <div className="footer-links">
             <a href="#cientifico">{text.general.methodContext}</a>
           </div>

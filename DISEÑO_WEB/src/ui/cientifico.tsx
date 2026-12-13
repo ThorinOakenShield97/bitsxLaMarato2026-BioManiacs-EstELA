@@ -15,6 +15,7 @@ export function Science({ s }: { s: Session }) {
   ]
   return <div className="stack">
     <section className="card"><h2>{text.pro.modelInfoTitle}</h2>
+      {s.model.center && <p className="notice">{text.training.metrics}</p>}
       <p>{text.pro.modelInfoMethod}</p><p>{text.pro.modelInfoValidation}</p>
       <Grid headers={[text.pro.modelInfoMetric, text.pro.modelInfoValue]} rows={rows}/>
       <p className="muted">{text.pro.modelInfoInterpretation}</p>

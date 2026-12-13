@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react'
+import type { CenterProfile } from '@/engine/center'
 import { dataQuality, predictAllVisits, type Model } from '@/engine'
 import { asPatient, type FormData, type History } from '@/domain/clinical'
 import type { Demo } from '@/content/portal'
 import { text } from '@/i18n/localized'
 
-export function useSession(model: Model, initialDemo?: Demo) {
+export function useSession(base: Model, initialDemo?: Demo) {
+  const [center,setCenter] = useState<CenterProfile>()
+  const model = useMemo(()=>center ? {...base,center} : base,[base,center])
   const [history, setHistory] = useState<History>({ id: '', entries: [] })
   const rows = history.entries
   const [demo, setDemo] = useState<Demo | undefined>(initialDemo)
@@ -18,14 +21,16 @@ export function useSession(model: Model, initialDemo?: Demo) {
   const update = (entries: FormData[], i: number) => {
     const id = entries.length ? history.id || crypto.randomUUID() : ''
     setHistory({ id, entries })
+    if (center?.sintetico) setCenter(undefined)
     setDemo(undefined)
     select(Math.max(0, Math.min(i, entries.length - 1)))
   }
   const choose = (entry?: Demo) => {
+    if (!entry && center?.sintetico) setCenter(undefined)
     setDemo(entry)
     select(Math.max(0, (entry?.registros.length ?? rows.length) - 1))
   }
-  return { original: predictions, patient, rows, update, demo, choose, predictions, quality, index,
+  return { setCenter, patient, rows, update, demo, choose, predictions, quality, index,
     select, names, model, current: predictions[index] }
 }
 export type Session = ReturnType<typeof useSession>

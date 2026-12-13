@@ -7,6 +7,7 @@ import { months } from '@/content/portal'
 import { number, percent, probabilities } from '@/domain/display'
 import { avisos, exported, text, limitaciones } from '@/i18n/localized'
 import { Button } from './button'
+import { ProfileNote } from './training'
 import { Graphic, cumulative, longitudinal } from './figures'
 import { label } from './common'
 
@@ -33,6 +34,7 @@ function reportDocument({s,horizon,accessible}: Selection) {
     <body>
       <h1>{text.report.title} · {s.names[s.index]}</h1>
       {s.demo && <aside>{text.general.synthetic} · {exported(s.demo.descripcion)}</aside>}
+      <ProfileNote model={s.model}/>
       <p>{text.general.prototype}</p><p>{text.general.scope}</p>
       <section><h2>{text.general.dataStatus}</h2>
         <p>{text.report.source} · {s.demo ? text.general.synthetic : v.visita_agregada.autoinforme ? text.form.autoinforme : text.report.clinical}</p>

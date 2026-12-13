@@ -90,7 +90,7 @@ export function Clinical({ s }: { s: Session }) {
   const q3Options = [['no_consta', text.form.noConsta], ...[0, 1, 2, 3, 4].map(n => [String(n), String(n)])]
   const q5bOptions = [['no_consta', text.form.noConsta], ['no', text.form.no], ['si', text.form.si]]
 
-  return <form className="stack clinical-editor" autoComplete="off" noValidate onSubmit={submit}>
+  return <form className="stack clinical-editor" onChange={event=>{event.currentTarget.dataset.dirty = "true"}} autoComplete="off" noValidate onSubmit={submit}>
     <fieldset className="card profile-card">
       <legend>{text.form.context}</legend>
       <div className="fields clinical-profile-grid">
