@@ -1,6 +1,6 @@
 import {
   House, ClipboardList, ListChecks, ChartSpline, Users, History, CircleHelp,
-  Microscope, Printer, Presentation, type LucideIcon,
+  Microscope, Printer, Presentation, ArrowLeftRight, GitCompare, type LucideIcon,
 } from 'lucide-react'
 import type es from '@/i18n/es.json'
 
@@ -12,6 +12,8 @@ export const pages = {
   prediccion: ChartSpline,
   familia: Users,
   evolucion: History,
+  cambios: ArrowLeftRight,
+  comparacion: GitCompare,
   cientifico: Microscope,
   informe: Printer,
   demo: Presentation,

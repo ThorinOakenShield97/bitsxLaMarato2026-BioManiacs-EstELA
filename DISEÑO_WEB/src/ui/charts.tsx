@@ -1,19 +1,19 @@
 import { useId } from 'react'
 import type { ReactNode } from 'react'
-import { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
+import { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
 import type { Session } from '@/state/session'
 import { finalMonth } from '@/content/portal'
 import { number, percent, type Valid } from '@/domain/display'
 import { text } from '@/i18n/localized'
 
-type Series = { name: string; color: number }
+type Series = { name: string; color: number; dash?: string }
 type Point = { x: string; values: (number | null)[] }
 export const color = (i: number) => 'var(--series-' + i + ')'
 
-export function Plot({ title, series, points, probability = false, axis, probabilityDomain, scaleControls, scaleNote,
+export function Plot({ title, series, points, probability = false, axis, probabilityDomain, scaleControls, scaleNote, selectedX,
   card = true, showTitle = true }: {
   title: string; series: Series[]; points: Point[]; probability?: boolean; axis?: string
-  probabilityDomain?: [number, number]; scaleControls?: ReactNode; scaleNote?: string
+  probabilityDomain?: [number, number]; scaleControls?: ReactNode; scaleNote?: string; selectedX?: string
   card?: boolean; showTitle?: boolean
 }) {
   const description = useId()
@@ -42,8 +42,9 @@ export function Plot({ title, series, points, probability = false, axis, probabi
           <YAxis width={55} tick={{fill:"#334155"}} fontSize={12} tickFormatter={format}
             domain={probability ? probabilityDomain ?? [0,1] : ['auto','auto']}/>
           <Tooltip formatter={v => format(Number(v))}/>
+          {selectedX && <ReferenceLine x={selectedX} stroke="#506c7a" strokeDasharray="4 4"/>}
           {series.map((line,i) => <Line key={line.name} dataKey={'values[' + i + ']'} name={line.name}
-            isAnimationActive={false} stroke={color(line.color)} strokeWidth={2.5} dot={{ r: 3 }}/>)}
+            isAnimationActive={false} stroke={color(line.color)} strokeWidth={2.5} strokeDasharray={line.dash} dot={{ r: 3 }}/>)}
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -58,10 +59,18 @@ export function Plot({ title, series, points, probability = false, axis, probabi
 }
 
 function eventSeries(s: Session) {
-  return s.model.categorias.map((key,i) => ({ name: text.events[key], color: i }))
+  const styles: Record<string, { color: number; dash?: string }> = {
+    sin_evento: { color: 0, dash: '2 3' },
+    solo_gastrostomia: { color: 1 },
+    solo_vni: { color: 2, dash: '7 4' },
+    ambos: { color: 3, dash: '2 3' },
+    muerte: { color: 4, dash: '8 3 2 3' },
+  }
+  return s.model.categorias.map(key => ({ name: text.events[key], ...styles[key] }))
 }
-export function Curves({ s, v, plain = false }: { s: Session; v: Valid; plain?: boolean }) {
-  return <Plot title={text.pro.curves} series={eventSeries(s)} probability card={!plain} showTitle={!plain}
+export function Curves({ s, v, plain = false, selectedMonth }: { s: Session; v: Valid; plain?: boolean; selectedMonth?: number }) {
+  return <Plot title={text.pro.curveTitle} series={eventSeries(s)} probability card={!plain} showTitle={!plain}
+    axis={text.pro.curveAxis} selectedX={selectedMonth == null ? undefined : String(selectedMonth)}
     points={s.model.horizonte.valores_s.map((month,i) => ({ x: String(month), values: [v.S[i], ...v.cif[i]] }))}/>
 }
 

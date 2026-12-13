@@ -5,40 +5,47 @@ import type { Session } from '@/state/session'
 import { Curves, color, Plot } from './charts'
 import { VisitPicker, Warnings, label } from './common'
 import { text, limitaciones } from '@/i18n/localized'
+import { Questionnaire } from './questionnaire'
 import i18n from '@/i18n'
 
 
 function Professional({ s, v }: { s: Session; v: Valid }) {
-  const horizon = 6
+  const [horizon, setHorizon] = useState(6)
   const values = probabilities(v, horizon)
   const metrics = s.model.metricas
   return <>
     <section className="card">
-      <p className="eyebrow">{text.family.summaryEyebrow} · {horizon} {text.general.months}</p>
-      <h2>{text.family.firstEventUntil} {horizon} {text.general.months}</h2>
+      <div className="between horizon-heading">
+        <div><p className="eyebrow">{text.family.summaryEyebrow}</p>
+          <h2>{text.family.firstEventUntil} {horizon} {text.general.months}</h2></div>
+        <div className="horizon-picker" role="group" aria-label={text.pro.horizon}>
+          {months.map(m => <button key={m} type="button" aria-pressed={horizon === m}
+            onClick={() => setHorizon(m)}>{m} {text.general.months}</button>)}
+        </div>
+      </div>
+      <p className="muted">{text.pro.horizonNote}</p>
       <div className="family-key-risks">
         {values.map((p, index) => <div key={index}><span>{text.family.events[index]}</span><strong>{percent(p)}</strong></div>)}
       </div>
       <p className="muted">{text.general.note}</p>
     </section>
     <DataStatus s={s} v={v}/>
-    <details className="card professional-detail">
-      <summary>{text.pro.table}</summary>
-      <div className="professional-detail-content">
-        <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
-          <thead><tr><th>{text.pro.cause}</th>{months.map(m => <th key={m}>{m} {text.general.months}</th>)}</tr></thead>
-          <tbody>{s.model.categorias.map((key,i) => <tr key={key}><th>{text.events[key]}</th>
-            {months.map(m => <td key={m}>{percent(probabilities(v, m)[i])}</td>)}</tr>)}
-            <tr><th>{text.events.resp}</th>{months.map(m => <td key={m}>{percent(v.p_respiracion_antes_o_a_la_vez[m - 1])}</td>)}</tr>
-          </tbody>
-        </table></div>
-        <p className="muted">{text.general.note}</p>
+    <section className="card professional-visuals">
+      <div className="professional-visual-grid">
+        <div className="professional-curve"><Curves s={s} v={v} plain selectedMonth={horizon}/></div>
+        <div className="professional-horizon-table">
+          <h2>{text.pro.horizonTable}</h2>
+          <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
+            <thead><tr><th>{text.pro.cause}</th>{months.map(m => <th key={m}>{m} {text.general.months}</th>)}</tr></thead>
+            <tbody>{s.model.categorias.map((key,i) => <tr key={key}><th>{text.events[key]}</th>
+              {months.map(m => <td key={m}>{percent(probabilities(v, m)[i])}</td>)}</tr>)}
+              <tr><th>{text.events.resp}</th>{months.map(m => <td key={m}>{percent(v.p_respiracion_antes_o_a_la_vez[m - 1])}</td>)}</tr>
+            </tbody>
+          </table></div>
+          <p className="muted">{text.pro.sumNote}</p>
+        </div>
       </div>
-    </details>
-    <details className="card professional-detail">
-      <summary>{text.pro.curves}</summary>
-      <div className="professional-detail-content"><Curves s={s} v={v} plain/></div>
-    </details>
+    </section>
     <details className="card">
       <summary>{text.pro.modelInfoTitle}</summary>
       <div className="stack">
@@ -93,7 +100,7 @@ function Pictogram({ values }: { values: number[] }) {
   </svg>
 }
 
-export function Family({ s, v }: { s: Session; v: Valid }) {
+export function Family({ s, v, includeQuestionnaire = false }: { s: Session; v: Valid; includeQuestionnaire?: boolean }) {
   const causes = s.model.categorias.slice(1)
   const nutritionIndex = causes.indexOf('solo_gastrostomia')
   const timeline = months.filter(m => s.model.horizonte.valores_s.includes(m))
@@ -109,6 +116,7 @@ export function Family({ s, v }: { s: Session; v: Valid }) {
   const timelineMax = Math.max(0, ...timelinePoints.flatMap(point => point.values))
   const focusedTimelineMax = Math.min(1, Math.max(0.05, Math.ceil(timelineMax * 20) / 20))
   return <div className="family stack">
+    {includeQuestionnaire && <Questionnaire s={s}/>}
     <p>{text.family.intro}</p><p>{text.family.explain}</p>
     <details className="card">
       <summary>{text.family.modelInfoTitle}</summary>
@@ -174,6 +182,6 @@ export function Results({ s, personal }: { s: Session; personal: boolean }) {
     <VisitPicker s={s}/>
     {!v.aplica ? <section className="card"><h2>{text.general.notApplicable}</h2>
       <Warnings list={v.avisos}/></section>
-      : personal ? <Family v={v} s={s}/> : <Professional v={v} s={s}/>}
+      : personal ? <Family v={v} s={s} includeQuestionnaire/> : <Professional v={v} s={s}/>}
   </>
 }

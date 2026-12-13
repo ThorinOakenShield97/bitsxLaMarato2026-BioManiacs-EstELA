@@ -29,7 +29,19 @@
     "delta": "Canvi en punts percentuals",
     "top": "La contribució més gran al canvi de η correspon a",
     "same": "Sense canvis en el predictor lineal.",
-    "note": "Les contribucions expliquen el canvi del predictor lineal en log-odds. No se sumen com a probabilitats ni indiquen causalitat."
+    "note": "Les contribucions expliquen el canvi del predictor lineal en log-odds. No se sumen com a probabilitats ni indiquen causalitat.",
+    "title": "Canvis observats entre visites",
+    "fromVisit": "Visita inicial",
+    "toVisit": "Visita posterior",
+    "variable": "Variable derivada",
+    "first": "Valor inicial",
+    "last": "Valor posterior",
+    "difference": "Canvi observat",
+    "probabilities": "Distribució estimada per visita",
+    "caution": "Comparació descriptiva entre visites. No representa l’efecte d’una intervenció ni explica causalitat.",
+    "chooseFrom": "Tria la visita inicial",
+    "chooseTo": "Tria la visita posterior",
+    "requireTwo": "Registra dues visites o més per consultar aquesta secció."
   },
   "profiles": {
     "note": "Comparació de perfils; no és l’efecte d’una intervenció.",
@@ -146,7 +158,9 @@
     "clinical": "Equip clínic",
     "yes": "Sí",
     "no": "No",
-    "review": "Comprova la visita seleccionada abans d’imprimir. El fitxer pot contenir informació clínica."
+    "review": "Comprova la visita seleccionada abans d’imprimir. El fitxer pot contenir informació clínica.",
+    "downloadHtml": "Descarrega l’informe del pacient (HTML)",
+    "downloaded": "Informe HTML generat en aquest dispositiu."
   },
   "errors": {
     "required": "Completa aquest camp.",
@@ -411,7 +425,10 @@
     "previous": "Anterior",
     "next": "Següent",
     "visits": "visites avaluables",
-    "people": "persones"
+    "people": "persones",
+    "sidebarTools": "Eines",
+    "selectVisit": "Visita",
+    "noTwoVisits": "Necessites almenys dues visites per comparar l’evolució."
   },
   "pro": {
     "thresholds": "Llindars de l’indicador professional",
@@ -455,7 +472,13 @@
     "evaluableVisits": "Visites avaluables",
     "people": "Persones",
     "validationPartition": "Partició: 2.404 pacients per a l’ajust i 1.031 per a la selecció. Hi ha també una partició de 1.717 pacients, que ja s’havia consultat en comparacions prèvies de models.",
-    "validationHoldout": "Les mètriques principals provenen de la partició de selecció i poden ser optimistes. La partició addicional és interna a PRO-ACT, no una validació externa independent."
+    "validationHoldout": "Les mètriques principals provenen de la partició de selecció i poden ser optimistes. La partició addicional és interna a PRO-ACT, no una validació externa independent.",
+    "horizon": "Horitzó de predicció",
+    "horizonNote": "Selecciona 3, 6 o 12 mesos per actualitzar la distribució i el gràfic.",
+    "curveTitle": "Probabilitat acumulada mes a mes",
+    "horizonTable": "Probabilitats per horitzó",
+    "curveAxis": "Mesos des d’aquesta visita",
+    "sumNote": "Les cinc categories són excloents i sumen 100 %."
   },
   "review": "Text clínic pendent de revisió",
   "center": {
@@ -491,5 +514,176 @@
     "dato_antiguo": "No hi ha una mesura recent dins de la finestra prevista.",
     "cambio_peso_descartado": "El canvi supera el límit de qualitat i no s’utilitza.",
     "fuera_rango": "El valor és fora de l’interval permès."
+  },
+  "compare": {
+    "title": "Compara dues visites",
+    "first": "Primera visita seleccionada",
+    "second": "Segona visita seleccionada",
+    "horizon": "Horitzó",
+    "caution": "La comparació descriu dues estimacions calculades en moments diferents; no és un escenari causal ni una recomanació.",
+    "cellNote": "A cada cel·la es mostren, en aquest ordre, l’estimació de la primera i de la segona visita.",
+    "requireTwo": "Registra dues visites o més per comparar estimacions."
+  },
+  "quiz": {
+    "title": "Qüestionari simplificat, una pregunta cada vegada",
+    "intro": "Redacció simplificada de l’ALSFRS-R per orientar la conversa. No és la versió validada i les respostes pròpies poden diferir de les de l’equip.",
+    "progress": "Pregunta {{current}} de {{total}}",
+    "back": "Pregunta anterior",
+    "next": "Pregunta següent",
+    "finish": "Mostra el resum",
+    "restart": "Torna a començar",
+    "add": "Afegeix com a visita i actualitza l’estimació",
+    "date": "Data d’aquesta visita",
+    "complete": "Respostes completes",
+    "subscales": "Subescales calculades",
+    "source": "Aquesta visita quedarà marcada com a autoinformada. Si algun criteri indica un esdeveniment ja present, el model deixarà de ser aplicable des d’aquesta visita.",
+    "gastro": "Té una sonda de gastrostomia?",
+    "yes": "Sí",
+    "no": "No",
+    "choose": "Selecciona una resposta per continuar",
+    "preview": "Vista prèvia de l’estimació",
+    "readonly": "En un cas de demostració pots explorar el qüestionari, però no s’hi desaran canvis.",
+    "items": [
+      {
+        "key": "q1",
+        "title": "Parla",
+        "options": [
+          "Normal",
+          "Es noten algunes alteracions",
+          "M’entenen si repeteixo",
+          "Em recolzo en altres formes de comunicar-me",
+          "He perdut la parla útil"
+        ]
+      },
+      {
+        "key": "q2",
+        "title": "Saliva",
+        "options": [
+          "Normal",
+          "Una mica més de saliva; puc bavejar a la nit",
+          "Força saliva; bavejo una mica",
+          "Molta saliva; bavejo de vegades",
+          "Bavejo molt; sempre necessito un mocador"
+        ]
+      },
+      {
+        "key": "q3",
+        "title": "Empassar",
+        "options": [
+          "Normal",
+          "De vegades m’ennuego",
+          "He canviat la textura del menjar",
+          "Necessito alimentació per sonda com a complement",
+          "No menjo res per boca; només per sonda"
+        ]
+      },
+      {
+        "key": "q4",
+        "title": "Escriure a mà",
+        "options": [
+          "Normal",
+          "Lent o descuidat, però es llegeix tot",
+          "No es llegeixen totes les paraules",
+          "Puc agafar el bolígraf, però no escriure",
+          "No puc agafar el bolígraf"
+        ]
+      },
+      {
+        "key": "gastro",
+        "title": "Gastrostomia",
+        "options": [
+          "No té gastrostomia",
+          "Sí que té gastrostomia"
+        ]
+      },
+      {
+        "key": "q5",
+        "title": "Tallar el menjar i fer servir els coberts",
+        "options": [
+          "Normal",
+          "Una mica lent i maldestre, sense ajuda",
+          "Tallo gairebé tot, lentament i amb una mica d’ajuda",
+          "M’han de tallar el menjar; menjo sol, a poc a poc",
+          "M’han de donar el menjar"
+        ]
+      },
+      {
+        "key": "q6",
+        "title": "Vestir-se i rentar-se",
+        "options": [
+          "Normal",
+          "Sol, amb esforç o més a poc a poc",
+          "Ajuda de vegades o amb adaptacions",
+          "Necessito ajuda",
+          "Depenc completament"
+        ]
+      },
+      {
+        "key": "q7",
+        "title": "Girar-se al llit",
+        "options": [
+          "Normal",
+          "Una mica lent i maldestre, sense ajuda",
+          "Sol, amb molta dificultat",
+          "Començo però no acabo sol",
+          "No puc"
+        ]
+      },
+      {
+        "key": "q8",
+        "title": "Caminar",
+        "options": [
+          "Normal",
+          "Una mica de dificultat",
+          "Camino amb ajuda",
+          "Moc les cames, però no camino",
+          "No moc les cames"
+        ]
+      },
+      {
+        "key": "q9",
+        "title": "Pujar escales",
+        "options": [
+          "Normal",
+          "Lent",
+          "Una mica inestable o em canso",
+          "Necessito ajuda",
+          "No puc"
+        ]
+      },
+      {
+        "key": "q10",
+        "title": "Falta d’aire",
+        "options": [
+          "No",
+          "En caminar",
+          "En menjar, banyar-me o vestir-me",
+          "En repòs, assegut o estirat",
+          "Molta; es planteja ajuda per respirar"
+        ]
+      },
+      {
+        "key": "q11",
+        "title": "Respirar estirat",
+        "options": [
+          "Sense problema",
+          "Em costa una mica dormir; faig servir fins a 2 coixins",
+          "Necessito més de 2 coixins",
+          "Només puc dormir assegut",
+          "No puc dormir"
+        ]
+      },
+      {
+        "key": "q12",
+        "title": "Ajuda per respirar",
+        "options": [
+          "No en faig servir",
+          "En faig servir a estones (BiPAP)",
+          "En faig servir contínuament a la nit",
+          "En faig servir contínuament dia i nit",
+          "Ventilació invasiva (traqueostomia)"
+        ]
+      }
+    ]
   }
 }

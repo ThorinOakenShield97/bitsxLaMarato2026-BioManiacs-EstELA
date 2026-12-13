@@ -285,7 +285,10 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "visits": "visitas evaluables",
-    "people": "personas"
+    "people": "personas",
+    "sidebarTools": "Herramientas",
+    "selectVisit": "Visita",
+    "noTwoVisits": "Necesitas al menos dos visitas para comparar la evolución."
   },
   "pro": {
     "thresholds": "Umbrales del indicador profesional",
@@ -329,7 +332,13 @@
     "evaluableVisits": "Visitas evaluables",
     "people": "Personas",
     "validationPartition": "Partición: 2.404 pacientes para ajuste y 1.031 para selección. Hay además una partición de 1.717 pacientes, que ya se había consultado en comparaciones previas de modelos.",
-    "validationHoldout": "Las métricas principales proceden de la partición de selección y pueden ser optimistas. La partición adicional es interna a PRO-ACT, no una validación externa independiente."
+    "validationHoldout": "Las métricas principales proceden de la partición de selección y pueden ser optimistas. La partición adicional es interna a PRO-ACT, no una validación externa independiente.",
+    "horizon": "Horizonte de predicción",
+    "horizonNote": "Selecciona 3, 6 o 12 meses para actualizar la distribución y la gráfica.",
+    "curveTitle": "Probabilidad acumulada mes a mes",
+    "horizonTable": "Probabilidades por horizonte",
+    "curveAxis": "Meses desde esta visita",
+    "sumNote": "Las cinco categorías son excluyentes y suman 100 %."
   },
   "change": {
     "need": "Se necesitan dos visitas aplicables.",
@@ -338,7 +347,19 @@
     "delta": "Cambio en puntos porcentuales",
     "top": "La mayor contribución al cambio de η corresponde a",
     "same": "Sin cambios en el predictor lineal.",
-    "note": "Las contribuciones explican el cambio del predictor lineal en log-odds. No se suman como probabilidades ni indican causalidad."
+    "note": "Las contribuciones explican el cambio del predictor lineal en log-odds. No se suman como probabilidades ni indican causalidad.",
+    "title": "Cambios observados entre visitas",
+    "fromVisit": "Visita inicial",
+    "toVisit": "Visita posterior",
+    "variable": "Variable derivada",
+    "first": "Valor inicial",
+    "last": "Valor posterior",
+    "difference": "Cambio observado",
+    "probabilities": "Distribución estimada por visita",
+    "caution": "Comparación descriptiva entre visitas. No representa el efecto de una intervención ni explica causalidad.",
+    "chooseFrom": "Elige la visita inicial",
+    "chooseTo": "Elige la visita posterior",
+    "requireTwo": "Registra dos o más visitas para consultar esta sección."
   },
   "profiles": {
     "note": "Comparación de perfiles; no es el efecto de una intervención.",
@@ -455,7 +476,9 @@
     "clinical": "Equipo clínico",
     "yes": "Sí",
     "no": "No",
-    "review": "Comprueba la visita seleccionada antes de imprimir. El archivo puede contener información clínica."
+    "review": "Comprueba la visita seleccionada antes de imprimir. El archivo puede contener información clínica.",
+    "downloadHtml": "Descargar informe del paciente (HTML)",
+    "downloaded": "Informe HTML generado en este dispositivo."
   },
   "review": "Texto clínico pendiente de revisión",
   "center": {
@@ -491,5 +514,176 @@
     "dato_antiguo": "No hay una medición reciente dentro de la ventana prevista.",
     "cambio_peso_descartado": "El cambio supera el límite de calidad y no se usa.",
     "fuera_rango": "El valor está fuera del rango permitido."
+  },
+  "compare": {
+    "title": "Comparar dos visitas",
+    "first": "Primera visita seleccionada",
+    "second": "Segunda visita seleccionada",
+    "horizon": "Horizonte",
+    "caution": "La comparación describe dos estimaciones calculadas en momentos distintos; no es un escenario causal ni una recomendación.",
+    "cellNote": "En cada celda se muestran, en este orden, la estimación de la primera y de la segunda visita.",
+    "requireTwo": "Registra dos o más visitas para comparar estimaciones."
+  },
+  "quiz": {
+    "title": "Cuestionario simplificado, una pregunta cada vez",
+    "intro": "Redacción simplificada de ALSFRS-R para orientar la conversación. No es la versión validada y las respuestas propias pueden diferir de las del equipo.",
+    "progress": "Pregunta {{current}} de {{total}}",
+    "back": "Pregunta anterior",
+    "next": "Siguiente pregunta",
+    "finish": "Ver resumen",
+    "restart": "Empezar de nuevo",
+    "add": "Añadir como visita y actualizar estimación",
+    "date": "Fecha de esta visita",
+    "complete": "Respuestas completas",
+    "subscales": "Subescalas calculadas",
+    "source": "Esta visita quedará marcada como autoinformada. Si algún criterio indica un evento ya presente, el modelo dejará de aplicar desde esta visita.",
+    "gastro": "¿Tiene una sonda de gastrostomía?",
+    "yes": "Sí",
+    "no": "No",
+    "choose": "Selecciona una respuesta para continuar",
+    "preview": "Vista previa de la estimación",
+    "readonly": "En un caso de demostración puedes explorar el cuestionario, pero no se guardan cambios en el ejemplo.",
+    "items": [
+      {
+        "key": "q1",
+        "title": "Habla",
+        "options": [
+          "Normal",
+          "Se notan algunas alteraciones",
+          "Me entienden si repito",
+          "Me apoyo en otras formas de comunicarme",
+          "He perdido el habla útil"
+        ]
+      },
+      {
+        "key": "q2",
+        "title": "Saliva",
+        "options": [
+          "Normal",
+          "Algo más de saliva; puedo babear por la noche",
+          "Bastante saliva; babeo un poco",
+          "Mucha saliva; babeo a veces",
+          "Babeo mucho; necesito un pañuelo siempre"
+        ]
+      },
+      {
+        "key": "q3",
+        "title": "Tragar",
+        "options": [
+          "Normal",
+          "A veces me atraganto",
+          "He cambiado la textura de la comida",
+          "Necesito alimentación por sonda como complemento",
+          "No como nada por boca; solo por sonda"
+        ]
+      },
+      {
+        "key": "q4",
+        "title": "Escribir a mano",
+        "options": [
+          "Normal",
+          "Lento o descuidado, pero se lee todo",
+          "No se leen todas las palabras",
+          "Puedo coger el bolígrafo, pero no escribir",
+          "No puedo coger el bolígrafo"
+        ]
+      },
+      {
+        "key": "gastro",
+        "title": "Gastrostomía",
+        "options": [
+          "No tiene gastrostomía",
+          "Sí tiene gastrostomía"
+        ]
+      },
+      {
+        "key": "q5",
+        "title": "Cortar la comida y usar cubiertos",
+        "options": [
+          "Normal",
+          "Algo lento y torpe, sin ayuda",
+          "Corto casi todo, lento y con algo de ayuda",
+          "Me la tienen que cortar; como solo, despacio",
+          "Me tienen que dar de comer"
+        ]
+      },
+      {
+        "key": "q6",
+        "title": "Vestirse y asearse",
+        "options": [
+          "Normal",
+          "Solo, con esfuerzo o más despacio",
+          "Ayuda a veces o con adaptaciones",
+          "Necesito ayuda",
+          "Dependo por completo"
+        ]
+      },
+      {
+        "key": "q7",
+        "title": "Darse la vuelta en la cama",
+        "options": [
+          "Normal",
+          "Algo lento y torpe, sin ayuda",
+          "Solo, con mucha dificultad",
+          "Empiezo pero no termino solo",
+          "No puedo"
+        ]
+      },
+      {
+        "key": "q8",
+        "title": "Caminar",
+        "options": [
+          "Normal",
+          "Algo de dificultad",
+          "Camino con ayuda",
+          "Muevo las piernas, pero no camino",
+          "No muevo las piernas"
+        ]
+      },
+      {
+        "key": "q9",
+        "title": "Subir escaleras",
+        "options": [
+          "Normal",
+          "Lento",
+          "Algo inestable o me canso",
+          "Necesito ayuda",
+          "No puedo"
+        ]
+      },
+      {
+        "key": "q10",
+        "title": "Falta de aire",
+        "options": [
+          "No",
+          "Al caminar",
+          "Al comer, bañarme o vestirme",
+          "En reposo, sentado o tumbado",
+          "Mucha; se plantea ayuda para respirar"
+        ]
+      },
+      {
+        "key": "q11",
+        "title": "Respirar tumbado",
+        "options": [
+          "Sin problema",
+          "Me cuesta algo dormir; uso hasta 2 almohadas",
+          "Necesito más de 2 almohadas",
+          "Solo puedo dormir sentado",
+          "No puedo dormir"
+        ]
+      },
+      {
+        "key": "q12",
+        "title": "Ayuda para respirar",
+        "options": [
+          "No uso",
+          "Uso a ratos (BiPAP)",
+          "Uso continuo por la noche",
+          "Uso continuo día y noche",
+          "Ventilación invasiva (traqueostomía)"
+        ]
+      }
+    ]
   }
 }

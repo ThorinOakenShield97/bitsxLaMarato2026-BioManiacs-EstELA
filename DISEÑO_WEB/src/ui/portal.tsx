@@ -9,6 +9,7 @@ import { Evolution } from './charts'
 import { Results } from './results'
 import { Science } from './cientifico'
 import { Report } from './informe'
+import { Changes, Comparison } from './tools'
 import { Button } from './button'
 
 function Actions() {
@@ -91,6 +92,8 @@ export function Screen({ page, s }: { page: Page; s: Session }) {
   if (page === 'informe') return <Report s={s}/>
   if (page === 'calidad') return <Quality s={s}/>
   if (page === 'evolucion') return <Evolution s={s}/>
+  if (page === 'cambios') return <Changes s={s}/>
+  if (page === 'comparacion') return <Comparison s={s}/>
   return <Results personal={page === 'familia'} s={s}/>
 }
 

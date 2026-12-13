@@ -7,6 +7,7 @@ import { text } from '@/i18n/localized'
 import { currentPage, pages, type Page } from '@/features/pages'
 
 const corePages: Page[] = ['formulario', 'familia', 'prediccion']
+const toolPages: Page[] = ['inicio', 'calidad', 'evolucion', 'cambios', 'comparacion', 'cientifico', 'informe', 'demo', 'ayuda']
 
 function requestedPage(): Page {
   const page = currentPage()
@@ -19,6 +20,7 @@ export function Shell({ s }: { s: Session }) {
   const title = text.pages[page]
   const isHelp = page === 'ayuda'
   const isDemo = page === 'demo'
+  const isCore = corePages.includes(page)
   const language = i18n.language.startsWith('ca') ? 'ca' : 'es'
   const resultsAvailable = Boolean(s.current?.aplica)
   const activeStep = page === 'familia' ? 1 : page === 'formulario' ? 0 : 2
@@ -77,7 +79,21 @@ export function Shell({ s }: { s: Session }) {
     </header>
 
     <main ref={main} tabIndex={-1} className="portal-main">
-      <div className="portal-shell">
+      <div className="portal-layout">
+        <aside className="portal-sidebar" aria-label={text.general.moreTools}>
+          <h2>{text.general.moreTools}</h2>
+          <nav aria-label={text.nav}>
+            {toolPages.map(key => {
+              const Icon = pages[key]
+              const target = key === 'inicio' ? 'formulario' : key
+              return <a key={key} href={`#${target}`} aria-current={page === key || (key === 'inicio' && page === 'formulario') ? 'page' : undefined}>
+                <Icon size={17} aria-hidden="true"/><span>{text.pages[key]}</span>
+              </a>
+            })}
+          </nav>
+          <small className="model-stamp">{text.general.model} {s.model.version} · SHA-256 {s.model.sha256}</small>
+        </aside>
+        <div className="portal-shell">
         {!isHelp && <section className="portal-intro">
           <div className="intro-copy">
             <p className="eyebrow">{text.general.heroEyebrow}</p>
@@ -90,7 +106,7 @@ export function Shell({ s }: { s: Session }) {
           </aside>
         </section>}
 
-        {!isHelp && !isDemo && <nav className="step-nav" aria-label={text.general.stepsLabel}>
+        {isCore && <nav className="step-nav" aria-label={text.general.stepsLabel}>
           {corePages.map((key, index) => {
             const disabled = index > 0 && !resultsAvailable
             return <a key={key} className={`step${activeStep === index ? ' active' : ''}`}
@@ -105,7 +121,7 @@ export function Shell({ s }: { s: Session }) {
 
         <section className="portal-page" aria-labelledby="page-title">
           <div className="section-heading">
-            <div><p className="eyebrow">{isHelp ? text.general.helpEyebrow : isDemo ? text.general.demoEyebrow : text.general.stepLabels[activeStep]}</p>
+            <div><p className="eyebrow">{isHelp ? text.general.helpEyebrow : isDemo ? text.general.demoEyebrow : isCore ? text.general.stepLabels[activeStep] : text.general.moreTools}</p>
               {isHelp
                 ? <h1 id="page-title" className="help-page-title">{title}</h1>
                 : <h2 id="page-title">{page === 'formulario' ? text.general.visitDataTitle : title}</h2>}
@@ -120,21 +136,10 @@ export function Shell({ s }: { s: Session }) {
         <footer className="site-footer">
           <span>{text.footer}</span>
           <div className="footer-links">
-            <details className="portal-tools">
-              <summary>{text.general.moreTools}</summary>
-              <nav aria-label={text.nav} className="portal-tools-links">
-                {(Object.keys(pages) as Page[]).filter(key => !corePages.includes(key) && key !== 'ayuda' && key !== 'demo').map(key => {
-                  const Icon = pages[key]
-                  return <a key={key} href={`#${key}`} aria-current={page === key ? 'page' : undefined}>
-                    <Icon size={17} aria-hidden="true"/>{text.pages[key]}
-                  </a>
-                })}
-              </nav>
-              <small className="model-stamp">{text.general.model} {s.model.version} · SHA-256 {s.model.sha256}</small>
-            </details>
             <a href="#cientifico">{text.general.methodContext}</a>
           </div>
         </footer>
+        </div>
       </div>
     </main>
   </div>
