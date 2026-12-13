@@ -1,0 +1,12 @@
+{
+  "validacion": "interna de desarrollo; partición por paciente",
+  "horizonte_principal_meses": 6,
+  "visitas_evaluables": 4844,
+  "personas": 836,
+  "auc_macro_ovr": 0.823,
+  "auc_gastrostomia_primero": 0.865,
+  "auc_ventilacion_primero": 0.761,
+  "brier_multiclase": 0.343,
+  "validacion_externa": false,
+  "nota": "Evaluación exploratoria; las AUC miden discriminación, no porcentaje de aciertos. La misma validación se usó para seleccionar variables y umbrales."
+}

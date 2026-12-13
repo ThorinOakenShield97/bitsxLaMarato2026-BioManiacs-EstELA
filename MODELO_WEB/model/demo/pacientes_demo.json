@@ -1,0 +1,302 @@
+{
+  "orden_sugerido": [
+    "REF",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "pacientes": [
+    {
+      "id": "REF",
+      "alias": "Caso de referencia",
+      "descripcion": "Reproduce example.json en la segunda visita",
+      "inventado": true,
+      "guion": "Reproduce example.json en la segunda visita",
+      "edad": 62,
+      "meses_inicio_primera": 15,
+      "registros": [
+        {
+          "dia": 0.0,
+          "bulbar": 10,
+          "respiratoria": 7,
+          "motora": 16,
+          "q3": null,
+          "q5b": false,
+          "q12": null,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 78,
+          "svc": null,
+          "peso": 70.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        },
+        {
+          "dia": 91.32000000000001,
+          "bulbar": 9,
+          "respiratoria": 6,
+          "motora": 15,
+          "q3": null,
+          "q5b": false,
+          "q12": null,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 70,
+          "svc": null,
+          "peso": 65.8,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        }
+      ]
+    },
+    {
+      "id": "A",
+      "alias": "Persona A",
+      "descripcion": "Afectación bulbar y pérdida de peso, introducida con los 12 ítems",
+      "inventado": true,
+      "guion": "Afectación bulbar y pérdida de peso, introducida con los 12 ítems",
+      "edad": 67,
+      "meses_inicio_primera": 9,
+      "registros": [
+        {
+          "dia": 0.0,
+          "bulbar": 9,
+          "respiratoria": 8,
+          "motora": 20,
+          "q3": 3,
+          "q5b": false,
+          "q12": 4,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 88,
+          "svc": null,
+          "peso": 63.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        },
+        {
+          "dia": 60.88,
+          "bulbar": 8,
+          "respiratoria": 8,
+          "motora": 19,
+          "q3": 3,
+          "q5b": false,
+          "q12": 4,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 84,
+          "svc": null,
+          "peso": 61.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        },
+        {
+          "dia": 121.76,
+          "bulbar": 6,
+          "respiratoria": 7,
+          "motora": 18,
+          "q3": 2,
+          "q5b": false,
+          "q12": 4,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 79,
+          "svc": null,
+          "peso": 58.5,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "alias": "Persona B",
+      "descripcion": "Capacidad vital en descenso; la última medida es SVC",
+      "inventado": true,
+      "guion": "Capacidad vital en descenso; la última medida es SVC",
+      "edad": 58,
+      "meses_inicio_primera": 16,
+      "registros": [
+        {
+          "dia": 0.0,
+          "bulbar": 12,
+          "respiratoria": 8,
+          "motora": 14,
+          "q3": null,
+          "q5b": false,
+          "q12": null,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 76,
+          "svc": null,
+          "peso": 82.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        },
+        {
+          "dia": 91.32000000000001,
+          "bulbar": 12,
+          "respiratoria": 7,
+          "motora": 12,
+          "q3": null,
+          "q5b": false,
+          "q12": null,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 64,
+          "svc": null,
+          "peso": 81.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        },
+        {
+          "dia": 213.08,
+          "bulbar": 11,
+          "respiratoria": 6,
+          "motora": 10,
+          "q3": null,
+          "q5b": false,
+          "q12": null,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": null,
+          "svc": 55,
+          "peso": 79.5,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "alias": "Persona C",
+      "descripcion": "Progresión lenta",
+      "inventado": true,
+      "guion": "Progresión lenta",
+      "edad": 49,
+      "meses_inicio_primera": 40,
+      "registros": [
+        {
+          "dia": 0.0,
+          "bulbar": 12,
+          "respiratoria": 8,
+          "motora": 18,
+          "q3": null,
+          "q5b": false,
+          "q12": null,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 98,
+          "svc": null,
+          "peso": 64.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        },
+        {
+          "dia": 121.76,
+          "bulbar": 12,
+          "respiratoria": 8,
+          "motora": 17,
+          "q3": null,
+          "q5b": false,
+          "q12": null,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 96,
+          "svc": null,
+          "peso": 64.2,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "alias": "Persona D",
+      "descripcion": "Datos incompletos: sin fecha de inicio, sin capacidad vital y falta un ítem motor",
+      "inventado": true,
+      "guion": "Datos incompletos: sin fecha de inicio, sin capacidad vital y falta un ítem motor",
+      "edad": 61,
+      "meses_inicio_primera": null,
+      "registros": [
+        {
+          "dia": 0.0,
+          "bulbar": 10,
+          "respiratoria": 7,
+          "motora": null,
+          "q3": 3,
+          "q5b": false,
+          "q12": 4,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": null,
+          "svc": null,
+          "peso": 58.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "alias": "Persona E",
+      "descripcion": "Consta ventilación (Q12 ≤ 3) en la tercera visita",
+      "inventado": true,
+      "guion": "Consta ventilación (Q12 ≤ 3) en la tercera visita",
+      "edad": 72,
+      "meses_inicio_primera": 22,
+      "registros": [
+        {
+          "dia": 0.0,
+          "bulbar": 11,
+          "respiratoria": 6,
+          "motora": 11,
+          "q3": 3,
+          "q5b": false,
+          "q12": 4,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 66,
+          "svc": null,
+          "peso": 75.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        },
+        {
+          "dia": 60.88,
+          "bulbar": 11,
+          "respiratoria": 4,
+          "motora": 9,
+          "q3": 3,
+          "q5b": false,
+          "q12": 4,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 58,
+          "svc": null,
+          "peso": 73.5,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        },
+        {
+          "dia": 152.20000000000002,
+          "bulbar": 10,
+          "respiratoria": 3,
+          "motora": 6,
+          "q3": 3,
+          "q5b": false,
+          "q12": 3,
+          "gastrostomia": false,
+          "ventilacion": false,
+          "fvc": 49,
+          "svc": null,
+          "peso": 72.0,
+          "peso_unidad": "kg",
+          "autoinforme": false
+        }
+      ]
+    }
+  ]
+}

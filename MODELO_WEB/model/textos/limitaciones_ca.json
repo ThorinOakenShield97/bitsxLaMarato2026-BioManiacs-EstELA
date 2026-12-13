@@ -1,0 +1,10 @@
+{
+  "limitaciones": [
+    "És un prototip de recerca entrenat amb dades d’assaigs clínics PRO-ACT i sense validació externa.",
+    "Prediu tractaments i esdeveniments registrats, que poden reflectir pràctiques clíniques i retards de registre.",
+    "L’horitzó màxim és de 12 mesos i cada predicció utilitza les variables de la visita seleccionada.",
+    "La visita deixa de ser elegible després d’una senyal de gastrostomia o assistència ventilatòria, perquè el model estima només el primer esdeveniment.",
+    "Les variables absents s’imputen amb les medianes d’entrenament; convé revisar quines dades falten.",
+    "Les probabilitats descriuen grups de referència i no estableixen quan una intervenció és clínicament necessària."
+  ]
+}

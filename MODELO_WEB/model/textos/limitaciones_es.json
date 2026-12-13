@@ -1,0 +1,10 @@
+{
+  "limitaciones": [
+    "Es un prototipo de investigación entrenado con datos de ensayos clínicos PRO-ACT y sin validación externa.",
+    "Predice tratamientos y eventos registrados, que pueden reflejar prácticas clínicas y retrasos de registro.",
+    "El horizonte máximo es de 12 meses y cada predicción usa las variables de la visita seleccionada.",
+    "La visita deja de ser elegible tras una señal de gastrostomía o asistencia ventilatoria, porque el modelo estima solo el primer evento.",
+    "Las variables ausentes se imputan con las medianas de entrenamiento; conviene revisar qué datos faltan.",
+    "Las probabilidades describen grupos de referencia y no establecen cuándo una intervención es clínicamente necesaria."
+  ]
+}

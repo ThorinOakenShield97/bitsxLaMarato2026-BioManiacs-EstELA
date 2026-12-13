@@ -1,0 +1,45 @@
+{
+  "nombre": "XGBoost M3 · 7 variables",
+  "version": "M3-7v",
+  "sha256_modelo_json": "93c618dfea86d25adf6b4de83abe670cb4f9b8c01ebb14d2f19ea93a6fb850b3",
+  "variables": [
+    { "id": "edad", "min": 0, "max": 125, "unidad": "años" },
+    { "id": "meses_inicio", "min": 0, "max": 600, "unidad": "meses" },
+    { "id": "bulbar", "min": 0, "max": 12, "unidad": "puntos / 12" },
+    { "id": "respiratoria", "min": 0, "max": 8, "unidad": "puntos / 8" },
+    { "id": "motora", "min": 0, "max": 20, "unidad": "puntos / 20" },
+    { "id": "vc", "min": 10, "max": 200, "unidad": "% del previsto" },
+    { "id": "cambio_peso", "min": -30, "max": 30, "unidad": "% desde el primer peso válido" }
+  ],
+  "reglas": {
+    "dias_por_mes": 30.44,
+    "horizontes_meses": [3, 6, 12],
+    "horizonte_curva_meses": 12,
+    "ventana_vc_dias": 90,
+    "vc_min": 10,
+    "vc_max": 200,
+    "preferencia_vc": ["FVC", "SVC"],
+    "ventana_peso_dias": 60,
+    "peso_min_kg": 20,
+    "peso_max_kg": 300,
+    "cambio_peso_max_pct": 30,
+    "elegibilidad": {
+      "q3_gastrostomia_menor_igual": 1,
+      "q12_ventilacion_menor_igual": 3,
+      "q5b_positivo": true,
+      "gastrostomia_registrada": true,
+      "ventilacion_registrada": true,
+      "absorbente": true
+    },
+    "limites_entrada": [0, 125, 0, 600, 0, 12, 0, 8, 0, 20, 10, 200, -30, 30]
+  },
+  "cohorte": {
+    "fuente": "PRO-ACT",
+    "elegibles": 5152,
+    "desarrollo": 3435,
+    "ajuste": 2404,
+    "validacion_interna_seleccion": 1031,
+    "validacion_independiente_interna": 1717,
+    "externa": false
+  }
+}
