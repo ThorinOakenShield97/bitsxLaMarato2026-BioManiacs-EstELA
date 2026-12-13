@@ -1,0 +1,14 @@
+# Datos de PRO-ACT: acceso restringido, no se redistribuyen
+data/*
+!data/README.md
+*.zip
+*.csv
+
+# Modelos ajustados (se regeneran con reproducir.sh)
+*.joblib
+
+# Entornos y cachés
+.venv/
+venv/
+__pycache__/
+*.pyc
