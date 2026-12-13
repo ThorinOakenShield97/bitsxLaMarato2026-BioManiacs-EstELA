@@ -1,4 +1,4 @@
-# Guion de demostración de DISEÑO_WEB
+# Guion de demostración de Web_Portal
 
 1. En **Cómo funciona**, explicar que es un prototipo local entrenado con PRO-ACT y que estima eventos registrados, no indica cuándo tratar.
 2. Abrir **Probar con casos ficticios** y elegir un ejemplo. Recalcar que los datos son sintéticos.

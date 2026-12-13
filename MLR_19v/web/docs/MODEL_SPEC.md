@@ -364,7 +364,7 @@ Valores de esta exportación:
 **Para qué.** La validación interna-externa muestra que el **orden** de riesgo se mantiene entre
 orígenes de pacientes, pero el **nivel** (la incidencia absoluta) puede desviarse hasta ±15 puntos
 en la VNI. Un centro puede corregir el nivel con un **perfil de centro**, estimado con sus propios
-datos mediante `validacion_externa/validar.py`, que solo devuelve agregados.
+datos mediante `external_validation/validar.py`, que solo devuelve agregados.
 
 **Fórmula.** Para cada causa `k ∈ {solo_gastrostomia, solo_vni, ambos, muerte}` y **todos** los
 meses `s = 1…12`:

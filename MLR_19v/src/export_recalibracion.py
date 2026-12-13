@@ -95,7 +95,7 @@ def perfiles_prueba():
 
 def main():
     modelo = json.loads((RES / "modelo_coeficientes.json").read_text(encoding="utf-8"))
-    validar = cargar("validar", RAIZ / "validacion_externa/validar.py")
+    validar = cargar("validar", RAIZ / "external_validation/validar.py")
     ew = cargar("export_web", SRC / "export_web.py")
     sha0, huella0 = sha_bytes(), huella(WEB / "golden")
     sha_fichero = (WEB / "modelo_web.json.sha256").read_text(encoding="ascii").split()[0]
@@ -154,8 +154,8 @@ def main():
     if pcdir.exists():
         shutil.rmtree(pcdir)
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([sys.executable, str(RAIZ / "validacion_externa/validar.py"),
-                        str(RAIZ / "validacion_externa/datos_sinteticos/sintetico.csv"), "--salida", tmp,
+        subprocess.run([sys.executable, str(RAIZ / "external_validation/validar.py"),
+                        str(RAIZ / "external_validation/datos_sinteticos/sintetico.csv"), "--salida", tmp,
                         "--nombre-centro", "Ejemplo sintético",
                         "--etiqueta-perfil", "ejemplo sintético, no es un centro real"],
                        check=True, capture_output=True)

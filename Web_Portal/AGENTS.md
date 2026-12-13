@@ -1,11 +1,11 @@
-# Instrucciones de DISEÑO_WEB
+# Instrucciones de Web_Portal
 
-Este directorio es la integración final del portal: conserva la interfaz y el flujo de `MODELO_NUEVO/web` e incorpora el modelo **XGBoost M3 de siete variables**.
+Este directorio es la integración final del portal: conserva la interfaz y el flujo de `MLR_19v/web` e incorpora el modelo **XGBoost M3 de siete variables**.
 
 ## Fuentes de lectura
 
-- `MODELO_NUEVO/web/`: referencia del diseño y del comportamiento actual del portal.
-- `XGBoost_7v_model/CLAUDE.md`, `README.md`, `predict.py`, `artifacts/config.json` y `artifacts/model.ubj`: contrato y evaluación del modelo nuevo.
+- `MLR_19v/web/`: referencia del diseño y del comportamiento actual del portal.
+- `XGBoost_7v/README.md`, `predict.py`, `artifacts/config.json` y `artifacts/model.ubj`: contrato y evaluación del modelo nuevo.
 - Ambas carpetas son referencias de solo lectura para este trabajo. Los cambios de integración se hacen aquí.
 
 ## Reglas del proyecto
@@ -23,4 +23,4 @@ Este directorio es la integración final del portal: conserva la interfaz y el f
 
 - `npm run typecheck`
 - `npm run build`
-- Para la equivalencia numérica con XGBoost, usar `model/xgboost/expected_example.json` como referencia y comparar con `XGBoost_7v_model/example.json` y `predict.py`.
+- Para la equivalencia numérica con XGBoost, usar `model/xgboost/expected_example.json` como referencia y comparar con `XGBoost_7v/example.json` y `predict.py`.

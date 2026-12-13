@@ -1,8 +1,8 @@
-# Especificación del portal DISEÑO_WEB
+# Especificación del portal Web_Portal
 
 ## Interfaz
 
-Se conserva la identidad visual desarrollada en `modelo_THORIN_CODEX` y el flujo de tres pasos de `MODELO_NUEVO/web`: preparar visita, verlo juntos y detalle profesional. También se mantienen ayuda y preguntas frecuentes, ejemplos ficticios, una visita como mínimo, mediciones opcionales, revisión de datos, curvas, panel científico e informe imprimible.
+Se conserva la identidad visual desarrollada en `modelo_THORIN_CODEX` y el flujo de tres pasos de `MLR_19v/web`: preparar visita, verlo juntos y detalle profesional. También se mantienen ayuda y preguntas frecuentes, ejemplos ficticios, una visita como mínimo, mediciones opcionales, revisión de datos, curvas, panel científico e informe imprimible.
 
 ## Integración XGBoost
 

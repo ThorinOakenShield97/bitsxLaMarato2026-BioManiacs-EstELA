@@ -33,7 +33,7 @@ from scipy import stats
 from sklearn.metrics import roc_auc_score
 
 _spec_v = importlib.util.spec_from_file_location(
-    "validar", Path(__file__).resolve().parent.parent / "validacion_externa/validar.py")
+    "validar", Path(__file__).resolve().parent.parent / "external_validation/validar.py")
 validar = importlib.util.module_from_spec(_spec_v)
 _spec_v.loader.exec_module(validar)
 COLS_X = ["bulbar", "respiratoria", "vc", "vc_tipo", "peso_pct_cambio", "dfs", "pend_bulbar",
@@ -277,7 +277,7 @@ def escribir_md(s):
     for part in ("principal", "secundario"):
         d = s[part]
         L += [f"## Recalibración del intercepto en el grupo excluido (partición {part})", "",
-              "Con `validacion_externa/validar.py`: un desplazamiento δ por causa sumado al intercepto, "
+              "Con `external_validation/validar.py`: un desplazamiento δ por causa sumado al intercepto, "
               "que iguala la incidencia predicha y la observada a 12 meses en el grupo. *En muestra* es "
               "optimista (δ se estima y evalúa con los mismos pacientes); *validación cruzada* estima δ "
               "en una mitad de pacientes del grupo y evalúa en la otra.", "",
@@ -314,7 +314,7 @@ def escribir_md(s):
           "- Cuando el grupo excluido es el de solo SVC (y, en la partición secundaria, el de solo R), MNLogit no converge con el resto y se usa el "
           "respaldo L2 (sin IC de los OR; no afecta a las predicciones).",
           "- Los grupos aproximan orígenes, no son ensayos reales. La validación externa de verdad "
-          "queda para ASSESS ALL ALS (`validacion_externa/`).", ""]
+          "queda para ASSESS ALL ALS (`external_validation/`).", ""]
     (RES / "validacion_interna_externa.md").write_text("\n".join(L), encoding="utf-8")
 
 

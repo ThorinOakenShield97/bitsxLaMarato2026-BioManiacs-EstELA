@@ -91,7 +91,7 @@ def main():
                           cm[1:,1:].sum(),cm[1:,0].sum(),cm[0,1:].sum(),cm[0,0],cm.diagonal()[1:].sum()])
             for k,label in enumerate(LABELS):
                 matrices.append([name,rule,label,*cm[k]])
-    out = ROOT/'holdout_interno'
+    out = ROOT/'internal_holdout'
     out.mkdir(exist_ok=True)
     for name,df in [('metricas',pd.concat(tables)),('ic_6m',pd.concat(ci)),
         ('clases_6m',pd.DataFrame(byclass,columns=['analisis','clase','casos','auc','ap','frecuencia_ipcw','riesgo_medio_ipcw'])),

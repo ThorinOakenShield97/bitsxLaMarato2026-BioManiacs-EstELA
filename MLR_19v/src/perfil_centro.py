@@ -4,7 +4,7 @@ intercepto por centro, MODEL_SPEC §17).
 
 Un perfil contiene un desplazamiento δ_k por causa (k = solo_gastrostomia, solo_vni, ambos,
 muerte) que se suma al intercepto β0_k del modelo en todos los meses. Lo genera
-validacion_externa/validar.py con los datos del centro (solo agregados) y lo aplica el motor
+external_validation/validar.py con los datos del centro (solo agregados) y lo aplica el motor
 (motor_web.predecir(..., offsets=perfil["delta"])).
 
 Reglas de validación (también en el esquema exportado, "x-reglas-validacion"):

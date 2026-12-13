@@ -87,7 +87,7 @@ Grupos (pacientes): R_y_original 978, solo_R 4,174
 
 ## Recalibración del intercepto en el grupo excluido (partición principal)
 
-Con `validacion_externa/validar.py`: un desplazamiento δ por causa sumado al intercepto, que iguala la incidencia predicha y la observada a 12 meses en el grupo. *En muestra* es optimista (δ se estima y evalúa con los mismos pacientes); *validación cruzada* estima δ en una mitad de pacientes del grupo y evalúa en la otra.
+Con `external_validation/validar.py`: un desplazamiento δ por causa sumado al intercepto, que iguala la incidencia predicha y la observada a 12 meses en el grupo. *En muestra* es optimista (δ se estima y evalúa con los mismos pacientes); *validación cruzada* estima δ en una mitad de pacientes del grupo y evalúa en la otra.
 
 | H | Desenlace | Media |pred − obs| antes | En muestra | Validación cruzada | Máx. antes → VC | Error por grupos de riesgo antes → VC |
 |---|---|---|---|---|---|---|
@@ -102,7 +102,7 @@ Con `validacion_externa/validar.py`: un desplazamiento δ por causa sumado al in
 
 ## Recalibración del intercepto en el grupo excluido (partición secundario)
 
-Con `validacion_externa/validar.py`: un desplazamiento δ por causa sumado al intercepto, que iguala la incidencia predicha y la observada a 12 meses en el grupo. *En muestra* es optimista (δ se estima y evalúa con los mismos pacientes); *validación cruzada* estima δ en una mitad de pacientes del grupo y evalúa en la otra.
+Con `external_validation/validar.py`: un desplazamiento δ por causa sumado al intercepto, que iguala la incidencia predicha y la observada a 12 meses en el grupo. *En muestra* es optimista (δ se estima y evalúa con los mismos pacientes); *validación cruzada* estima δ en una mitad de pacientes del grupo y evalúa en la otra.
 
 | H | Desenlace | Media |pred − obs| antes | En muestra | Validación cruzada | Máx. antes → VC | Error por grupos de riesgo antes → VC |
 |---|---|---|---|---|---|---|
@@ -121,4 +121,4 @@ Con `validacion_externa/validar.py`: un desplazamiento δ por causa sumado al in
 - **La cifra absoluta no se mantiene tan bien.** La diferencia entre riesgo predicho y observado a 12 meses va de -4 a +7 puntos en gastrostomía y de -14 a +12 en VNI (-16 a +14 en respiración antes o a la vez), según el grupo: la frecuencia de VNI depende mucho del origen de los pacientes (práctica clínica, calendario de visitas). En un centro nuevo conviene **recalibrar** (al menos el intercepto de cada causa) antes de usar las cifras absolutas; el orden de riesgo sí es transportable.
 - **Recalibrar el intercepto lo corrige casi del todo.** Con un desplazamiento por causa estimado en el propio centro (validación cruzada en dos mitades), la diferencia media entre predicho y observado a 12 meses baja de 9.5 a 0.4 puntos en VNI (peor grupo 14.3 → 0.8), de 11.0 a 1.1 en respiración antes o a la vez y de 3.5 a 1.4 en gastrostomía. El error por grupos de riesgo de VNI baja de 11.1 a 5.2 puntos (el intercepto corrige el nivel, no la pendiente). El AUC apenas cambia (≤ 0.02). Necesita unos cientos de pacientes del centro con seguimiento a 12 meses y >= 20 eventos por causa.
 - Cuando el grupo excluido es el de solo SVC (y, en la partición secundaria, el de solo R), MNLogit no converge con el resto y se usa el respaldo L2 (sin IC de los OR; no afecta a las predicciones).
-- Los grupos aproximan orígenes, no son ensayos reales. La validación externa de verdad queda para ASSESS ALL ALS (`validacion_externa/`).
+- Los grupos aproximan orígenes, no son ensayos reales. La validación externa de verdad queda para ASSESS ALL ALS (`external_validation/`).

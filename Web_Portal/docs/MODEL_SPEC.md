@@ -1,6 +1,6 @@
 # Contrato del modelo XGBoost M3 · 7 variables
 
-Fuente del artefacto y su contrato: `XGBoost_7v_model/predict.py`, `artifacts/config.json`, `artifacts/model.ubj` y `CLAUDE.md`. La exportación JSON incluida en este portal se verifica por SHA-256 antes de habilitar predicciones.
+Fuente del artefacto y su contrato: `XGBoost_7v/predict.py`, `artifacts/config.json`, `artifacts/model.ubj` y `CLAUDE.md`. La exportación JSON incluida en este portal se verifica por SHA-256 antes de habilitar predicciones.
 
 ## Objetivo
 

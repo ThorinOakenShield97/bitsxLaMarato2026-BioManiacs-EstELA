@@ -1,117 +1,41 @@
-# modelo_FINAL
+# Multinomial logistic regression for competing first events
 
-## Rama independiente MODELO_NUEVO: holdout 2/3–1/3
+This landmark model uses PRO-ACT visit data to estimate which event is recorded first in ALS: gastrostomy, non-invasive ventilation (NIV), both in the same visit, or death. The model updates the forecast at each eligible visit. One summary outcome is ventilation recorded before or at the same time as gastrostomy.
 
-Esta carpeta se copió íntegramente desde `modelo_FINAL/` para trabajar aislados; el original
-permanece intacto. Los datos brutos PRO-ACT y Parquet intermedios no se incluyen en Git.
+## Patient-level holdout
 
-El análisis solicitado se ejecuta desde la raíz del repositorio:
+The analysis splits patients by `subject_id` using seed 42. Of 5,152 patients, 3,434 were assigned to training and 1,718 to testing. On the first test visit, the AUC for ventilation before or alongside gastrostomy was **0.705** (95% CI 0.664–0.743) at six months and **0.713** (0.680–0.745) at twelve months. Cause-specific AUC treats competing events as controls and excludes patients censored before the horizon. Confidence intervals resample patients.
 
-```bash
-python3 MODELO_NUEVO/src/13_holdout_2_3.py
-python3 MODELO_NUEVO/src/14_benchmark_peg_binario.py
-```
+The [evaluation protocol](docs/holdout_2_3.md) and [full results](results/holdout_2_3_auc.md) cover Aalen–Johansen calibration, the integrated calibration index, IPCW Brier scores and IPCW confusion matrices and F1 using the prespecified highest-probability rule. This single split measures internal performance and is sensitive to the partition.
 
-El script divide pacientes por `subject_id` (semilla 42), entrena con 2/3 y reserva 1/3. Evalúa
-ROC AUC acumulativa a 6 y 12 meses en la primera visita de cada paciente de test; informa casos,
-controles, n evaluable e IC95% bootstrap por paciente en `results/holdout_2_3_auc.md/.json`.
-Excluye del AUC a quienes se censuran antes del horizonte y considera los eventos competitivos
-como controles para cada causa.
+## Reproduce the analysis
 
-El benchmark binario inspirado en Lizio se ejecuta con el mismo split mediante
-`src/14_benchmark_peg_binario.py`; su informe agregado es `results/benchmark_lizio_afpm.md`.
-La compatibilidad entre PRO-ACT y VOC-ALS y la ruta para su uso están descritas en
-[`docs/compatibilidad_proact_vocals.md`](docs/compatibilidad_proact_vocals.md).
-
-Para regenerar la preparación y el análisis (ajusta `PROACT_DATA_DIR` a la ubicación local de los
-CSV):
+From the repository root, use a Python environment with pandas, NumPy, PyArrow, statsmodels, scikit-learn, lifelines and Matplotlib. Set the path to the authorised local PRO-ACT CSVs:
 
 ```bash
-PROACT_DATA_DIR=/ruta/a/PRO-ACT/ .venv/bin/python MODELO_NUEVO/src/01_preparar_datos.py
-.venv/bin/python MODELO_NUEVO/src/02_tabla_landmarks.py
-.venv/bin/python MODELO_NUEVO/src/13_holdout_2_3.py
+export PROACT_DATA_DIR="/path/to/2026_07_28_PROACT_ALL_FORMS"
+python MLR_19v/src/01_preparar_datos.py
+python MLR_19v/src/02_tabla_landmarks.py
+python MLR_19v/src/13_holdout_2_3.py
+python MLR_19v/src/14_benchmark_peg_binario.py
 ```
 
-## Resultado actual
+The scripts keep intermediate Parquet files under `MLR_19v/data/processed/`. The [Lizio-inspired binary benchmark](results/benchmark_lizio_afpm.md) uses the same split. Its IPCW AUC was 0.833 (95% CI 0.792–0.871), F1 was 0.367 (0.315–0.420) and Brier score was 0.0628. The training data supplied the Youden threshold of 0.085. ALSFRS-R provides a proxy for PEG and FVC posture could not be confirmed.
 
-PRO-ACT aportó 5.152 pacientes: 3.434 para entrenamiento y 1.718 para test. En la primera visita
-del test, el AUC de respiración antes o a la vez fue **0,705 (IC95% 0,664–0,743)** a 6 meses y
-**0,713 (0,680–0,745)** a 12 meses. La evaluación incluye Aalen–Johansen/ICI, Brier IPCW y
-matriz de confusión/F1 IPCW con regla argmax predefinida. Los resultados completos están en
-[`results/holdout_2_3_auc.md`](results/holdout_2_3_auc.md); el detalle metodológico está en
-[`docs/holdout_2_3.md`](docs/holdout_2_3.md).
+## Earlier analyses and model export
 
-El holdout ofrece una sola estimación sensible a la partición; por eso guarda la semilla y no se
-presenta como validación externa. Esta rama implementa el holdout solicitado, sin afirmar que la
-validación cruzada sea intrínsecamente inválida. Los Parquet generados permanecen localmente en
-`data/processed/` y están ignorados por Git.
+David’s landmark pipeline provided the regression foundation. Zhip contributed candidate respiratory variables and a descriptive next-event analysis. Thorin contributed the L2 fallback for unstable multinomial fits and the Brier comparison with Lizio. See the [model report](results/modelo_final.md) for variable selection, ablations and limitations.
 
-El benchmark binario dio ROC AUC temporal IPCW **0,833** (IC95% 0,792–0,871), F1 IPCW **0,367**
-(IC95% 0,315–0,420) con corte Youden 0,085 elegido dentro del entrenamiento; Brier IPCW 0,0628.
-Es exploratorio: usa la detección de gastrostomía por ALSFRS-R como proxy de PEG y PRO-ACT no
-permite confirmar la postura sentada de FVC usada por AF-PM.
+The scripts in `src/` follow this order for the earlier pipeline:
 
-Modelo final del equipo para el Reto 1 ELA de bitsxLaMarató 2026. Predice de forma dinámica,
-actualizándose en cada visita, la gastrostomía, la ventilación no invasiva (VNI) y la muerte como
-riesgos competitivos, y responde a la pregunta: ¿la respiración se deteriorará antes que la
-nutrición?
+1. Run `01_preparar_datos.py`, followed by `02_tabla_persona_mes.py` and `02_tabla_landmarks.py`, to derive monthly and landmark tables.
+2. Run `03_modelo_multinomial.py` for the monthly comparator, `03_modelo_landmark.py` for the landmark fit and `03b_ablacion.py` for the candidate-block ablation.
+3. Scripts 04–06 examine the death window, robustness, subgroups and decision curves. Optional scripts 07–09 use VOC-ALS, Parselmouth and openpyxl for the voice analyses. See the [dataset compatibility review](docs/compatibilidad_proact_vocals.md).
+4. Run `10_evento_siguiente.py` after the landmark fit to add descriptive next-event results to the model JSON. Script 11 compares out-of-fold predictions and requires the original contributors’ prediction files. Script 12 evaluates generalisation across approximate PRO-ACT source groups.
+5. Run `export_web.py` when a new browser export is needed. The [export reference](web/model/README.md) describes the checks and the effect on model fingerprints.
 
-**De dónde sale:**
-- **Base:** el pipeline de `modelo_DAVID_CLAUDE_OPUS/` (modelo landmark multinomial
-  interpretable).
-- **De zhip** (`modelo_zhip/`), probadas con una ablación de criterio fijado de antemano: variables
-  candidatas para la VNI, la idea del evento siguiente (aquí solo descriptiva) y el modelo como
-  retador.
-- **De Thorin** (`modelo_THORIN_CODEX/`): el respaldo L2 si MNLogit no converge y el Brier en la
-  comparación con Lizio.
+## Applications and external validation
 
-Detalle, ablación, comparación y limitaciones: **`results/modelo_final.md`**. Decisiones: sección
-"Modelo final" de `../AGENT_CONTEXT.md`.
+For the regression Streamlit app, install Streamlit and Plotly, then run `python -m streamlit run MLR_19v/app/app.py` from the repository root. The app reads exported coefficients and aggregate results. The [regression web client](web/) also uses the exported model. The [EstELA portal](../Web_Portal/README.md) uses XGBoost.
 
-## Requisitos
-- PRO-ACT en `../Datasets/2026_07_28_PROACT_ALL_FORMS/` respecto a la raíz del repo (o
-  `PROACT_DATA_DIR`). Para la voz, VOC-ALS en
-  `../Datasets/07Dic2026_Synapse_VOC-ALS_bitsxLaMarató2026/` (o `VOC_ALS_DIR`).
-- `.venv` en la raíz del repo con pandas, numpy, pyarrow, statsmodels, scikit-learn, lifelines,
-  matplotlib, streamlit, plotly (y parselmouth y openpyxl para la voz).
-- Todas las rutas se calculan desde cada script (`Path(__file__)`): se puede ejecutar desde
-  cualquier directorio.
-- `11_comparacion_ensemble.py` lee, solo en lectura, las predicciones fuera de fold de
-  `modelo_DAVID_CLAUDE_OPUS/data/processed/` y `modelo_zhip/gastrostomia-als/artifacts/`.
-
-## Orden de ejecución (desde la raíz del repo)
-```bash
-P=".venv/bin/python modelo_FINAL/src"
-$P/01_preparar_datos.py              # visitas y eventos (+ fuerza de prensión y pendiente respiratoria de 3 meses)
-$P/02_tabla_persona_mes.py           # tabla del modelo mensual (comparación)
-$P/02_tabla_landmarks.py             # tabla de landmarks + comprobaciones de etiquetas
-$P/03_modelo_multinomial.py          # modelo mensual (comparación)
-$P/03_modelo_landmark.py             # MODELO FINAL (bloques fijados en BLOQUES_FINAL) -> JSON de la app
-$P/03b_ablacion.py                   # ablación de los bloques de zhip (justifica BLOQUES_FINAL)
-$P/04_sensibilidad_ventana_muerte.py
-$P/05_robustez.py                    # sensibilidad solo gastrostomía, Lizio (con Brier), subgrupos
-$P/06_utilidad_clinica.py            # curvas de decisión
-$P/07_voz_features.py && $P/08_voz_modelo.py && $P/09_voz_degradacion.py   # voz (opcional)
-$P/10_evento_siguiente.py            # evento siguiente (descriptivo; añade cifras al JSON)
-$P/11_comparacion_ensemble.py        # David / zhip / final / ensemble en la misma población
-$P/12_validacion_interna_externa.py # dejar un grupo fuera (orígenes aproximados) + metaanálisis
-$P/export_web.py                    # exporta web/model/ (modelo, golden, resultados agregados) con comprobaciones
-.venv/bin/python modelo_FINAL/tests/test_app.py   # el motor de la app reproduce 03 (< 1e-9)
-```
-`10` debe ejecutarse **después** de `03`, porque añade la clave `evento_siguiente` al JSON.
-
-## App
-```bash
-cd modelo_FINAL && ../.venv/bin/streamlit run app/app.py
-```
-Solo lee `results/modelo_coeficientes.json` y resultados agregados de `results/` y `docs/`; nunca
-`data/processed/`. Pacientes de ejemplo inventados. Lo introducido vive solo en la sesión.
-
-## Datos y git
-`data/` y los patrones `*.parquet`, `*.pkl` y `*.npz` están en el `.gitignore`. En `results/` y
-`docs/` solo hay agregados. El modelo de voz (`data/processed/modelo_voz.json`) no se publica hasta
-confirmar las condiciones de VOC-ALS con IDIBELL.
-
-## Validación externa federada
-`validacion_externa/`: `validar.py` (solo métricas agregadas, n >= 20), datos sintéticos de prueba
-(`crear_sintetico.py`) y README en castellano e inglés con las equivalencias de ASSESS ALL ALS.
+The [external validation package](external_validation/README.md) lets a participating centre run the regression model locally and return aggregate metrics with small-cell suppression. Its worked example uses synthetic data.
