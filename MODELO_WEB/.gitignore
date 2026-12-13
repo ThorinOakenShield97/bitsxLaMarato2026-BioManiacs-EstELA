@@ -1,4 +1,5 @@
 node_modules/
+MODELO_WEB/node_modules
 dist/
 coverage/
 playwright-report/
