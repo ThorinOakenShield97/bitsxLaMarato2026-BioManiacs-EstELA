@@ -13,7 +13,7 @@
       "alias": "Marta",
       "descripcion": "Marta, 67 años, inicio bulbar con progresión rápida",
       "inventado": true,
-      "guion": "Marta es un caso completamente inventado. Explora las visitas y comenta qué datos influyen en la estimación.",
+      "guion": "Compara la primera y la tercera visita. El peso pasa de 63 a 58,5 kg y la puntuación bulbar de 9 a 7.",
       "edad": 67,
       "meses_inicio_primera": 9,
       "registros": [
@@ -72,7 +72,7 @@
       "alias": "Jordi",
       "descripcion": "Jordi, 58 años, inicio espinal, capacidad vital en descenso y bulbar conservada",
       "inventado": true,
-      "guion": "Jordi es un caso completamente inventado. Explora las visitas y comenta qué datos influyen en la estimación.",
+      "guion": "Abre la evolución longitudinal. La capacidad vital pasa del 76 % al 54 % en 180 días.",
       "edad": 58,
       "meses_inicio_primera": 16,
       "registros": [
@@ -131,7 +131,7 @@
       "alias": "Lucía",
       "descripcion": "Lucía, 49 años, progresión lenta",
       "inventado": true,
-      "guion": "Lucía es un caso completamente inventado. Explora las visitas y comenta qué datos influyen en la estimación.",
+      "guion": "Compara las dos visitas. El peso se mantiene en 64 kg y la puntuación motora baja un punto.",
       "edad": 49,
       "meses_inicio_primera": 40,
       "registros": [
@@ -174,7 +174,7 @@
       "alias": "Antonio",
       "descripcion": "Antonio, 72 años, capacidad vital baja medida con SVC",
       "inventado": true,
-      "guion": "Antonio es un caso completamente inventado. Explora las visitas y comenta qué datos influyen en la estimación.",
+      "guion": "Revisa la capacidad vital medida con SVC en las dos visitas, del 66 % al 60 %.",
       "edad": 72,
       "meses_inicio_primera": 22,
       "registros": [
@@ -215,9 +215,9 @@
     {
       "id": "CARMEN",
       "alias": "Carmen",
-      "descripcion": "Carmen, 61 años, sin fecha de inicio de síntomas",
+      "descripcion": "Carmen, 61 años, afectación motora sin fecha de inicio ni medición de capacidad vital",
       "inventado": true,
-      "guion": "Carmen es un caso completamente inventado. Explora las visitas y comenta qué datos influyen en la estimación.",
+      "guion": "Abre la calidad de los datos para ver cómo se tratan la fecha de inicio y la capacidad vital ausentes.",
       "edad": 61,
       "meses_inicio_primera": null,
       "registros": [
@@ -244,7 +244,7 @@
       "alias": "Pere",
       "descripcion": "Pere, 64 años, ya usa VNI intermitente",
       "inventado": true,
-      "guion": "Pere es un caso completamente inventado. Explora las visitas y comenta qué datos influyen en la estimación.",
+      "guion": "Pere ya usa ventilación. En el detalle profesional puedes revisar por qué no se estima un primer tratamiento.",
       "edad": 64,
       "meses_inicio_primera": 30,
       "registros": [
@@ -257,7 +257,7 @@
           "q5b": false,
           "q12": 3,
           "gastrostomia": false,
-          "ventilacion": false,
+          "ventilacion": true,
           "fvc": 55,
           "svc": null,
           "peso": 70,

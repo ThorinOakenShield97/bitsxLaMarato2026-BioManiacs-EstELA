@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { months } from '@/content/portal'
+import { demos, months } from '@/content/portal'
 import { number, percent, probabilities } from '@/domain/display'
-import type { Prediction } from '@/engine'
+import { predictAllVisits, type Prediction } from '@/engine'
 import type { Session } from '@/state/session'
-import { text } from '@/i18n/localized'
+import { exported, text } from '@/i18n/localized'
 import { Grid } from './grid'
 
 const featureKeys = ['edad','meses_inicio','bulbar','respiratoria','motora','vc','cambio_peso'] as const
@@ -12,8 +12,8 @@ function value(p: Prediction, key: typeof featureKeys[number]) {
   const result = p.variables_derivadas[key]
   return result == null ? text.general.noValue : number(result)
 }
-function visitOptions(s: Session) {
-  return s.predictions.map((_, i) => <option value={i} key={i}>{text.general.visit} {i + 1} · {s.names[i]}</option>)
+function visitOptions(s: Session, min=0, max=s.predictions.length-1) {
+  return s.predictions.map((_, i) => <option disabled={i<min || i>max} value={i} key={i}>{s.names[i]}</option>)
 }
 
 export function Changes({ s }: { s: Session }) {
@@ -27,8 +27,8 @@ export function Changes({ s }: { s: Session }) {
     <p className="notice">{text.change.caution}</p>
     <section className="card">
       <div className="fields">
-        <label className="field">{text.change.fromVisit}<select value={from} onChange={e => setFrom(+e.target.value)}>{visitOptions(s)}</select></label>
-        <label className="field">{text.change.toVisit}<select value={to} onChange={e => setTo(+e.target.value)}>{visitOptions(s)}</select></label>
+        <label className="field">{text.change.fromVisit}<select value={from} onChange={e => setFrom(+e.target.value)}>{visitOptions(s,0,to-1)}</select></label>
+        <label className="field">{text.change.toVisit}<select value={to} onChange={e => setTo(+e.target.value)}>{visitOptions(s,from+1)}</select></label>
       </div>
     </section>
     <section className="card"><h2>{text.change.title}</h2>
@@ -51,6 +51,34 @@ export function Changes({ s }: { s: Session }) {
 }
 
 export function Comparison({ s }: { s: Session }) {
+  return s.demo ? <DemoComparison s={s}/> : <VisitComparison s={s}/>
+}
+
+function DemoComparison({ s }: { s: Session }) {
+  const [other,setOther] = useState(demos.find(d=>d !== s.demo)!)
+  const a = s.predictions.at(-1)!
+  const b = predictAllVisits(s.model,other).at(-1)!
+  return <div className="stack">
+    <section className="card">
+      <h2>{text.pro.demoCompare}</h2>
+      <label className="field">{text.pages.comparacion}
+        <select value={other.id} onChange={e=>setOther(demos.find(d=>d.id===e.target.value)!)}>
+          {demos.filter(d=>d!==s.demo).map(d=><option key={d.id} value={d.id}>{exported(d.descripcion)}</option>)}
+        </select>
+      </label>
+      <Grid headers={[text.change.variable,s.demo!.alias,other.alias]}
+        rows={featureKeys.map(k=>[text.labels[k],value(a,k),value(b,k)])}/>
+    </section>
+    {[a,b].map((v,index)=><section className="card" key={index}>
+      <h2>{index ? other.alias : s.demo!.alias} · {text.general.day} {v.dia}</h2>
+      {v.aplica ? <Grid headers={[text.pro.cause,...months.map(m=>m+' '+text.general.months)]}
+        rows={s.model.categorias.map((k,i)=>[text.events[k],...months.map(m=>percent(probabilities(v,m)[i]))])}/>
+        : <p>{text.general.notApplicable}</p>}
+    </section>)}
+  </div>
+}
+
+function VisitComparison({ s }: { s: Session }) {
   const [left, setLeft] = useState(0)
   const [right, setRight] = useState(Math.max(1,s.predictions.length - 1))
   if (s.predictions.length < 2) return <section className="card"><p>{text.compare.requireTwo}</p></section>

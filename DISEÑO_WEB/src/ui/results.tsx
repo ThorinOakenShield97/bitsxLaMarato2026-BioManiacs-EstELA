@@ -1,8 +1,11 @@
-import { useId, useState } from 'react'
+import { AccessiblePalette, Marker } from './palette'
+import { useContext, useId, useState } from 'react'
 import { months, finalMonth } from '@/content/portal'
 import { allocate, frequency, percent, probabilities, number, type Valid } from '@/domain/display'
 import type { Session } from '@/state/session'
-import { Curves, color, Plot } from './charts'
+import { Evolution, FigurePanel, cumulative } from './figures'
+import { ReportActions } from './informe'
+import { color, Plot } from './charts'
 import { VisitPicker, Warnings, label } from './common'
 import { text, limitaciones } from '@/i18n/localized'
 import { Questionnaire } from './questionnaire'
@@ -13,7 +16,8 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
   const [horizon, setHorizon] = useState(6)
   const values = probabilities(v, horizon)
   const metrics = s.model.metricas
-  return <>
+  return <div className="stack">
+    <ReportActions s={s} horizon={horizon}/>
     <section className="card">
       <div className="between horizon-heading">
         <div><p className="eyebrow">{text.family.summaryEyebrow}</p>
@@ -24,7 +28,7 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
         </div>
       </div>
       <p className="muted">{text.pro.horizonNote}</p>
-      <div className="family-key-risks">
+      <div className="family-key-risks risk-strip">
         {values.map((p, index) => <div key={index}><span>{text.family.events[index]}</span><strong>{percent(p)}</strong></div>)}
       </div>
       <p className="muted">{text.general.note}</p>
@@ -32,20 +36,21 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
     <DataStatus s={s} v={v}/>
     <section className="card professional-visuals">
       <div className="professional-visual-grid">
-        <div className="professional-curve"><Curves s={s} v={v} plain selectedMonth={horizon}/></div>
+        <div className="professional-curve"><FigurePanel f={cumulative(v,horizon)}/></div>
         <div className="professional-horizon-table">
           <h2>{text.pro.horizonTable}</h2>
           <div className="scroll" tabIndex={0} role="region" aria-label={text.access.data}><table>
-            <thead><tr><th>{text.pro.cause}</th>{months.map(m => <th key={m}>{m} {text.general.months}</th>)}</tr></thead>
-            <tbody>{s.model.categorias.map((key,i) => <tr key={key}><th>{text.events[key]}</th>
-              {months.map(m => <td key={m}>{percent(probabilities(v, m)[i])}</td>)}</tr>)}
-              <tr><th>{text.events.resp}</th>{months.map(m => <td key={m}>{percent(v.p_respiracion_antes_o_a_la_vez[m - 1])}</td>)}</tr>
+            <thead><tr><th>{text.pro.cause}</th>{months.map(m => <th key={m} data-selected={m === horizon}>{m} {text.general.months}</th>)}</tr></thead>
+            <tbody>{s.model.categorias.map((key,i) => <tr key={key}><th>{i ? text.pro.causes[i-1] : text.events[key]}</th>
+              {months.map(m => <td key={m} data-selected={m === horizon}>{percent(probabilities(v, m)[i])}</td>)}</tr>)}
+              <tr><th>{text.family.resp}</th>{months.map(m => <td key={m} data-selected={m === horizon}>{percent(v.p_respiracion_antes_o_a_la_vez[m - 1])}</td>)}</tr>
             </tbody>
           </table></div>
           <p className="muted">{text.pro.sumNote}</p>
         </div>
       </div>
     </section>
+    <Evolution s={s} horizon={horizon} count={s.index+1}/>
     <details className="card">
       <summary>{text.pro.modelInfoTitle}</summary>
       <div className="stack">
@@ -68,7 +73,7 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
       <p className="muted">{text.pro.modelInfoInterpretation}</p>
       </div>
     </details>
-  </>
+  </div>
 }
 
 function DataStatus({ s, v }: { s: Session; v: Valid }) {
@@ -89,6 +94,7 @@ function phrase(p: number) {
 }
 
 function Pictogram({ values }: { values: number[] }) {
+  const accessible = useContext(AccessiblePalette)
   const id = useId()
   const counts = allocate(values)
   const icons = counts.flatMap((count,i) => Array<number>(count).fill(i))
@@ -96,11 +102,14 @@ function Pictogram({ values }: { values: number[] }) {
     <desc id={id+'-summary'}>{text.access.icons} · {counts.map((n,i) => text.family.events[i] + ' ' + n).join('. ')}</desc>
     <defs><g id={id}><circle cx="10" cy="4" r="3.1"/>
       <path d="M7 8h6q4 0 4 4v5h-3v-5h-1v11h-2.6v-6h-.8v6H7V12H6v5H3v-5q0-4 4-4Z"/></g></defs>
-    {icons.map((c,i) => <use href={'#' + id} key={i} x={i%10*20} y={Math.floor(i/10)*24} fill={color(c)}/>)}
+    {icons.map((c,i) => accessible
+      ? <Marker key={i} index={c} x={i%10*20+10} y={Math.floor(i/10)*24+12} scale={1.45}/>
+      : <use href={'#' + id} key={i} x={i%10*20} y={Math.floor(i/10)*24} fill={color(c)}/>)}
   </svg>
 }
 
 export function Family({ s, v, includeQuestionnaire = false }: { s: Session; v: Valid; includeQuestionnaire?: boolean }) {
+  const accessible = useContext(AccessiblePalette)
   const causes = s.model.categorias.slice(1)
   const nutritionIndex = causes.indexOf('solo_gastrostomia')
   const timeline = months.filter(m => s.model.horizonte.valores_s.includes(m))
@@ -140,7 +149,9 @@ export function Family({ s, v, includeQuestionnaire = false }: { s: Session; v: 
         <Pictogram values={values}/>
         <div className="family-summary-details">
           <ul className="family-event-list">{values.map((p,i) => <li className="legend" key={i}>
-            <span className="swatch" style={{ background: color(i) }}/>
+            {accessible ? <svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true" className="shrink-0">
+              <Marker index={i}/>
+            </svg> : <span className="swatch" style={{ background: color(i) }}/>}
             <span>{text.family.events[i]} · <strong>{phrase(p)}</strong></span>
           </li>)}</ul>
           <div className="family-key-risks">
@@ -180,7 +191,7 @@ export function Results({ s, personal }: { s: Session; personal: boolean }) {
   if (!v) return <p className="notice">{text.general.empty}</p>
   return <>
     <VisitPicker s={s}/>
-    {!v.aplica ? <section className="card"><h2>{text.general.notApplicable}</h2>
+    {!v.aplica ? <section className="card">{!personal && <ReportActions s={s} horizon={6}/>}<h2>{text.general.notApplicable}</h2>
       <Warnings list={v.avisos}/></section>
       : personal ? <Family v={v} s={s} includeQuestionnaire/> : <Professional v={v} s={s}/>}
   </>

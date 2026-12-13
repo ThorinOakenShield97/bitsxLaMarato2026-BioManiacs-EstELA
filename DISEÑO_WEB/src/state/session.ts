@@ -4,11 +4,11 @@ import { asPatient, type FormData, type History } from '@/domain/clinical'
 import type { Demo } from '@/content/portal'
 import { text } from '@/i18n/localized'
 
-export function useSession(model: Model) {
+export function useSession(model: Model, initialDemo?: Demo) {
   const [history, setHistory] = useState<History>({ id: '', entries: [] })
   const rows = history.entries
-  const [demo, setDemo] = useState<Demo>()
-  const [index, select] = useState(0)
+  const [demo, setDemo] = useState<Demo | undefined>(initialDemo)
+  const [index, select] = useState((initialDemo?.registros.length ?? 1) - 1)
   const patient = useMemo(() => demo ?? (rows.length ? asPatient(rows) : null), [demo, rows])
   const predictions = useMemo(() => patient ? predictAllVisits(model, patient) : [], [model, patient])
   const quality = useMemo(() => patient ? dataQuality(model, patient) : [], [model, patient])

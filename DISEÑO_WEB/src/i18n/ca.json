@@ -159,8 +159,9 @@
     "yes": "Sí",
     "no": "No",
     "review": "Comprova la visita seleccionada abans d’imprimir. El fitxer pot contenir informació clínica.",
-    "downloadHtml": "Descarrega l’informe del pacient (HTML)",
-    "downloaded": "Informe HTML generat en aquest dispositiu."
+    "downloadHtml": "Descarrega l’informe",
+    "downloaded": "Informe HTML generat en aquest dispositiu.",
+    "chart": "Descarrega el gràfic"
   },
   "errors": {
     "required": "Completa aquest camp.",
@@ -310,7 +311,7 @@
     "prototype": "Prototip d’investigació · no fer servir per a decisions clíniques",
     "brandSubtitle": "visita compartida",
     "localCalculation": "Càlcul en aquest dispositiu",
-    "activeModel": "Model actiu",
+    "activeModel": "Dades d’entrenament",
     "comingSoon": "aviat",
     "modelPickerNote": "Podràs aplicar un model propi de l’hospital quan estigui disponible.",
     "hospitalModel": "Model entrenat per l’hospital",
@@ -478,7 +479,21 @@
     "curveTitle": "Probabilitat acumulada mes a mes",
     "horizonTable": "Probabilitats per horitzó",
     "curveAxis": "Mesos des d’aquesta visita",
-    "sumNote": "Les cinc categories són excloents i sumen 100 %."
+    "sumNote": "Les cinc categories són excloents i sumen 100 %.",
+    "elapsed": "Mesos des de la primera visita",
+    "evolutionTitle": "Evolució entre visites",
+    "estimateAt": "Estimació a",
+    "visitNote": "Cada punt utilitza només les dades disponibles fins a aquella visita.",
+    "vcTitle": "Capacitat vital (% del valor previst)",
+    "byVisit": "a cada visita",
+    "causes": [
+      "Gastrostomia primer",
+      "Ventilació primer",
+      "Totes dues a la mateixa visita",
+      "Mort sense tractament previ"
+    ],
+    "noMeasure": "Sense mesures en aquestes visites",
+    "demoCompare": "Comparació de casos ficticis a la darrera visita de cada perfil."
   },
   "review": "Text clínic pendent de revisió",
   "center": {
@@ -505,7 +520,10 @@
     "start": "Inici",
     "end": "Final",
     "icons": "Icones per categoria",
-    "model": "Canvia el perfil de centre"
+    "model": "Canvia el perfil de centre",
+    "palette": "Daltonisme",
+    "paletteOn": "Activa la paleta per al daltonisme amb símbols i traços diferents",
+    "paletteOff": "Torna a la paleta original"
   },
   "warnings": {
     "no_aplica": "L’esdeveniment ja és present en aquesta visita o en una d’anterior.",

@@ -1,9 +1,8 @@
-import { useId } from 'react'
+import { AccessiblePalette, accessibleColors, Marker } from './palette'
+import { useContext, useId } from 'react'
 import type { ReactNode } from 'react'
 import { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
-import type { Session } from '@/state/session'
-import { finalMonth } from '@/content/portal'
-import { number, percent, type Valid } from '@/domain/display'
+import { number, percent } from '@/domain/display'
 import { text } from '@/i18n/localized'
 
 type Series = { name: string; color: number; dash?: string }
@@ -17,13 +16,19 @@ export function Plot({ title, series, points, probability = false, axis, probabi
   card?: boolean; showTitle?: boolean
 }) {
   const description = useId()
+  const accessible = useContext(AccessiblePalette)
+  const ink = (i: number) => accessible ? accessibleColors[i] : color(i)
+  const dash = (line: Series) => accessible && line.color === 2 ? '9 6' : line.dash
   const format = probability ? percent : number
   const content = <>
     {(showTitle || scaleControls) && <div className="between plot-heading">
       {showTitle && <h2>{title}</h2>}{scaleControls}
     </div>}
     <div className="row">{series.map(line => <span className="legend" key={line.name}>
-      <span className="swatch" style={{ background: color(line.color) }}/>{line.name}
+      {accessible ? <svg width="44" height="16" className="shrink-0" aria-hidden="true">
+        <path d="M0 8H44" stroke={ink(line.color)} strokeWidth="3" strokeDasharray={dash(line)}/>
+        <Marker index={line.color} x={22} y={8}/>
+      </svg> : <span className="swatch" style={{ background: color(line.color) }}/>}{line.name}
     </span>)}</div>
     <div className="sr-only" id={description}>
       {text.access.chart} · {series.map((line,i) => {
@@ -44,7 +49,8 @@ export function Plot({ title, series, points, probability = false, axis, probabi
           <Tooltip formatter={v => format(Number(v))}/>
           {selectedX && <ReferenceLine x={selectedX} stroke="#506c7a" strokeDasharray="4 4"/>}
           {series.map((line,i) => <Line key={line.name} dataKey={'values[' + i + ']'} name={line.name}
-            isAnimationActive={false} stroke={color(line.color)} strokeWidth={2.5} strokeDasharray={line.dash} dot={{ r: 3 }}/>)}
+            isAnimationActive={false} stroke={ink(line.color)} strokeWidth={2.5} strokeDasharray={dash(line)}
+            dot={accessible ? ({cx,cy}) => <Marker index={line.color} x={cx} y={cy}/> : { r: 3 }}/>)}
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -56,38 +62,4 @@ export function Plot({ title, series, points, probability = false, axis, probabi
     </table></div></details>
   </>
   return card ? <section className="card">{content}</section> : <div className="plot-content">{content}</div>
-}
-
-function eventSeries(s: Session) {
-  const styles: Record<string, { color: number; dash?: string }> = {
-    sin_evento: { color: 0, dash: '2 3' },
-    solo_gastrostomia: { color: 1 },
-    solo_vni: { color: 2, dash: '7 4' },
-    ambos: { color: 3, dash: '2 3' },
-    muerte: { color: 4, dash: '8 3 2 3' },
-  }
-  return s.model.categorias.map(key => ({ name: text.events[key], ...styles[key] }))
-}
-export function Curves({ s, v, plain = false, selectedMonth }: { s: Session; v: Valid; plain?: boolean; selectedMonth?: number }) {
-  return <Plot title={text.pro.curveTitle} series={eventSeries(s)} probability card={!plain} showTitle={!plain}
-    axis={text.pro.curveAxis} selectedX={selectedMonth == null ? undefined : String(selectedMonth)}
-    points={s.model.horizonte.valores_s.map((month,i) => ({ x: String(month), values: [v.S[i], ...v.cif[i]] }))}/>
-}
-
-export function Evolution({ s }: { s: Session }) {
-  const visits = s.predictions
-  return <>
-    <p className="muted">{text.pro.sparse}</p>
-    <Plot title={text.pro.scores} series={[{ name: text.labels.bulbar, color: 1 },
-      { name: text.labels.respiratoria, color: 2 }, { name: text.labels.motora, color: 3 }]}
-      points={visits.map(({ variables_derivadas: d }, i) => ({ x: s.names[i], values: [d.bulbar, d.respiratoria, d.motora] }))}/>
-    <Plot title={text.labels.vc} series={[{ name: text.labels.vc, color: 5 }]}
-      points={visits.map((v,i) => ({ x: s.names[i], values: [v.variables_derivadas.vc] }))}/>
-    {visits.some(v => v.aplica) ? <Plot title={text.pro.predictions + ' ' + finalMonth + ' ' + text.general.months}
-      series={[...eventSeries(s).slice(1), { name: text.events.resp, color: 5 }]} probability
-      points={visits.map((v,i) => ({ x: s.names[i], values: v.aplica
-        ? [...v.cif[finalMonth - 1], v.p_respiracion_antes_o_a_la_vez[finalMonth - 1]]
-      : s.model.categorias.map(() => null) }))}/> : <p className="notice">{text.general.unavailable}</p>}
-    {visits.map((v,i) => !v.aplica && <p className="warning" key={i}>{s.names[i]} · {text.general.notApplicable}</p>)}
-  </>
 }

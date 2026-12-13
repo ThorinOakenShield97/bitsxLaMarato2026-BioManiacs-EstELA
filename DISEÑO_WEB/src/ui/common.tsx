@@ -47,11 +47,19 @@ export function Derived({ v }: { v: Prediction }) {
   </section>
 }
 export function Quality({ s }: { s: Session }) {
-  return <>{s.quality.map((q,i) => <section key={i} className="card">
-    <h2>{text.general.visit} · {s.names[i]}</h2>
+  return <div className="stack"><section className="card">
+    <h2>{text.general.dataStatus}</h2>
+    <div className="scroll"><table>
+      <thead><tr><th>{text.general.visit}</th>{s.quality.map((_,i) => <th key={i}>{s.names[i]}</th>)}</tr></thead>
+      <tbody>{s.model.metadata.variables.map(({id}) => <tr key={id}><th>{label(id)}</th>
+        {s.quality.map((q,i) => <td key={i}>{q.variables_derivadas[id] == null
+          ? text.general.noValue : number(q.variables_derivadas[id])}</td>)}</tr>)}</tbody>
+    </table></div>
+  </section>{s.quality.map((q,i) => <section key={i} className="card">
+    <h2>{s.names[i]}</h2>
     {!q.aplica && <strong>{text.general.notApplicable}</strong>}
     <p>{text.general.missing} · {q.ausentes.map(label).join(', ') || text.general.none}</p>
     <p>{text.general.imputed} · {q.imputadas.map(label).join(', ') || text.general.none}</p>
     <Warnings list={q.avisos}/>
-  </section>)}</>
+  </section>)}</div>
 }

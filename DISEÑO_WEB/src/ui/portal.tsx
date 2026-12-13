@@ -1,14 +1,13 @@
 import { ChevronRight, RotateCcw } from 'lucide-react'
-import type { Session } from '@/state/session'
+import { useSession, type Session } from '@/state/session'
 import type { Page } from '@/features/pages'
 import { demos } from '@/content/portal'
 import { text, limitaciones, exported } from '@/i18n/localized'
 import { Link, Quality } from './common'
 import { Clinical } from './clinical'
-import { Evolution } from './charts'
+import { Evolution } from './figures'
 import { Results } from './results'
 import { Science } from './cientifico'
-import { Report } from './informe'
 import { Changes, Comparison } from './tools'
 import { Button } from './button'
 
@@ -29,7 +28,7 @@ function Demonstration({ s }: { s: Session }) {
       {demos.map((d,i) => <button key={d.id} type="button" className="choice"
         aria-pressed={s.demo === d} onClick={() => s.choose(d)}>
         <span className="demo-case-copy"><strong>{i + 1}. {exported(d.descripcion)}</strong>
-          <small>{demoVisitCount(d.registros.length)}</small></span>
+          <small>{demoVisitCount(d.registros.length)} · {exported(d.guion)}</small></span>
         <ChevronRight aria-hidden/>
       </button>)}
     </section>
@@ -37,10 +36,11 @@ function Demonstration({ s }: { s: Session }) {
       <h2>{text.general.guide}</h2>
       <p className="demo-history">{(s.demo.registros.length === 1 ? text.general.demoSelectedOne : text.general.demoSelected)
         .replace('{{count}}', String(s.demo.registros.length))}</p>
-      <p>{exported(s.demo.guion)}</p>
+      <p>{exported(s.demo.descripcion)}</p>
       <div className="row">
         <Link page="familia" label={text.general.steps[1]}/>
         <Link page="prediccion" label={text.general.steps[2]}/>
+        <Link page={s.predictions.length > 1 ? 'evolucion' : 'calidad'}/>
       </div>
       <Button variant="ghost" onClick={() => s.choose(demos[(demos.indexOf(s.demo!) + 1) % demos.length])}>{text.general.demoNext}</Button>
     </section>}
@@ -88,8 +88,9 @@ export function Screen({ page, s }: { page: Page; s: Session }) {
   if (page === 'demo') return <Demonstration s={s}/>
   if (page === 'formulario') return <Clinical s={s}/>
   if (page === 'cientifico') return <Science s={s}/>
+  if (!s.current && ['calidad','evolucion','cambios','comparacion'].includes(page))
+    return <ToolExample page={page} session={s}/>
   if (!s.current) return <div className="card"><p>{text.general.empty}</p><Actions/></div>
-  if (page === 'informe') return <Report s={s}/>
   if (page === 'calidad') return <Quality s={s}/>
   if (page === 'evolucion') return <Evolution s={s}/>
   if (page === 'cambios') return <Changes s={s}/>
@@ -97,11 +98,28 @@ export function Screen({ page, s }: { page: Page; s: Session }) {
   return <Results personal={page === 'familia'} s={s}/>
 }
 
-export function Banner({ s }: { s: Session }) {
+function ToolExample({ page, session }: { page: Page; session: Session }) {
+  const example = useSession(session.model, demos[0])
+  return <div className="stack">
+    <div className="notice between">
+      <div><strong>{text.general.synthetic}</strong><p>{exported(example.demo!.descripcion)}</p></div>
+      <div className="row">
+        <Link page="demo"/>
+        <Button onClick={() => { session.choose(example.demo); window.location.hash = 'prediccion' }}>
+          {text.general.steps[2]}
+        </Button>
+      </div>
+    </div>
+    <Screen page={page} s={example}/>
+  </div>
+}
+
+export function Banner({ s, showResults }: { s: Session; showResults: boolean }) {
   if (!s.demo) return null
   return <div className="between notice">
-    <span><strong>{text.general.synthetic}</strong> · {s.demo.alias}</span>
+    <span><strong>{text.general.synthetic}</strong> · {exported(s.demo.descripcion)}</span>
     <div className="row">
+      {showResults && <Link page="prediccion" label={text.general.steps[2]}/>}
       <Button variant="ghost" onClick={() => { s.choose(); window.location.hash = 'demo' }}>
         <RotateCcw size={16} aria-hidden/>{text.general.reset}
       </Button>

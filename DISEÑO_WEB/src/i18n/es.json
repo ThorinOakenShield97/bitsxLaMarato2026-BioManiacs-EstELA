@@ -170,7 +170,7 @@
     "prototype": "Prototipo de investigación · no usar para decisiones clínicas",
     "brandSubtitle": "visita compartida",
     "localCalculation": "Cálculo en este dispositivo",
-    "activeModel": "Modelo activo",
+    "activeModel": "Datos de entrenamiento",
     "comingSoon": "próximamente",
     "modelPickerNote": "Podrás aplicar un modelo propio del hospital cuando esté disponible.",
     "hospitalModel": "Modelo entrenado por el hospital",
@@ -338,7 +338,21 @@
     "curveTitle": "Probabilidad acumulada mes a mes",
     "horizonTable": "Probabilidades por horizonte",
     "curveAxis": "Meses desde esta visita",
-    "sumNote": "Las cinco categorías son excluyentes y suman 100 %."
+    "sumNote": "Las cinco categorías son excluyentes y suman 100 %.",
+    "elapsed": "Meses desde la primera visita",
+    "evolutionTitle": "Evolución entre visitas",
+    "estimateAt": "Estimación a",
+    "visitNote": "Cada punto utiliza solo los datos disponibles hasta esa visita.",
+    "vcTitle": "Capacidad vital (% del valor previsto)",
+    "byVisit": "en cada visita",
+    "causes": [
+      "Gastrostomía primero",
+      "Ventilación primero",
+      "Ambas en la misma visita",
+      "Fallecimiento sin tratamiento previo"
+    ],
+    "noMeasure": "Sin mediciones en estas visitas",
+    "demoCompare": "Comparación de casos ficticios en la última visita de cada perfil."
   },
   "change": {
     "need": "Se necesitan dos visitas aplicables.",
@@ -477,8 +491,9 @@
     "yes": "Sí",
     "no": "No",
     "review": "Comprueba la visita seleccionada antes de imprimir. El archivo puede contener información clínica.",
-    "downloadHtml": "Descargar informe del paciente (HTML)",
-    "downloaded": "Informe HTML generado en este dispositivo."
+    "downloadHtml": "Descargar informe",
+    "downloaded": "Informe HTML generado en este dispositivo.",
+    "chart": "Descargar gráfico"
   },
   "review": "Texto clínico pendiente de revisión",
   "center": {
@@ -505,7 +520,10 @@
     "start": "Inicio",
     "end": "Final",
     "icons": "Iconos por categoría",
-    "model": "Cambiar perfil de centro"
+    "model": "Cambiar perfil de centro",
+    "palette": "Daltonismo",
+    "paletteOn": "Activar la paleta para daltonismo con símbolos y trazos distintos",
+    "paletteOff": "Volver a la paleta original"
   },
   "warnings": {
     "no_aplica": "El evento ya está presente en esta visita o en una anterior.",

@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
+  cacheDir: '.vite-cache',
   plugins: [react(), tailwindcss()],
   build: { rolldownOptions: { output: { codeSplitting: { groups: [
     { name: "schema", test: /node_modules\/ajv/ },
@@ -13,6 +14,6 @@ export default defineConfig({
   ] } } } },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   optimizeDeps: { entries: ['index.html'] },
-  server: { watch: { ignored: ['**/model/**', '**/docs/**'] } },
+  server: { watch: { ignored: ['**/model/xgboost/**', '**/docs/**'] } },
   test: { dir: 'tests', exclude: ['**/e2e/**'] },
 })

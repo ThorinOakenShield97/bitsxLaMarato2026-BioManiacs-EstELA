@@ -1,28 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
-import { Building2, ChevronDown, CircleHelp, Plus } from 'lucide-react'
+import { Building2, ChevronDown, CircleHelp, Check, Palette, Plus } from 'lucide-react'
 import i18n from '@/i18n'
 import type { Session } from '@/state/session'
+import { AccessiblePalette, usePalettePreference } from './palette'
 import { Banner, Screen } from './portal'
 import { text } from '@/i18n/localized'
 import { currentPage, pages, type Page } from '@/features/pages'
 
 const corePages: Page[] = ['formulario', 'familia', 'prediccion']
-const toolPages: Page[] = ['inicio', 'calidad', 'evolucion', 'cambios', 'comparacion', 'cientifico', 'informe', 'demo', 'ayuda']
+const toolPages: Page[] = ['inicio', 'calidad', 'evolucion', 'cambios', 'comparacion', 'cientifico', 'demo', 'ayuda']
 
 function requestedPage(): Page {
   const page = currentPage()
+  if (page === 'informe') return 'prediccion'
   return page === 'inicio' ? 'formulario' : page
 }
 
 export function Shell({ s }: { s: Session }) {
   const [page, setPage] = useState(requestedPage)
+  const { enabled, toggle } = usePalettePreference()
   const main = useRef<HTMLElement>(null)
   const title = text.pages[page]
   const isHelp = page === 'ayuda'
   const isDemo = page === 'demo'
   const isCore = corePages.includes(page)
   const language = i18n.language.startsWith('ca') ? 'ca' : 'es'
-  const resultsAvailable = Boolean(s.current?.aplica)
+  const resultsAvailable = Boolean(s.current)
   const activeStep = page === 'familia' ? 1 : page === 'formulario' ? 0 : 2
 
   useEffect(() => {
@@ -40,7 +43,7 @@ export function Shell({ s }: { s: Session }) {
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
 
-  return <div className="portal-app">
+  return <div className="portal-app" data-palette={enabled ? "accessible" : "default"}>
     <div className="prototype-banner"><span className="status-dot" aria-hidden="true"/>{text.general.prototype}</div>
     <header className="topbar">
       <a className="sr-only focus:not-sr-only focus:absolute focus:z-10" href="#page-title">{text.skip}</a>
@@ -53,11 +56,11 @@ export function Shell({ s }: { s: Session }) {
         <details className="model-picker">
           <summary className="model-picker-trigger" title={text.general.modelPickerNote}>
             <Building2 size={16} aria-hidden="true"/>
-            <span className="model-picker-copy"><small>{text.general.activeModel}</small><strong>{s.model.nombre}</strong></span>
+            <span className="model-picker-copy"><small>{text.general.activeModel}</small><strong>PRO-ACT</strong></span>
             <ChevronDown size={15} aria-hidden="true"/>
           </summary>
           <div className="model-picker-menu">
-            <p className="model-picker-current">{text.general.activeModel}: <strong>{s.model.version}</strong></p>
+            <p className="model-picker-current">{text.general.activeModel} · PRO-ACT<br/><strong>{s.model.nombre}</strong></p>
             <div className="model-picker-future">
               <span>{text.general.hospitalModel}</span>
               <span className="coming-soon">{text.general.comingSoon}</span>
@@ -68,13 +71,20 @@ export function Shell({ s }: { s: Session }) {
         <a className="help-link" href="#ayuda" aria-current={isHelp ? 'page' : undefined}>
           <CircleHelp size={17} aria-hidden="true"/>{text.general.helpLink}
         </a>
-        <label className="language-picker">
+        <div className="display-controls">
+          <button type="button" className="palette-toggle" aria-pressed={enabled} onClick={toggle}
+            title={enabled ? text.access.paletteOff : text.access.paletteOn}>
+            <Palette aria-hidden size={18}/>{text.access.palette}
+            {enabled && <Check size={16} aria-hidden/>}
+          </button>
+          <label className="language-picker">
           <span className="sr-only">{text.language}</span>
           <select aria-label={text.language} value={language}
             onChange={event => void i18n.changeLanguage(event.target.value)}>
             <option value="es">Castellano</option><option value="ca">Català</option>
           </select>
-        </label>
+          </label>
+        </div>
       </div>
     </header>
 
@@ -128,9 +138,11 @@ export function Shell({ s }: { s: Session }) {
             </div>
             {page === 'formulario' && <p className="section-explainer">{text.general.formHint}</p>}
           </div>
-          <Banner s={s}/>
+          <Banner s={s} showResults={!isCore && !isDemo}/>
           {language === 'ca' && <p className="warning">{text.review}</p>}
-          <Screen page={page} s={s}/>
+          <AccessiblePalette.Provider value={enabled}>
+            <Screen key={s.demo?.id ?? "session"} page={page} s={s}/>
+          </AccessiblePalette.Provider>
         </section>
 
         <footer className="site-footer">
