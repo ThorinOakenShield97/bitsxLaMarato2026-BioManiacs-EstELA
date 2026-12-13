@@ -62,10 +62,10 @@ function Professional({ s, v }: { s: Session; v: Valid }) {
               <th>{text.pro.modelInfoMetric}</th><th>{text.pro.modelInfoValue}</th>
             </tr></thead>
             <tbody>
-              <tr><th>AUC macro (OvR) · 6 {text.general.months}</th><td>{number(metrics.auc_macro_ovr)}</td></tr>
+              <tr><th>{text.pro.aucMacro}</th><td>{number(metrics.auc_macro_ovr)}</td></tr>
               <tr><th>{text.events.solo_gastrostomia} · AUC</th><td>{number(metrics.auc_gastrostomia_primero)}</td></tr>
               <tr><th>{text.events.solo_vni} · AUC</th><td>{number(metrics.auc_ventilacion_primero)}</td></tr>
-              <tr><th>Brier multiclase</th><td>{number(metrics.brier_multiclase)}</td></tr>
+              <tr><th>{text.pro.brier}</th><td>{number(metrics.brier_multiclase)}</td></tr>
               <tr><th>{text.pro.evaluableVisits}</th><td>{number(metrics.visitas_evaluables)} {text.general.visits} / {number(metrics.personas)} {text.general.people}</td></tr>
             </tbody>
           </table>

@@ -1,7 +1,8 @@
 {
   "languages": {
     "es": "Español",
-    "ca": "Català"
+    "ca": "Català",
+    "en": "English"
   },
   "nav": "Seccions",
   "language": "Idioma",
@@ -157,6 +158,7 @@
     "incidence": "Incidència total"
   },
   "report": {
+    "filePrefix": "informe",
     "print": "Imprimeix o desa com a PDF",
     "title": "Informe de la visita",
     "days": "Dies des de la primera visita",
@@ -315,12 +317,12 @@
   },
   "general": {
     "prototype": "Prototip d’investigació · no fer servir per a decisions clíniques",
-    "brandSubtitle": "visita compartida",
+    "brandSubtitle": "Anticipar per acompanyar",
     "localCalculation": "Càlcul en aquest dispositiu",
     "activeModel": "Dades d’entrenament",
     "helpLink": "Com funciona",
     "helpEyebrow": "Informació per a pacients, famílies i professionals",
-    "helpIntro": "Una guia breu per entendre què calcula el portal, com llegir-ne els resultats i quines preguntes no pot respondre.",
+    "helpIntro": "Una guia breu per entendre què calcula EstELA, com llegir-ne els resultats i quines preguntes queden obertes.",
     "helpStepsTitle": "L’estimació, en tres passos",
     "helpSteps": [
       "El professional introdueix la informació clínica disponible de la visita i, si n’hi ha, de visites anteriors. No cal escriure el nom ni altres identificadors.",
@@ -462,7 +464,7 @@
     "modelInfoTitle": "Com funciona el model i com s’ha avaluat",
     "modelInfoMethod": "XGBoost multiclasse estima la distribució del primer esdeveniment registrat: continuar sense esdeveniment, gastrostomia, VNI, tots dos a la mateixa visita o mort.",
     "modelInfoValidation": "Avaluació interna per pacient a PRO-ACT. Mètriques calculades a la partició de selecció del desenvolupament; no equivalen a una validació externa.",
-    "modelInfoTable": "Mètriques d’avaluació interna per a respiració abans o alhora que la gastrostomia",
+    "modelInfoTable": "Mètriques d’avaluació interna del primer esdeveniment registrat",
     "modelInfoAuc": "AUC (IC95%)",
     "modelInfoCalibration": "Risc mitjà predit / observat",
     "modelInfoCounts": "Casos / controls",

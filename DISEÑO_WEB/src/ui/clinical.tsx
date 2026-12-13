@@ -12,9 +12,21 @@ const profileFields = ['age', 'months_start'] as const
 export function Clinical({ s }: { s: Session }) {
   const [rows, setRows] = useState<FormData[]>(() =>
     s.rows.length ? s.rows.map(row => ({ ...row })) : [{ ...empty }])
-  const [issues, setIssues] = useState<IssueMap>({})
-  const [formError, setFormError] = useState('')
+  const [showIssues, setShowIssues] = useState(false)
   const { model } = s
+
+  function validate() {
+    const nextIssues: IssueMap = {}
+    rows.forEach((row, index) => {
+      const parsed = validation(model, rows, index).safeParse(row)
+      if (!parsed.success) parsed.error.issues.forEach(issue => {
+        const path = issue.path.join('.')
+        if (path) nextIssues[`${index}.${path}`] = issue.message
+      })
+    })
+    return nextIssues
+  }
+  const issues: IssueMap = showIssues ? validate() : {}
 
   function updateField(index: number, name: keyof FormData, value: string | boolean) {
     setRows(previous => {
@@ -25,7 +37,6 @@ export function Clinical({ s }: { s: Session }) {
       }
       return next
     })
-    setFormError('')
   }
 
   function addVisit() {
@@ -41,7 +52,7 @@ export function Clinical({ s }: { s: Session }) {
     const next = rows.filter((_, i) => i !== index)
     if (index === 0) next[0] = { ...next[0], age: '', months_start: '' }
     setRows(next)
-    setIssues({})
+    setShowIssues(false)
   }
 
   function field(index: number, name: TextField, label: string, options?: string[][],
@@ -63,21 +74,11 @@ export function Clinical({ s }: { s: Session }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const nextIssues: IssueMap = {}
-    rows.forEach((row, index) => {
-      const parsed = validation(model, rows, index).safeParse(row)
-      if (!parsed.success) parsed.error.issues.forEach(issue => {
-        const path = issue.path.join('.')
-        if (path) nextIssues[`${index}.${path}`] = issue.message
-      })
-    })
-    setIssues(nextIssues)
-    if (Object.keys(nextIssues).length) {
-      setFormError(text.form.invalid)
-      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    setShowIssues(true)
+    if (Object.keys(validate()).length) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
       return
     }
-    setFormError('')
     s.update(rows, rows.length - 1)
     window.location.hash = 'familia'
   }
@@ -146,7 +147,7 @@ export function Clinical({ s }: { s: Session }) {
       </section>)}
     </div>
 
-    {formError && <p className="form-error" role="alert">{formError}</p>}
+    {Object.keys(issues).length > 0 && <p className="form-error" role="alert">{text.form.invalid}</p>}
     <div className="form-footer">
       <p className="privacy-foot"><span aria-hidden="true">◉</span><span>{text.general.privacy}</span></p>
       <Button type="submit" className="calculate-button">{text.form.calculate}<span aria-hidden="true">→</span></Button>

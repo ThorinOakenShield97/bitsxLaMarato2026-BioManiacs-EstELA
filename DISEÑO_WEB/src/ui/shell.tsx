@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CircleHelp, Check, Palette, Plus } from 'lucide-react'
-import i18n from '@/i18n'
+import i18n, { language as currentLanguage } from '@/i18n'
+import { portalName } from '@/content/portal'
 import type { Session } from '@/state/session'
 import { AccessiblePalette, usePalettePreference } from './palette'
 import { TrainingPicker, ProfileNote } from './training'
@@ -25,14 +26,14 @@ export function Shell({ s }: { s: Session }) {
   const isHelp = page === 'ayuda'
   const isDemo = page === 'demo'
   const isCore = corePages.includes(page)
-  const language = i18n.language.startsWith('ca') ? 'ca' : 'es'
+  const language = currentLanguage()
   const resultsAvailable = Boolean(s.current)
   const activeStep = page === 'familia' ? 1 : page === 'formulario' ? 0 : 2
 
   useEffect(() => {
     main.current?.scrollTo?.(0, 0)
     document.documentElement.lang = language
-    document.title = `${title} · ELA · bitsxLaMarató`
+    document.title = `${portalName} · ${title} · bitsxLaMarató`
   }, [title, language])
 
   useEffect(() => {
@@ -48,9 +49,9 @@ export function Shell({ s }: { s: Session }) {
     <div className="prototype-banner"><span className="status-dot" aria-hidden="true"/>{text.general.prototype}</div>
     <header className="topbar">
       <a className="sr-only focus:not-sr-only focus:absolute focus:z-10" href="#page-title">{text.skip}</a>
-      <a className="brand" href="#formulario" aria-label={text.general.brandSubtitle}>
+      <a className="brand" href="#formulario" aria-label={`${portalName} · ${text.general.brandSubtitle} · ${text.pages.inicio}`}>
         <span className="brand-mark" aria-hidden="true"><Plus size={22}/></span>
-        <span><strong>ELA</strong><small>{text.general.brandSubtitle}</small></span>
+        <span><strong>Est<span>ELA</span></strong><small>{text.general.brandSubtitle}</small></span>
       </a>
       <div className="top-actions">
         <span className="privacy-label"><span aria-hidden="true">●</span>{text.general.localCalculation}</span>
@@ -69,6 +70,7 @@ export function Shell({ s }: { s: Session }) {
           <select aria-label={text.language} value={language}
             onChange={event => void i18n.changeLanguage(event.target.value)}>
             <option value="es">Castellano</option><option value="ca">Català</option>
+            <option value="en">{text.languages.en}</option>
           </select>
           </label>
         </div>
@@ -127,7 +129,7 @@ export function Shell({ s }: { s: Session }) {
           </div>
           <ProfileNote model={s.model}/>
           <Banner s={s} showResults={!isCore && !isDemo}/>
-          {language === 'ca' && <p className="warning">{text.review}</p>}
+          {language !== 'es' && <p className="warning">{text.review}</p>}
           <AccessiblePalette.Provider value={enabled}>
             <Screen key={page === "comparacion" ? page : s.demo?.id ?? "session"} page={page} s={s}/>
           </AccessiblePalette.Provider>

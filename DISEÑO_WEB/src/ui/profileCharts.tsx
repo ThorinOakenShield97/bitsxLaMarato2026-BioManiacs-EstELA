@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react'
 import { months } from '@/content/portal'
 import type { Prediction } from '@/engine'
-import { number, percent, probabilities } from '@/domain/display'
+import { measuredPercent, number, percent, probabilities } from '@/domain/display'
 import { text } from '@/i18n/localized'
 import { AccessiblePalette, accessibleColors } from './palette'
 import { Grid } from './grid'
@@ -84,7 +84,7 @@ export function ProfileCharts({profiles}: {profiles:Pair}) {
   const metrics = [
     { title:text.pro.vcTitle, read:(v:Prediction)=>v.visita_agregada.vc ?? null,
       maximum: Math.max(100,...profiles.flatMap(p=>p.visits.map(v=>Math.ceil((v.visita_agregada.vc??0)/20)*20))),
-      format:(n:number)=>number(n)+' %' },
+      format:measuredPercent },
     ...scores.map(key=>({title:text.labels[key]+' (0–'+maxima[key]+')',maximum:maxima[key],
       read:(v:Prediction)=>v.visita_agregada[key],format:number})),
   ]

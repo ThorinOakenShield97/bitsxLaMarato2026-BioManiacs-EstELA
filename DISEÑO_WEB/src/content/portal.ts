@@ -2,6 +2,8 @@ import demo from '../../model/demo/pacientes_demo.json'
 import { text } from '@/i18n/localized'
 import type { Patient } from '@/engine'
 
+export const portalName = 'EstELA'
+
 type DemoSource = typeof demo.pacientes[number]
 export type Demo = Patient & Pick<DemoSource, 'id' | 'alias' | 'descripcion' | 'inventado' | 'guion'>
 export const demos: Demo[] = demo.orden_sugerido.map(id => {

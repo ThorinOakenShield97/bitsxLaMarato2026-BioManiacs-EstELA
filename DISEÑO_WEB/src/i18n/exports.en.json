@@ -1,0 +1,14 @@
+{
+  "Marta, 67 años, inicio bulbar con progresión rápida": "Marta, 67, bulbar onset with rapid progression",
+  "Compara la primera y la tercera visita. El peso pasa de 63 a 58,5 kg y la puntuación bulbar de 9 a 7.": "Compare the first and third visits. Weight falls from 63 to 58.5 kg and the bulbar score from 9 to 7.",
+  "Jordi, 58 años, inicio espinal, capacidad vital en descenso y bulbar conservada": "Jordi, 58, spinal onset with declining vital capacity and preserved bulbar function",
+  "Abre la evolución longitudinal. La capacidad vital pasa del 76 % al 54 % en 180 días.": "Open Progress over time. Vital capacity falls from 76% to 54% over 180 days.",
+  "Lucía, 49 años, progresión lenta": "Lucía, 49, slow progression",
+  "Compara las dos visitas. El peso se mantiene en 64 kg y la puntuación motora baja un punto.": "Compare the two visits. Weight stays at 64 kg and the motor score falls by one point.",
+  "Antonio, 72 años, capacidad vital baja medida con SVC": "Antonio, 72, low vital capacity measured using SVC",
+  "Revisa la capacidad vital medida con SVC en las dos visitas, del 66 % al 60 %.": "Compare the slow vital capacity (SVC) measurements at the two visits. SVC falls from 66% to 60%.",
+  "Carmen, 61 años, afectación motora sin fecha de inicio ni medición de capacidad vital": "Carmen, 61, motor impairment with no recorded onset date or vital capacity measurement",
+  "Abre la calidad de los datos para ver cómo se tratan la fecha de inicio y la capacidad vital ausentes.": "Open Data quality to see how the model handles the missing onset date and vital capacity.",
+  "Pere, 64 años, ya usa VNI intermitente": "Pere, 64, already using intermittent non-invasive ventilation (NIV)",
+  "Pere ya usa ventilación. En el detalle profesional puedes revisar por qué no se estima un primer tratamiento.": "Pere already uses ventilation. Open Clinical details to see why the model cannot estimate a first treatment."
+}

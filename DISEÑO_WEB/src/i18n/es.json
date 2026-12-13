@@ -1,7 +1,8 @@
 {
   "languages": {
     "es": "Español",
-    "ca": "Català"
+    "ca": "Català",
+    "en": "English"
   },
   "nav": "Secciones",
   "language": "Idioma",
@@ -169,12 +170,12 @@
   },
   "general": {
     "prototype": "Prototipo de investigación · no usar para decisiones clínicas",
-    "brandSubtitle": "visita compartida",
+    "brandSubtitle": "Anticipar para acompañar",
     "localCalculation": "Cálculo en este dispositivo",
     "activeModel": "Datos de entrenamiento",
     "helpLink": "Cómo funciona",
     "helpEyebrow": "Información para pacientes, familias y profesionales",
-    "helpIntro": "Una guía breve para entender qué calcula el portal, cómo leer sus resultados y qué cosas no puede responder.",
+    "helpIntro": "Una guía breve para entender qué calcula EstELA, cómo leer sus resultados y qué preguntas quedan abiertas.",
     "helpStepsTitle": "La estimación, en tres pasos",
     "helpSteps": [
       "El profesional introduce la información clínica disponible de la visita y, si las hay, de visitas anteriores. No hace falta escribir el nombre ni otros identificadores.",
@@ -316,7 +317,7 @@
     "modelInfoTitle": "Cómo funciona el modelo y cómo se evaluó",
     "modelInfoMethod": "XGBoost multiclase estima la distribución del primer evento registrado: seguir sin evento, gastrostomía, VNI, ambos en la misma visita o muerte.",
     "modelInfoValidation": "Evaluación interna por paciente en PRO-ACT. Métricas calculadas en la partición de selección del desarrollo; no equivalen a validación externa.",
-    "modelInfoTable": "Métricas de evaluación interna para respiración antes o a la vez que la gastrostomía",
+    "modelInfoTable": "Métricas de evaluación interna del primer evento registrado",
     "modelInfoAuc": "AUC (IC95%)",
     "modelInfoCalibration": "Riesgo medio predicho / observado",
     "modelInfoCounts": "Casos / controles",
@@ -486,6 +487,7 @@
     "incidence": "Incidencia total"
   },
   "report": {
+    "filePrefix": "informe",
     "print": "Imprimir o guardar como PDF",
     "title": "Informe de la visita",
     "days": "Días desde la primera visita",

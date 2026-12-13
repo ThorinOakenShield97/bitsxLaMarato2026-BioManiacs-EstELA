@@ -1,0 +1,10 @@
+{
+  "limitaciones": [
+    "This research prototype was trained on clinical trial data from PRO-ACT. It has not been validated externally.",
+    "The model predicts recorded treatments and events. Clinical practice and delays in recording may affect these estimates.",
+    "Each forecast uses the information available at the selected visit and covers up to 12 months.",
+    "The model estimates only the first event. It no longer applies once a sign of gastrostomy or breathing support has been recorded.",
+    "The model uses medians from the training data for missing inputs. Check which measurements are missing.",
+    "These probabilities describe groups of people. They cannot establish when someone needs treatment."
+  ]
+}

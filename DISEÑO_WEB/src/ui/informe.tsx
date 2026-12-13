@@ -3,7 +3,7 @@ import { AccessiblePalette } from './palette'
 import { Download, Printer } from 'lucide-react'
 import { renderToStaticMarkup } from 'react-dom/server.browser'
 import type { Session } from '@/state/session'
-import { months } from '@/content/portal'
+import { months, portalName } from '@/content/portal'
 import { number, percent, probabilities } from '@/domain/display'
 import { avisos, exported, text, limitaciones } from '@/i18n/localized'
 import { Button } from './button'
@@ -14,12 +14,15 @@ import { label } from './common'
 type ReportProps = { s: Session; horizon: number }
 type Selection = ReportProps & { accessible: boolean }
 const styles = `
-body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1d405c;background:#f3f6f7}
-section,figure{margin:1rem 0;padding:1rem;background:white;border:1px solid #dce5e8;border-radius:14px;overflow:auto}
-h1,h2{line-height:1.2}h2{font-size:1.2rem}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #e1e8ea}
+:root{--accent:#943631;--ink:#302b32;--tint:#f8edeb;--wash:#f7f6f5;--line:#e2dedd}
+:root[data-palette=accessible]{--accent:#005b91;--ink:#14324e;--tint:#e7f2fc;--wash:#f3f6f7;--line:#889aa9}
+header strong{color:var(--accent)}
+body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:var(--ink);background:var(--wash)}
+section,figure{margin:1rem 0;padding:1rem;background:white;border:1px solid var(--line);border-radius:14px;overflow:auto}
+h1,h2{line-height:1.2}h2{font-size:1.2rem}th,td{text-align:left;padding:.45rem;border-bottom:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-[data-selected=true],aside{background:#edf5f2;font-weight:600}aside{padding:1rem}
-svg{max-width:640px;display:block;margin:auto}a{color:#17665c}small{overflow-wrap:anywhere}
+[data-selected=true],aside{background:var(--tint);font-weight:600}aside{padding:1rem}
+svg{max-width:640px;display:block;margin:auto}a{color:var(--accent)}small{overflow-wrap:anywhere}
 @media print{body{margin:0;background:white;font-size:10pt}section,figure{break-inside:avoid;overflow:visible}
 a{display:none}svg{max-width:155mm}h2{break-after:avoid}}
 `
@@ -28,10 +31,11 @@ function reportDocument({s,horizon,accessible}: Selection) {
   const v = s.current!
   const figures = [...(v.aplica ? [cumulative(v,horizon)] : []), ...longitudinal(s,horizon,s.index+1)]
   const images = figures.map(f => ({id:f.id,title:f.title,svg:renderToStaticMarkup(<Graphic f={f} accessible={accessible}/>)}))
-  return '<!doctype html>' + renderToStaticMarkup(<html lang={document.documentElement.lang}>
+  return '<!doctype html>' + renderToStaticMarkup(<html lang={document.documentElement.lang} data-palette={accessible ? "accessible" : "default"}>
     <head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-      <title>{text.report.title}</title><style>{styles}</style></head>
+      <title>{`${portalName} · ${text.report.title}`}</title><style>{styles}</style></head>
     <body>
+      <header><strong>{portalName}</strong> · {text.general.brandSubtitle}</header>
       <h1>{text.report.title} · {s.names[s.index]}</h1>
       {s.demo && <aside>{text.general.synthetic} · {exported(s.demo.descripcion)}</aside>}
       <ProfileNote model={s.model}/>
@@ -67,7 +71,7 @@ function reportDocument({s,horizon,accessible}: Selection) {
 
 function download(selection: Selection) {
   const link = document.createElement('a')
-  link.download = `informe-ela-${selection.s.demo ? 'demo-' : ''}v${selection.s.index+1}-${selection.horizon}m.html`
+  link.download = `${text.report.filePrefix}-${portalName}-${selection.s.demo ? 'demo-' : ''}v${selection.s.index+1}-${selection.horizon}m.html`
   link.href = URL.createObjectURL(new Blob([reportDocument(selection)], {type:'text/html;charset=utf-8'}))
   link.click()
   window.setTimeout(()=>URL.revokeObjectURL(link.href), 5000)
@@ -75,7 +79,7 @@ function download(selection: Selection) {
 
 function printReport(selection: Selection) {
   const frame = document.createElement('iframe')
-  frame.title = text.report.title
+  frame.title = `${portalName} · ${text.report.title}`
   frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:900px;height:1px;border:none'
   frame.onload = () => {
     const target = frame.contentWindow!

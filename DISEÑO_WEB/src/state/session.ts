@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { CenterProfile } from '@/engine/center'
 import { dataQuality, predictAllVisits, type Model } from '@/engine'
 import { asPatient, type FormData, type History } from '@/domain/clinical'
+import { visitDate } from '@/domain/display'
 import type { Demo } from '@/content/portal'
 import { text } from '@/i18n/localized'
 
@@ -17,7 +18,7 @@ export function useSession(base: Model, initialDemo?: Demo) {
   const quality = useMemo(() => patient ? dataQuality(model, patient) : [], [model, patient])
   const names = predictions.map((v, i) => demo ? text.general.visitDay
     .replace('{{visit}}', String(i + 1)).replace('{{day}}', String(Math.round(v.dia)))
-    : rows[i]?.date.split('-').reverse().join('/') ?? String(i + 1))
+    : rows[i]?.date ? visitDate(rows[i].date) : String(i + 1))
   const update = (entries: FormData[], i: number) => {
     const id = entries.length ? history.id || crypto.randomUUID() : ''
     setHistory({ id, entries })

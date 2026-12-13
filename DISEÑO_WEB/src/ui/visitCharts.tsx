@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { months } from '@/content/portal'
-import { number, percent, probabilities, type Valid } from '@/domain/display'
+import { measuredPercent, number, percent, probabilities, type Valid } from '@/domain/display'
 import type { Prediction } from '@/engine'
 import { text } from '@/i18n/localized'
 
@@ -21,11 +21,11 @@ export function MeasurementChanges({ first, last }: { first: Prediction; last: P
     {metrics.map(key=>{
       const start = a[key], end = b[key]
       const isPercent = key === 'vc' || key === 'cambio_peso'
-      const suffix = isPercent ? ' %' : ''
+      const formatValue = isPercent ? measuredPercent : number
       const low = Math.min(key === 'cambio_peso' ? -limits[key] : 0,start ?? 0,end ?? 0)
       const high = Math.max(limits[key],start ?? 0,end ?? 0)
       const position = (v:number) => (v-low)/(high-low)*100
-      const format = (v:number|null) => v == null ? text.general.noValue : number(v)+suffix
+      const format = (v:number|null) => v == null ? text.general.noValue : formatValue(v)
       return <div key={key} className="visit-chart-row">
         <div><strong>{text.labels[key]}</strong>
           <div>{format(start)} → {format(end)}</div>
@@ -39,7 +39,7 @@ export function MeasurementChanges({ first, last }: { first: Prediction; last: P
             {start != null && <i className="visit-start" style={{left:position(start)+'%'}}/>}
             {end != null && <i className="visit-end" style={{left:position(end)+'%'}}/>}
           </div>
-          <div className="visit-axis"><span>{low}{suffix}</span>{low < 0 && <span>0</span>}<span>{high}{suffix}</span></div>
+          <div className="visit-axis"><span>{formatValue(low)}</span>{low < 0 && <span>0</span>}<span>{formatValue(high)}</span></div>
         </div>
         <strong className="visit-delta">{start == null || end == null ? '—' :
           signed(end-start)+' '+(isPercent ? 'pp' : text.change.points)}</strong>

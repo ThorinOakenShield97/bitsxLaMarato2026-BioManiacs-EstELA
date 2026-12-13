@@ -1,6 +1,8 @@
-# DISEÑO_WEB
+# EstELA · Anticipar para acompañar
 
-Portal web basado en el diseño de `MODELO_NUEVO/web`, con inferencia local del modelo **XGBoost M3 · 7 variables** exportado desde `XGBoost_7v_model`.
+EstELA es un portal para que pacientes, familias y profesionales conversen sobre respiración y nutrición en la ELA. Conserva el diseño de [MLR_19v/web](../MLR_19v/web/) y calcula las estimaciones en el navegador con el modelo **XGBoost M3 · 7 variables** de [XGBoost_7v](../XGBoost_7v/).
+
+El selector de la cabecera permite cambiar entre castellano, catalán e inglés sin perder la visita seleccionada. Los informes se generan en el idioma activo.
 
 ## Ejecutar en local
 
